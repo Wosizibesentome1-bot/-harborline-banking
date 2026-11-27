@@ -464,6 +464,7 @@ body{background:#f3f6f8;color:#1b3042}
    <h1>Harborline Banking</h1>
    <h2>Your Digital Banking Partner</h2>
    <p>We do banking differently. We believe people come first, and that everyone deserves a clear, simple experience every step of the way.</p>
+   <div class="landing-stats" aria-label="Illustrative sample figures"><div class="landing-stat"><strong>250K+</strong><span>Happy Customers</span></div><div class="landing-stat"><strong>$7.5B+</strong><span>Assets Managed</span></div><small>Illustrative demo figures</small></div>
    <div class="landing-hero-actions">
     <button class="landing-primary" onclick="showView('register')"><span>♟</span> Open Account Today</button>
     <button class="landing-secondary" onclick="showView('login')"><span>➜</span> Login to Banking</button>
@@ -509,3 +510,8 @@ function tab(name,el){['overview','activity','profile'].forEach(x=>document.getE
 document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.auth-year').forEach(el=>el.textContent=new Date().getFullYear());renderRows();
 </script>
 </body></html>
+<style>
+.landing-stats{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,58px);flex-wrap:wrap;margin:0 auto 30px;padding:17px 22px;width:max-content;max-width:100%;border:1px solid #ffffff55;border-radius:15px;background:rgba(7,20,35,.48);backdrop-filter:blur(9px);box-shadow:0 10px 28px #0003}
+.landing-stat{display:grid;gap:4px;text-align:left}.landing-stat strong{font-size:clamp(25px,3.2vw,34px);line-height:1;font-weight:850;letter-spacing:-1px;color:#fff}.landing-stat span{font-size:12px;font-weight:650;color:#edf5fa}.landing-stats small{flex-basis:100%;text-align:center;color:#dce8ef;font-size:9px;letter-spacing:.04em;margin-top:-4px}
+@media(max-width:520px){.landing-stats{gap:20px;padding:14px 16px;margin-bottom:24px}.landing-stat strong{font-size:25px}.landing-stat span{font-size:11px}}
+</style>
