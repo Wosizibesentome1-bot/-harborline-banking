@@ -455,7 +455,17 @@ body{background:#f3f6f8;color:#1b3042}
 <header class="topbar landing-topbar">
  <div class="brand"><span class="brand-mark">H</span><span>HARBORLINE <small>BANKING</small></span></div>
  <button class="mobile-menu" aria-label="Open menu" onclick="toggleLandingMenu()">☰</button>
- <nav class="landing-menu" id="landingMenu"><button onclick="showView('home');toggleLandingMenu()">Home</button><button onclick="showView('login');toggleLandingMenu()">Login</button><button onclick="showView('register');toggleLandingMenu()">Register</button></nav>
+ <div class="landing-menu-backdrop" id="landingMenuBackdrop" onclick="closeLandingMenu()" aria-hidden="true"></div>
+ <nav class="landing-menu" id="landingMenu" aria-label="Main menu">
+  <button class="menu-item" onclick="showView('home');closeLandingMenu()"><span class="menu-icon menu-home">⌂</span><span>Home</span></button>
+  <button class="menu-item" onclick="document.getElementById('story-title').scrollIntoView({behavior:'smooth'});closeLandingMenu()"><span class="menu-icon menu-about">ⓘ</span><span>About</span></button>
+  <button class="menu-item menu-services" onclick="toggleServiceLinks()"><span class="menu-icon menu-services-icon">⚙</span><span>Services</span><span class="menu-chevron" id="serviceChevron">⌄</span></button>
+  <div class="menu-subitems" id="serviceSubitems"><button onclick="document.getElementById('rates-title').scrollIntoView({behavior:'smooth'});closeLandingMenu()">Personal Banking</button><button onclick="document.getElementById('business-banking').scrollIntoView({behavior:'smooth'});closeLandingMenu()">Business Banking</button><button onclick="document.getElementById('rates-title').scrollIntoView({behavior:'smooth'});closeLandingMenu()">Loans &amp; Credit</button><button onclick="document.getElementById('rates-title').scrollIntoView({behavior:'smooth'});closeLandingMenu()">Cards</button></div>
+  <button class="menu-item" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeLandingMenu()"><span class="menu-icon menu-contact">✉</span><span>Contact</span></button>
+  <button class="menu-item" onclick="document.getElementById('story-title').scrollIntoView({behavior:'smooth'});closeLandingMenu()"><span class="menu-icon menu-mobile">▣</span><span>Mobile App</span></button>
+  <div class="menu-divider"></div>
+  <div class="menu-demo-note">Harborline Banking · Fictional demo experience</div>
+ </nav>
 </header>
 <section id="home" class="view active">
  <main class="landing-hero">
@@ -617,7 +627,9 @@ body{background:#f3f6f8;color:#1b3042}
  </div>
  <div class="footer-bottom"><p>© <span id="year"></span> Harborline Banking · Fictional website concept.</p><p>Not a bank or financial institution. No accounts, deposits, loans, cards, insurance or financial services are offered. No FDIC or other deposit insurance is claimed.</p><div><a href="#footer">Privacy Information</a><a href="#footer">Terms of Use</a><a href="#footer">Accessibility</a><a href="#footer">Sitemap</a></div></div>
 </footer>
-<script>\nfunction toggleLandingMenu(){const m=document.getElementById("landingMenu");if(m)m.classList.toggle("open")}
+<script>\nfunction toggleLandingMenu(){const m=document.getElementById("landingMenu"),b=document.getElementById("landingMenuBackdrop"),t=document.querySelector(".landing-topbar .mobile-menu");if(!m)return;const opening=!m.classList.contains("open");m.classList.toggle("open",opening);if(b)b.classList.toggle("open",opening);if(t){t.textContent=opening?"×":"☰";t.setAttribute("aria-label",opening?"Close menu":"Open menu");t.setAttribute("aria-expanded",String(opening));}}
+function closeLandingMenu(){const m=document.getElementById("landingMenu"),b=document.getElementById("landingMenuBackdrop"),t=document.querySelector(".landing-topbar .mobile-menu");if(m)m.classList.remove("open");if(b)b.classList.remove("open");if(t){t.textContent="☰";t.setAttribute("aria-label","Open menu");t.setAttribute("aria-expanded","false");}}
+function toggleServiceLinks(){const s=document.getElementById("serviceSubitems"),a=document.getElementById("serviceChevron");if(s)s.classList.toggle("open");if(a)a.classList.toggle("expanded");}
 const sampleTx=[
  {icon:"↙",title:"sample salary credit",date:"06 Nov 2026 · Example",amount:"+ ₦850,000.00",positive:true},
  {icon:"↗",title:"sample grocery purchase",date:"04 Nov 2026 · Example",amount:"− ₦42,500.00"},
@@ -648,6 +660,29 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 .harborline-footer{padding:48px 22px 28px;background:#101827;color:#dbe5f1;border-top:1px solid #263b55}.footer-main{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}.footer-brand>strong{display:block;margin:12px 0;font-size:17px;letter-spacing:.5px;color:#f4f7fb}.footer-logo-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#159fdb,#075c9c);color:white;font-size:24px;font-weight:900}.footer-brand p{max-width:310px;color:#c0cad7;font-size:14px;line-height:1.65}.footer-social{display:flex;gap:12px;margin-top:20px}.footer-social span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#087fb7;color:#fff;font-size:17px;font-weight:800}.footer-column h3{margin:4px 0 20px;color:#fff;font-size:17px}.footer-column h3:before{content:"";display:inline-block;width:4px;height:23px;border-radius:5px;background:#31b8e8;margin-right:12px;vertical-align:middle}.footer-column a{display:block;margin:0 0 14px;color:#d2dce8;text-decoration:none;font-size:14px}.footer-column a:hover,.footer-bottom a:hover{color:#53c8f5}.footer-bottom{max-width:1120px;margin:38px auto 0;padding-top:24px;border-top:1px solid #263b55;text-align:center}.footer-bottom p{font-size:12px;color:#aab7c7;line-height:1.6;margin:8px 0}.footer-bottom div{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:20px}.footer-bottom a{color:#d4deeb;text-decoration:none;font-size:13px}
 @media(max-width:760px){.harborline-values{grid-template-columns:1fr;padding:24px 20px 12px;gap:14px}.value-card{padding:20px;border-radius:19px;gap:15px}.value-icon{width:48px;height:48px;flex-basis:48px;font-size:22px}.value-card h3{font-size:17px}.value-card p{font-size:14px}.harborline-gallery{padding:22px 20px 42px;gap:12px}.harborline-gallery img{height:150px;border-radius:16px}.harborline-testimonials,.harborline-contact{padding:38px 20px 44px}.testimonial-grid{grid-template-columns:1fr;gap:14px}.testimonial-card{padding:21px 18px}.testimonial-card blockquote{min-height:0;font-size:14px}.contact-grid{grid-template-columns:1fr 1fr;gap:8px}.contact-grid article{padding:16px 8px}.contact-icon{width:48px;height:48px;font-size:21px}.contact-grid h3{font-size:15px}.contact-grid p{font-size:12px}.footer-main{grid-template-columns:1fr 1fr;gap:28px 18px}.footer-brand{grid-column:1/-1}.footer-column h3{font-size:15px;margin-bottom:14px}.footer-column a{font-size:13px;margin-bottom:12px}.footer-bottom div{gap:12px 18px}}
 @media(max-width:390px){.harborline-gallery img{height:125px}.contact-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* Full-height mobile navigation panel inspired by the supplied reference */
+.landing-topbar{position:relative;z-index:60}
+.landing-topbar .mobile-menu{position:relative;z-index:62;cursor:pointer}
+.landing-menu-backdrop{display:none;position:fixed;inset:0 0 0;background:rgba(3,9,19,.48);backdrop-filter:blur(3px);z-index:55}
+.landing-menu{display:none;position:fixed;top:82px;left:0;right:0;bottom:94px;min-width:0;padding:30px max(6vw,28px) 34px;background:radial-gradient(circle at 48% 18%,rgba(57,80,112,.36),transparent 35%),radial-gradient(circle at 75% 78%,rgba(11,93,105,.18),transparent 30%),#101a2b;border:0;border-radius:0;box-shadow:none;overflow-y:auto;z-index:58;align-content:start}
+.landing-menu.open{display:grid;gap:4px}
+.landing-menu-backdrop.open{display:block}
+.landing-menu .menu-item{width:100%;min-height:86px;display:flex;align-items:center;gap:24px;padding:16px 8px;background:transparent;border:0;border-radius:0;color:#d8dfeb;text-align:left;font-size:19px;font-weight:500}
+.landing-menu .menu-item:hover{background:rgba(255,255,255,.045)}
+.menu-icon{width:34px;flex:0 0 34px;text-align:center;font-size:25px;font-weight:800}
+.menu-home{color:#19a9ee}.menu-about{color:#20c5ad}.menu-services-icon{color:#a75cf3}.menu-contact{color:#ff842e}.menu-mobile{color:#7770ff}
+.menu-chevron{margin-left:auto;font-size:27px;color:#d4dce7;transition:transform .2s}
+.menu-chevron.expanded{transform:rotate(180deg)}
+.menu-subitems{display:none;padding:0 0 10px 66px}
+.menu-subitems.open{display:grid}
+.menu-subitems button{background:transparent;border:0;text-align:left;color:#aebbd0;padding:12px 8px;font-size:15px}
+.menu-divider{height:1px;background:#24445f;margin:12px 0 18px}
+.menu-demo-note{padding:10px 8px;color:#8fa1b7;font-size:12px}
+@media(max-width:850px){.landing-menu{top:66px;bottom:90px;padding:28px max(6vw,26px) 30px}.landing-menu .menu-item{min-height:82px;font-size:18px}}
+@media(min-width:851px){.landing-menu{top:82px;bottom:0;left:auto;right:0;width:min(420px,42vw);padding:28px 34px;border-left:1px solid #29435b}.landing-menu-backdrop{inset:82px 0 0}}
 </style>
 </body></html>
 <style>
