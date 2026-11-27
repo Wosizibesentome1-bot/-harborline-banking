@@ -472,6 +472,46 @@ body{background:#f3f6f8;color:#1b3042}
    <div class="landing-demo-note">Demo experience only — use fictional details. No real accounts, deposits or payments.</div>
   </div>
  </main>
+ <section class="rates-section" aria-labelledby="rates-title">
+  <div class="rates-heading">
+   <span class="rates-eyebrow">HARBORLINE BANKING</span>
+   <h2 id="rates-title">Harborline Banking Rates</h2>
+   <h3>Harborline Member Care</h3>
+   <p>Explore example rates designed to show how savings and borrowing products could be presented.</p>
+  </div>
+  <div class="rates-grid">
+   <article class="rate-card rate-featured">
+    <div class="rate-card-top"><span class="rate-category">HIGH YIELD SAVINGS</span><span class="rate-badge">FEATURED</span></div>
+    <div class="rate-number">3.75%<small>APY*</small></div>
+    <h3>High Yield Savings Rate</h3>
+    <p>Example annual percentage yield for a high-yield savings product.</p>
+    <span class="rate-icon">↗</span>
+   </article>
+   <article class="rate-card">
+    <div class="rate-card-top"><span class="rate-category">SAVINGS</span><span class="rate-mark">01</span></div>
+    <div class="rate-number">3.65%<small>APY*</small></div>
+    <h3>18 Month Certificate</h3>
+    <p>Harborline Banking Certificate Rates.</p>
+    <span class="rate-icon">◷</span>
+   </article>
+   <article class="rate-card">
+    <div class="rate-card-top"><span class="rate-category">CREDIT CARDS</span><span class="rate-mark">02</span></div>
+    <div class="rate-number">4.00%<small>APR*</small></div>
+    <h3>Harborline Banking Credit Card Rates</h3>
+    <p>Example annual percentage rate for a credit card product.</p>
+    <span class="rate-icon">▤</span>
+   </article>
+   <article class="rate-card">
+    <div class="rate-card-top"><span class="rate-category">LOANS · MORTGAGE</span><span class="rate-mark">03</span></div>
+    <div class="rate-number">15.49%<small>APR*</small></div>
+    <h3>Harborline Banking Standard Loan Rates</h3>
+    <p>Example annual percentage rate for a standard loan.</p>
+    <span class="rate-icon">⌂</span>
+   </article>
+  </div>
+  <div class="rates-footnote">*Illustrative sample rates only. These are not current, verified or available financial offers. Harborline Banking is a fictional website concept, not a bank or lender. No accounts, savings products, credit cards or loans are offered.</div>
+  <div class="member-care-panel"><div class="member-care-symbol">✦</div><div><span class="member-care-kicker">HERE TO HELP</span><h3>Harborline Member Care</h3><p>Browse this demo experience with confidence. No real banking support or financial services are provided through this sample site.</p></div><span class="member-care-arrow">→</span></div>
+ </section>
  <div class="landing-bottom-bar">
   <button onclick="showView('login')"><span>➜</span> Login</button>
   <button onclick="showView('register')"><span>♟</span> Register</button>
@@ -514,4 +554,40 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 .landing-stats{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,58px);flex-wrap:wrap;margin:0 auto 30px;padding:17px 22px;width:max-content;max-width:100%;border:1px solid #ffffff55;border-radius:15px;background:rgba(7,20,35,.48);backdrop-filter:blur(9px);box-shadow:0 10px 28px #0003}
 .landing-stat{display:grid;gap:4px;text-align:left}.landing-stat strong{font-size:clamp(25px,3.2vw,34px);line-height:1;font-weight:850;letter-spacing:-1px;color:#fff}.landing-stat span{font-size:12px;font-weight:650;color:#edf5fa}.landing-stats small{flex-basis:100%;text-align:center;color:#dce8ef;font-size:9px;letter-spacing:.04em;margin-top:-4px}
 @media(max-width:520px){.landing-stats{gap:20px;padding:14px 16px;margin-bottom:24px}.landing-stat strong{font-size:25px}.landing-stat span{font-size:11px}}
+</style>
+
+<style>
+.rates-section{padding:76px clamp(20px,7vw,110px) 100px;background:#f5f7f3;color:#142033}
+.rates-heading{text-align:center;max-width:700px;margin:0 auto 38px}
+.rates-eyebrow,.member-care-kicker{font-size:10px;font-weight:850;letter-spacing:.17em;color:#637f32}
+.rates-heading h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.8px;margin:12px 0 8px;color:#142033}
+.rates-heading h3{font-size:17px;margin:0 0 10px;color:#536dfe;font-weight:750}
+.rates-heading p{font-size:14px;line-height:1.7;color:#687486;margin:0}
+.rates-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;max-width:1240px;margin:0 auto}
+.rate-card{position:relative;overflow:hidden;min-height:250px;padding:23px 21px 25px;border:1px solid #e5e9df;border-radius:20px;background:#fff;box-shadow:0 13px 32px #1420330b;transition:transform .2s,box-shadow .2s}
+.rate-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px #14203315}
+.rate-featured{background:#142033;color:#fff;border-color:#142033}
+.rate-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rate-category{font-size:9px;font-weight:850;letter-spacing:.12em;color:#728095}
+.rate-featured .rate-category{color:#d3e1ed}
+.rate-badge{font-size:8px;font-weight:900;letter-spacing:.1em;padding:6px 8px;border-radius:30px;background:#b9f35b;color:#142033}
+.rate-mark{font-size:10px;font-weight:800;color:#a4afba}
+.rate-number{font-size:clamp(34px,3.5vw,46px);font-weight:900;letter-spacing:-2px;margin:28px 0 10px;color:#142033}
+.rate-featured .rate-number{color:#c6ff77}
+.rate-number small{font-size:11px;letter-spacing:.06em;margin-left:7px;color:#657386}
+.rate-featured .rate-number small{color:#d4e1e8}
+.rate-card h3{font-size:15px;line-height:1.4;margin:0 0 8px;color:#142033}
+.rate-featured h3{color:#fff}
+.rate-card p{font-size:11px;line-height:1.65;color:#7a8795;margin:0;max-width:230px}
+.rate-featured p{color:#c2ced8}
+.rate-icon{position:absolute;right:18px;bottom:12px;font-size:42px;font-weight:300;color:#b9f35b22}
+.rate-featured .rate-icon{color:#b9f35b55}
+.rates-footnote{max-width:1240px;margin:20px auto 34px;color:#7b8792;font-size:10px;line-height:1.7;text-align:center}
+.member-care-panel{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:22px 25px;border-radius:18px;background:#e9efdf;border:1px solid #dce6cf}
+.member-care-symbol{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:grid;place-items:center;background:#b9f35b;color:#142033;font-size:22px}
+.member-care-panel h3{font-size:17px;margin:5px 0;color:#142033}
+.member-care-panel p{font-size:11px;line-height:1.6;color:#667282;margin:0}
+.member-care-arrow{margin-left:auto;font-size:25px;color:#536dfe}
+@media(max-width:950px){.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rates-section{padding:58px 17px 85px}.rates-grid{gap:12px}.rate-card{min-height:220px;padding:18px 15px;border-radius:16px}.rate-number{font-size:34px;margin:25px 0 9px}.rate-card h3{font-size:13px}.rate-card p{font-size:10px}.rates-heading{margin-bottom:27px}.member-care-panel{padding:18px 15px;gap:12px}.member-care-panel p{font-size:10px}.member-care-symbol{width:40px;height:40px;flex-basis:40px}}
 </style>
