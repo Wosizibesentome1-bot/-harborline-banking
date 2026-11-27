@@ -591,3 +591,64 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 @media(max-width:950px){.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.rates-section{padding:58px 17px 85px}.rates-grid{gap:12px}.rate-card{min-height:220px;padding:18px 15px;border-radius:16px}.rate-number{font-size:34px;margin:25px 0 9px}.rate-card h3{font-size:13px}.rate-card p{font-size:10px}.rates-heading{margin-bottom:27px}.member-care-panel{padding:18px 15px;gap:12px}.member-care-panel p{font-size:10px}.member-care-symbol{width:40px;height:40px;flex-basis:40px}}
 </style>
+
+
+<style>
+:root{--bg:#111b2b;--ink:#e8eef6;--muted:#aeb9c8;--line:#344154;--navy:#e8eef6;--navy2:#d8e5f3}
+html,body{background:#111b2b!important;color:#e8eef6}
+body{background:radial-gradient(ellipse at 50% 34%,#2b3d50 0%,#1d2a3c 43%,#111b2b 100%) fixed!important;color:#e8eef6}
+.topbar{background:rgba(15,24,39,.96)!important;border-bottom:1px solid #344256!important;box-shadow:0 8px 28px #0003!important}
+.brand,.nav a{color:#f1f6fc!important}.nav a:hover{color:#59c5f4!important}
+.sample-banner{background:#263448!important;color:#d8eaff!important;border-color:#3a5069!important}
+.trust-strip{background:#182538!important;color:#c5d1df!important;border-color:#354357!important}
+.trust-strip span:before{color:#54bdf0!important}
+.section:not(.rates-section),#about{background:transparent!important}
+.section-head h2,.feature h3{color:#edf4fc!important}.section-head p,.feature p{color:#b2bfce!important}
+.feature,.auth-card,.panel,.balance-card:not(.primary),.profile-item{background:linear-gradient(145deg,#202d40,#1a2637)!important;color:#e9f0f8!important;border-color:#344256!important;box-shadow:0 14px 34px #0003!important}
+.feature-icon,.tx-icon{background:#c9eaff!important;color:#28aee8!important}
+.feature h3,.panel-head h3,.dash-head h1,.auth-card h1,.profile-item strong{color:#f0f5fb!important}
+.feature p,.auth-card>p,.dash-head p,.profile-item small,.tx-date{color:#b4c0cf!important}
+.footer{background:#101a29!important;color:#b8c5d4!important;border-top:1px solid #344256}.footer strong{color:#fff!important}
+.auth-layout{background:transparent!important}.auth-story{background:linear-gradient(145deg,#111d2e,#24364b)!important;color:#eef5fc!important}
+.auth-main{background:transparent!important}.auth-card{background:linear-gradient(145deg,#202d40,#1a2637)!important}
+.field label{color:#d9e4ef!important}.field input,.field select{background:#172437!important;color:#f2f6fb!important;border-color:#46566b!important}
+.field input::placeholder{color:#91a0b2!important}
+.app-shell,.main,.sidebar{background:transparent!important}.sidebar{border-color:#344256!important}
+.side-link{color:#bdc9d7!important}.side-link.active,.side-link:hover{background:#293b51!important;color:#67c9f5!important}
+.balance-card:not(.primary) .balance-value{color:#f0f5fb!important}.balance-card:not(.primary) .balance-label{color:#b4c0cf!important}
+.panel{background:linear-gradient(145deg,#202d40,#1a2637)!important}.transaction{border-color:#354357!important}
+.tx-title{color:#edf4fc!important}.negative{color:#dce6f0!important}
+.quick-actions button{background:#293b50!important;border-color:#42566d!important;color:#dceafa!important}
+.profile-item{background:#26364a!important}.notice{background:#303b4b!important;color:#f1dca9!important;border:1px solid #62573d}
+.landing-bottom-bar{background:#172437!important;border-color:#27628a!important}
+.landing-bottom-bar button:first-child{background:#202d40!important;color:#58c2f4!important}
+.landing-bottom-bar button:last-child{background:#087fbd!important;color:#fff!important}
+.rates-section{background:transparent!important;color:#eaf1f8!important;padding-top:58px!important}
+.rates-heading h2{color:#d8efff!important;font-size:clamp(32px,4.2vw,48px)!important}
+.rates-heading h3{color:#a9dfff!important;font-size:clamp(24px,3vw,34px)!important;margin:8px 0 30px!important}
+.rates-heading p{color:#d0d8e3!important;font-size:clamp(15px,2vw,19px)!important}
+.rates-eyebrow{display:inline-flex;padding:10px 22px;border-radius:30px;background:#c8eaff;color:#35aee5;border:1px solid #8fd8ff;font-size:15px;letter-spacing:0}
+.rates-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+.rate-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:430px;padding:34px 28px 30px!important;border:1px solid #344256!important;border-radius:28px!important;background:linear-gradient(145deg,#202d40,#1b2738)!important;color:#eef4fb!important;box-shadow:0 14px 35px #0003!important}
+.rate-card-top{order:4;width:100%;justify-content:center;margin-top:22px}
+.rate-category{font-size:17px!important;color:#f3f6fb!important;letter-spacing:.015em!important}.rate-mark{display:none}
+.rate-badge{font-size:14px!important;padding:12px 22px!important;background:#263d79!important;color:#70b9ff!important}
+.rate-number{order:1;display:flex;flex-direction:column;align-items:center;font-size:clamp(48px,5vw,60px)!important;line-height:1.1;margin:18px 0 18px!important;color:#4bb7f3!important;letter-spacing:-2px!important}
+.rate-number small{display:block;margin:16px 0 0!important;font-size:21px!important;letter-spacing:0!important;color:#aeb9c8!important}
+.rate-card h3{order:2;font-size:clamp(17px,2vw,21px)!important;color:#f5f7fb!important;margin:12px 0 8px!important}
+.rate-card p{order:3;font-size:15px!important;color:#aeb9c8!important;line-height:1.65!important;max-width:330px!important}
+.rate-icon{order:0;position:static!important;align-self:flex-start;width:116px;height:116px;border-radius:27px;background:linear-gradient(145deg,#d8f1ff,#bce5fa);color:#35b4eb!important;display:grid;place-items:center;font-size:38px!important;margin:0 0 28px!important}
+.rate-featured{background:linear-gradient(145deg,#202d40,#1b2738)!important;border-color:#344256!important}
+.rate-featured .rate-number{color:#4bb7f3!important}.rate-featured .rate-number small{color:#aeb9c8!important}
+.rate-featured .rate-category{color:#f5f7fb!important}.rate-featured h3{color:#fff!important}.rate-featured p{color:#aeb9c8!important}
+.rates-footnote{color:#b4c0cf!important}
+.member-care-panel{background:linear-gradient(145deg,#202d40,#1a2637)!important;border:1px solid #344256!important;color:#edf4fb!important}
+.member-care-panel h3{color:#edf4fb!important}.member-care-panel p{color:#b4c0cf!important}
+.member-care-kicker{color:#69c9f6!important}.member-care-symbol{background:#c8eaff!important;color:#249ed5!important}
+@media(max-width:700px){.rates-grid{grid-template-columns:1fr!important;gap:22px!important}
+.rate-card{min-height:550px!important;padding:44px 28px 34px!important}
+.rate-icon{width:116px;height:116px;margin-bottom:30px!important}
+.rate-number{font-size:54px!important;margin:18px 0 18px!important}.rate-number small{font-size:20px!important;margin-top:16px!important}
+.rate-card h3{font-size:20px!important;margin-top:14px!important}.rate-card p{font-size:16px!important}
+.rate-category{font-size:16px!important}.rates-heading h3{margin-bottom:22px!important}}
+</style>
