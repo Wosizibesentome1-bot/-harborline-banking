@@ -472,6 +472,32 @@ body{background:#f3f6f8;color:#1b3042}
    <div class="landing-demo-note">Demo experience only — use fictional details. No real accounts, deposits or payments.</div>
   </div>
  </main>
+
+ <section class="harborline-promo-section" aria-labelledby="promo-title">
+  <div class="promo-inner">
+   <div class="promo-offer-pill"><span aria-hidden="true">$</span> Explore a checking account experience built around you</div>
+   <h2 id="promo-title">Start Building Your <span>Financial Strength</span></h2>
+   <p class="promo-copy">Explore a sample checking account experience designed to make everyday money management feel clear and convenient. This demonstration is for design preview purposes only.</p>
+   <ul class="promo-benefits">
+    <li><span>✓</span> A clear, easy-to-follow account overview</li>
+    <li><span>✓</span> A sample online and mobile banking experience</li>
+    <li><span>✓</span> Helpful information throughout the demo</li>
+   </ul>
+   <button class="promo-cta" onclick="showView('register')"><span>➜</span> Open Account Now</button>
+   <p class="promo-disclaimer">Demo only — no cash bonus, bank account, deposit facility or financial service is offered.</p>
+  </div>
+ </section>
+ <section class="harborline-story-section" aria-labelledby="story-title">
+  <div class="story-photo-wrap">
+   <img src="https://images.unsplash.com/photo-1758519290828-2e62b7699b28?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1600" alt="A customer smiling while working on a laptop in a café" loading="lazy">
+  </div>
+  <div class="story-copy">
+   <span class="story-kicker"><span aria-hidden="true">♧</span> Member-Focused Banking</span>
+   <h2 id="story-title">Building Strength <span>Together</span></h2>
+   <p>Explore a banking website concept centred on clarity, helpful information and a more welcoming digital experience.</p>
+  </div>
+  <p class="story-disclaimer">Illustrative website content. Harborline Banking is a fictional demo and does not provide banking services.</p>
+ </section>
  <section class="rates-section" aria-labelledby="rates-title">
   <div class="rates-heading">
    <span class="rates-eyebrow">HARBORLINE BANKING</span>
@@ -698,4 +724,46 @@ body{background:radial-gradient(ellipse at 50% 34%,#2b3d50 0%,#1d2a3c 43%,#111b2
 .harborline-info-card p{font-size:15px;line-height:1.7;color:#b4c0cf;margin:0}
 .harborline-info-disclaimer{max-width:1120px;margin:20px auto 0;color:#9eacbd;font-size:11px;line-height:1.6}
 @media(max-width:760px){.harborline-info-section{padding:55px 20px 100px}.harborline-info-grid{grid-template-columns:1fr;gap:16px}.harborline-info-card{padding:25px}}
+</style>
+
+
+<style>
+.harborline-promo-section{padding:76px max(4.2vw,22px) 82px;background:radial-gradient(ellipse at 72% 30%,rgba(26,112,92,.12),transparent 48%);color:#edf4fc}
+.promo-inner{max-width:1120px;margin:auto}
+.promo-offer-pill{display:flex;align-items:center;gap:14px;max-width:fit-content;margin:0 auto 82px;padding:16px 28px;border:1px solid #176a4c;border-radius:60px;background:rgba(9,83,54,.38);color:#83eab3;font-size:clamp(15px,2.1vw,21px);font-weight:750;line-height:1.45}
+.promo-offer-pill span{font-size:23px;color:#70dba4}
+.promo-inner h2{max-width:780px;margin:0 0 38px;font-size:clamp(38px,6vw,58px);line-height:1.18;letter-spacing:-1.7px;color:#f1f6fb}
+.promo-inner h2 span{background:linear-gradient(90deg,#b8f4d2,#63dba0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.promo-copy{max-width:880px;margin:0 0 34px;color:#d0d8e3;font-size:clamp(18px,2.7vw,25px);line-height:1.72}
+.promo-benefits{list-style:none;padding:0;margin:0 0 40px;display:grid;gap:18px}
+.promo-benefits li{display:flex;align-items:center;gap:18px;color:#dbe3ed;font-size:clamp(16px,2.4vw,21px)}
+.promo-benefits li span{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#123c32;color:#55e59a;font-size:24px;font-weight:800}
+.promo-cta{display:inline-flex;align-items:center;gap:15px;padding:19px 30px;border:0;border-radius:20px;background:linear-gradient(100deg,#078bc8,#0871a8);color:#fff;font-size:21px;font-weight:800;box-shadow:0 10px 28px #007bb944;cursor:pointer}
+.promo-cta span{font-size:26px}
+.promo-disclaimer{margin:18px 0 0;color:#9eacbd;font-size:12px;line-height:1.6}
+.harborline-story-section{padding:55px max(4.2vw,22px) 82px;background:radial-gradient(ellipse at 50% 30%,rgba(25,112,100,.14),transparent 58%);color:#edf4fc}
+.story-photo-wrap{max-width:1120px;margin:0 auto 82px;border-radius:34px;overflow:hidden;border:1px solid #344256;box-shadow:0 18px 44px #0004;aspect-ratio:1.55}
+.story-photo-wrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 44%}
+.story-copy{max-width:1120px;margin:auto}
+.story-kicker{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:50px;border:1px solid #4b9bb7;background:linear-gradient(100deg,#c8eaff,#174d59);color:#7dd7ff;font-size:clamp(15px,2vw,20px);font-weight:750}
+.story-kicker span{font-size:22px}
+.story-copy h2{max-width:650px;margin:70px 0 20px;font-size:clamp(38px,6vw,56px);line-height:1.2;letter-spacing:-1.5px;color:#f1f6fb}
+.story-copy h2 span{background:linear-gradient(90deg,#b8e9ff,#55c9f4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.story-copy p{max-width:720px;color:#bdc9d7;font-size:18px;line-height:1.75}
+.story-disclaimer{max-width:1120px;margin:30px auto 0;color:#9eacbd;font-size:11px;line-height:1.6}
+@media(max-width:700px){
+ .harborline-promo-section{padding:72px 28px 68px}
+ .promo-offer-pill{margin:0 auto 82px;padding:16px 24px;border-radius:50px;max-width:100%;font-size:16px}
+ .promo-inner h2{font-size:clamp(36px,9vw,46px);margin-bottom:40px}
+ .promo-copy{font-size:20px;line-height:1.75;margin-bottom:34px}
+ .promo-benefits{gap:18px;margin-bottom:42px}
+ .promo-benefits li{font-size:18px;line-height:1.5;gap:16px}
+ .promo-cta{width:100%;justify-content:center;padding:18px 20px;font-size:20px}
+ .harborline-story-section{padding:48px 28px 76px}
+ .story-photo-wrap{aspect-ratio:1.32;margin-bottom:76px;border-radius:30px}
+ .story-photo-wrap img{object-position:center}
+ .story-kicker{padding:14px 22px;font-size:16px}
+ .story-copy h2{font-size:42px;margin:72px 0 18px}
+ .story-copy p{font-size:17px}
+}
 </style>
