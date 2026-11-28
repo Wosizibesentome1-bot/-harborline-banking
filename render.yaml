@@ -1,0 +1,33 @@
+databases:
+  - name: harborline-demo-db
+    plan: free
+    region: oregon
+    databaseName: harborline_demo_db
+    user: harborline_demo_db_user
+    postgresMajorVersion: "18"
+    diskSizeGB: 1
+    ipAllowList: []
+
+services:
+  - type: web
+    name: harborline-banking-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: harborline-demo-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: harborline-admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: https://harborline-banking.onrender.com
