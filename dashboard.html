@@ -24,15 +24,6 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 .action-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#31546b;color:#dff7ff;font-size:21px;line-height:1}
 .action-btn:active{transform:scale(.98)}
 .demo-toast{max-width:700px;margin-top:14px;min-height:18px;color:#c0dce5;font-size:12px;text-align:center}
-.send-panel{display:none;max-width:700px;margin:22px 0 0;padding:24px;border:1px solid #53677e;border-radius:20px;background:rgba(20,34,52,.96);box-shadow:0 18px 45px #0004}
-.send-panel.open{display:block}.send-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
-.send-head h2{font-size:24px;margin:0 0 6px;color:#f4f8fc}.send-head p{margin:0;color:#b9c7d6;font-size:13px}
-.close-send{border:1px solid #60758c;border-radius:9px;background:#25384d;color:#edf5fc;padding:8px 12px;cursor:pointer}
-.transfer-choice{display:block;width:100%;text-align:left;margin-top:12px;padding:18px;border:1px solid #52677e;border-radius:14px;background:#202f43;color:#edf5fc;cursor:pointer}
-.transfer-choice h3{font-size:16px;margin:0 0 6px}.transfer-choice p{font-size:13px;color:#bdcad8;margin:0 0 12px}
-.choice-meta{display:flex;flex-wrap:wrap;gap:8px}.choice-meta span{font-size:11px;padding:6px 9px;border-radius:20px;background:#31546b;color:#dff7ff}
-.send-note{margin:16px 0 0;color:#c0dce5;font-size:12px;line-height:1.5}
-@media(max-width:520px){.send-panel{padding:18px}.send-head h2{font-size:21px}}
 @media(max-width:520px){.account-option{flex-basis:46%}.actions{gap:8px}.action-btn{min-height:78px;font-size:11px;border-radius:12px}.action-icon{width:31px;height:31px}}
 </style>
 </head>
@@ -59,12 +50,6 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 <button class="action-btn" type="button" data-action="More"><span class="action-icon">•••</span><span>More</span></button>
 </section>
 <p class="demo-toast" id="demoToast" role="status" aria-live="polite">Sample controls only · No real deposits or transfers are available.</p>
-<section class="send-panel" id="sendPanel" aria-labelledby="sendTitle" aria-hidden="true">
-<div class="send-head"><div><h2 id="sendTitle">Send Money</h2><p>Swift &amp; Secure Money Transfer</p></div><button class="close-send" type="button" id="closeSend" aria-label="Close send money panel">✕</button></div>
-<button class="transfer-choice" type="button" data-transfer="Local Transfer"><h3>Local Transfer →</h3><p>Send money to local accounts instantly</p><div class="choice-meta"><span>＋ Instant · Illustrative</span><span>• 0% Sample Fee</span></div></button>
-<button class="transfer-choice" type="button" data-transfer="International Wire"><h3>International Wire →</h3><p>Global transfers within 72 hours</p><div class="choice-meta"><span>Secure demo preview</span><span>Illustrative timing</span></div></button>
-<p class="send-note">Demo preview only. These transfer options do not send money, connect to payment networks, or provide real transfer speeds or fees.</p>
-</section>
 </main>
 <script>
 const name=sessionStorage.getItem('harbor_profile_name')||[sessionStorage.getItem('harbor_first'),sessionStorage.getItem('harbor_last')].filter(Boolean).join(' ')||'Sample Member';
@@ -76,12 +61,9 @@ rail.querySelectorAll('.account-option').forEach(button=>button.addEventListener
 let touchStartX=0;
 rail.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 rail.addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35){selectAccount(delta<0?'savings':'everyday');}},{passive:true});
-const sendPanel=document.getElementById('sendPanel');
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
- if(button.dataset.action==='Send'){sendPanel.classList.add('open');sendPanel.setAttribute('aria-hidden','false');sendPanel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+ if(button.dataset.action==='Send'){window.location.href='/send.html';}
  else{document.getElementById('demoToast').textContent=button.dataset.action+' is a visual demo control only. No real money movement or account service is available.';}
 }));
-document.getElementById('closeSend').addEventListener('click',()=>{sendPanel.classList.remove('open');sendPanel.setAttribute('aria-hidden','true');});
-document.querySelectorAll('[data-transfer]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('demoToast').textContent=button.dataset.transfer+' selected · Demo preview only; no transfer will be made.';}));
 </script>
 </body></html>
