@@ -28,13 +28,13 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-mark">H</span> HARBORLINE</a><a class="home-link" href="/">← Back to Home</a></header>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">H</span> HARBORLINE</a><button class="home-link" id="signOut" type="button">Sign out</button></header>
 <main>
 <div class="heading"><h1 id="greeting">Good day, Sample Member</h1></div>
 <section class="balance-card" aria-label="Illustrative sample account balance">
 <div class="balance-label" id="balanceLabel">SAMPLE AVAILABLE BALANCE · EVERYDAY</div>
-<div class="balance-value" id="balanceValue">₦2,450,000.00</div>
-<div class="balance-sub">Illustrative sample balance · Not real or withdrawable</div>
+<div class="balance-value" id="balanceValue">₦0.00</div>
+<div class="balance-sub">Fictional demo balance · Not real or withdrawable</div>
 </section>
 <section class="account-switcher" aria-label="Switch sample accounts">
 <p class="switcher-hint">↔ <span>Swipe to switch between accounts</span></p>
@@ -52,18 +52,38 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 <p class="demo-toast" id="demoToast" role="status" aria-live="polite">Sample controls only · No real deposits or transfers are available.</p>
 </main>
 <script>
-const name=sessionStorage.getItem('harbor_profile_name')||[sessionStorage.getItem('harbor_first'),sessionStorage.getItem('harbor_last')].filter(Boolean).join(' ')||'Sample Member';
-document.getElementById('greeting').textContent='Good day, '+name;
-const accounts={everyday:{label:'SAMPLE AVAILABLE BALANCE · EVERYDAY',balance:'₦2,450,000.00'},savings:{label:'SAMPLE AVAILABLE BALANCE · SAVINGS',balance:'₦1,200,000.00'}};
-const rail=document.getElementById('accountRail');
-function selectAccount(key){const account=accounts[key];document.getElementById('balanceLabel').textContent='SAMPLE AVAILABLE BALANCE';document.getElementById('balanceValue').textContent=account.balance;rail.querySelectorAll('.account-option').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.account===key)));}
+const API='https://harborline-banking-api.onrender.com';
+const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');
+const $=id=>document.getElementById(id);
+let accountData={everyday:0,savings:0};
+function money(minor){return '₦'+(Number(minor||0)/100).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function signOut(){sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');window.location.href='/login.html'}
+$('signOut').onclick=signOut;
+if(!token){window.location.replace('/login.html')}
+else{
+ fetch(API+'/api/me',{headers:{Authorization:'Bearer '+token}})
+ .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Please sign in again.');return data})
+ .then(data=>{
+  const p=data.profile;$('greeting').textContent='Good day, '+(p.fullName||'Sample Member');
+  (p.accounts||[]).forEach(a=>{accountData[a.account_type]=a.balance_minor});
+  selectAccount('everyday');
+  if(data.history&&data.history.length){$('demoToast').textContent='Your demo balance is saved to your sample profile. All amounts are fictional.'}
+ })
+ .catch(()=>signOut());
+}
+const rail=$('accountRail');
+function selectAccount(key){
+ const label=key==='everyday'?'SAMPLE AVAILABLE BALANCE · EVERYDAY':'SAMPLE AVAILABLE BALANCE · SAVINGS';
+ $('balanceLabel').textContent=label;$('balanceValue').textContent=money(accountData[key]);
+ rail.querySelectorAll('.account-option').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.account===key)));
+}
 rail.querySelectorAll('.account-option').forEach(button=>button.addEventListener('click',()=>selectAccount(button.dataset.account)));
 let touchStartX=0;
 rail.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
-rail.addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35){selectAccount(delta<0?'savings':'everyday');}},{passive:true});
+rail.addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
- else{document.getElementById('demoToast').textContent=button.dataset.action+' is a visual demo control only. No real money movement or account service is available.';}
+ else{$('demoToast').textContent=button.dataset.action+' is a visual demo control only. No real money movement or account service is available.';}
 }));
 </script>
 </body></html>
