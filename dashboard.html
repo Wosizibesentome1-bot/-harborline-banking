@@ -48,6 +48,54 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
  .action-icon{width:62px;height:62px;font-size:27px}
 }
 @media(max-width:370px){.actions{gap:6px}.action-btn{font-size:11px}.action-icon{width:55px;height:55px}}
+
+/* Scroll-down dashboard sections */
+.lower-section{margin-top:42px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 18px}
+.section-title h2{font-size:21px;line-height:1.2;margin:0;color:#f5f7fb;font-weight:780}
+.section-link{border:0;background:none;color:#70bce9;font:600 14px inherit;cursor:pointer}
+.beneficiary-row{display:flex;gap:28px;align-items:center;padding:8px 4px 10px}
+.beneficiary-empty{display:flex;flex-direction:column;align-items:center;gap:10px;color:#b7c2d1;font-size:14px}
+.add-beneficiary{width:66px;height:66px;border:2px dashed #73849c;border-radius:50%;background:#ffffff08;color:#dbe5f2;font-size:30px;cursor:pointer}
+.empty-people{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#ffffff0b;color:#b5c2d3;font-size:27px}
+.surface-card{background:linear-gradient(145deg,#26364b,#202d41);border:1px solid #40516a;border-radius:22px;box-shadow:0 12px 30px #0002}
+.card-empty{padding:30px 20px;text-align:center}
+.card-empty-icon{width:82px;height:82px;border-radius:50%;margin:0 auto 16px;background:#d9edff;color:#2587c8;display:grid;place-items:center;font-size:34px}
+.card-empty h3{margin:0 0 8px;font-size:20px;color:#f5f8fc}
+.card-empty p{margin:0 auto 20px;max-width:440px;color:#b9c8d9;font-size:14px;line-height:1.5}
+.primary-demo{border:0;border-radius:14px;padding:13px 22px;background:linear-gradient(110deg,#45a8e6,#287fbe);color:white;font:700 14px inherit;box-shadow:0 8px 20px #168bc433;cursor:pointer}
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.service-card{padding:19px 17px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}
+.service-top{display:flex;align-items:center;gap:12px}
+.service-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:#dceaff;color:#4778df;flex:none}
+.service-icon.green{background:#d9f6e4;color:#399b5b}.service-icon.purple{background:#eee0ff;color:#9351dc}.service-icon.orange{background:#ffe8d5;color:#dd7131}
+.service-card h3{font-size:17px;margin:0 0 5px;color:#f4f7fc}
+.status-pill{display:inline-flex;align-items:center;gap:6px;background:#ffffff12;color:#c3cfde;border-radius:20px;padding:4px 10px;font-size:12px}
+.service-card p{color:#b6c3d4;font-size:13px;margin:16px 0;line-height:1.4}
+.service-card button{width:100%;margin-top:auto;border:0;border-radius:12px;padding:11px 10px;background:#397fe0;color:white;font:700 13px inherit;cursor:pointer}
+.service-card:nth-child(2) button{background:#3e9d68}.service-card:nth-child(3) button{background:#914de0}.service-card:nth-child(4) button{background:#d85b36}
+.insight-card{padding:20px;margin-bottom:16px}
+.health-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.health-label{font-size:15px;font-weight:750;color:#f5f7fb}.muted{color:#aebbd0;font-size:13px}
+.progress-track{height:9px;border-radius:20px;background:#ffffff1a;margin:18px 0 10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#d6a33e;border-radius:20px}
+.month-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;margin-top:16px}
+.metric{padding:14px 8px;background:#ffffff08;border-radius:16px}
+.metric strong{display:block;font-size:20px;margin-top:8px;color:#f2f6fc}
+.metric .positive{color:#6fd28c}.metric .negative{color:#ff8a8a}
+.activity-empty{padding:24px;text-align:center;color:#b8c5d6;font-size:14px}
+.activity-empty .empty-activity-icon{font-size:28px;margin-bottom:8px;color:#8ebfe6}
+.achievement{display:flex;align-items:center;gap:14px;padding:18px 20px;background:linear-gradient(110deg,#233d58,#22334b);border:1px solid #3d5975;border-radius:18px}
+.achievement-icon{width:48px;height:48px;border-radius:14px;background:#ffffff12;display:grid;place-items:center;color:#8bc7f0;font-size:23px}
+.achievement h3{margin:0 0 4px;font-size:16px;color:#f5f8fc}.achievement p{margin:0;color:#b7c5d7;font-size:13px}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.support-card{padding:20px 12px;text-align:center}
+.support-icon{width:48px;height:48px;border-radius:15px;margin:0 auto 10px;display:grid;place-items:center;background:#dceaff;color:#367be0;font-size:21px}
+.support-card h3{margin:0 0 7px;font-size:15px;color:#f5f7fb}.support-card p{margin:0;color:#b8c5d6;font-size:12px;line-height:1.4}
+.support-banner{margin-top:14px;padding:18px;border-radius:18px;background:#233b53;border:1px solid #3c5873;text-align:center;color:#c5d4e5;font-size:13px}
+.demo-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(90%,420px);padding:14px 16px;border-radius:14px;background:#f3f7fb;color:#263449;box-shadow:0 10px 35px #0005;font-size:13px;line-height:1.45;z-index:20;display:none}
+@media(max-width:520px){.lower-section{margin-top:36px}.section-title h2{font-size:19px}.service-grid{gap:12px}.service-card{padding:15px 13px;min-height:185px}.service-card h3{font-size:15px}.service-card p{font-size:12px}.service-icon{width:46px;height:46px}.card-empty{padding:27px 16px}.support-grid{gap:10px}}
+
 </style>
 </head>
 <body>
@@ -68,7 +116,71 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
   <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
   <button class="action-btn" type="button" data-action="More"><span class="action-icon">▦</span><span>More</span></button>
  </section>
+
+ <section class="lower-section" aria-labelledby="beneficiariesTitle">
+  <div class="section-title"><h2 id="beneficiariesTitle">Saved Beneficiaries</h2><span class="section-link">View All ›</span></div>
+  <div class="beneficiary-row">
+   <div class="beneficiary-empty"><button class="add-beneficiary" type="button" data-demo-info>＋</button><span>Add New</span></div>
+   <div class="beneficiary-empty"><div class="empty-people">♟</div><span>No saved beneficiaries</span></div>
+  </div>
+ </section>
+
+ <section class="lower-section" aria-labelledby="cardsTitle">
+  <div class="section-title"><h2 id="cardsTitle">Your Active Cards</h2></div>
+  <div class="surface-card card-empty">
+   <div class="card-empty-icon">▤</div><h3>No active cards</h3>
+   <p>Explore the virtual card preview in this sample dashboard. No payment card will be issued.</p>
+   <button class="primary-demo" type="button" data-demo-info>＋ &nbsp; Explore Card Preview</button>
+  </div>
+ </section>
+
+ <section class="lower-section" aria-labelledby="servicesTitle">
+  <div class="section-title"><h2 id="servicesTitle">Financial Services</h2><span class="section-link">View All ›</span></div>
+  <div class="service-grid">
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon">▤</span><div><h3>Loans</h3><span class="status-pill">● Preview</span></div></div><p>Explore a sample loan information page.</p><button type="button" data-demo-info>Explore</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon green">♧</span><div><h3>Grants</h3><span class="status-pill">● Preview</span></div></div><p>View sample grant information.</p><button type="button" data-demo-info>Explore</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon purple">▤</span><div><h3>Tax Refunds</h3><span class="status-pill">● Preview</span></div></div><p>See an illustrative tax-refund service card.</p><button type="button" data-demo-info>Explore</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon orange">▣</span><div><h3>Virtual Cards</h3><span class="status-pill">● Preview</span></div></div><p>Preview a virtual card feature.</p><button type="button" data-demo-info>Explore</button></article>
+  </div>
+ </section>
+
+ <section class="lower-section" aria-labelledby="insightsTitle">
+  <div class="section-title"><h2 id="insightsTitle">Financial Insights</h2><span class="section-link">View Report ›</span></div>
+  <div class="surface-card insight-card">
+   <div class="health-line"><div><div class="health-label">Account Overview</div><div class="muted">Sample account snapshot</div></div><div class="muted">Illustrative</div></div>
+   <div class="progress-track"><div class="progress-fill"></div></div>
+   <div class="muted">Insights will appear here as sample activity is added.</div>
+  </div>
+  <div class="surface-card insight-card">
+   <div class="health-label">This Month</div>
+   <div class="month-grid">
+    <div class="metric"><span class="muted">Income</span><strong class="positive">₦0.00</strong></div>
+    <div class="metric"><span class="muted">Expenses</span><strong class="negative">₦0.00</strong></div>
+   </div>
+   <div class="muted" style="text-align:center;border-top:1px solid #ffffff20;margin-top:16px;padding-top:14px">Net: <strong class="positive">+₦0.00</strong></div>
+  </div>
+ </section>
+
+ <section class="lower-section" aria-labelledby="activityTitle">
+  <div class="section-title"><h2 id="activityTitle">Recent Activity</h2><span class="section-link">View All ›</span></div>
+  <div class="surface-card activity-empty"><div class="empty-activity-icon">⌁</div><strong>No recent activity</strong><div class="muted" style="margin-top:7px">Your sample account activity will appear here.</div></div>
+ </section>
+
+ <section class="lower-section" aria-labelledby="achievementsTitle">
+  <div class="section-title"><h2 id="achievementsTitle">Achievements</h2></div>
+  <div class="achievement"><div class="achievement-icon">☆</div><div><h3>Getting Started</h3><p>Your account dashboard is ready to explore.</p></div></div>
+ </section>
+
+ <section class="lower-section" aria-labelledby="helpTitle">
+  <div class="section-title"><h2 id="helpTitle">Need Help?</h2><span class="section-link">Support Center ›</span></div>
+  <div class="support-grid">
+   <article class="surface-card support-card"><div class="support-icon">▣</div><h3>Live Chat</h3><p>Explore the sample support experience.</p></article>
+   <article class="surface-card support-card"><div class="support-icon" style="background:#d9f6e4;color:#399b5b">✉</div><h3>Email Support</h3><p>View contact options for this demo.</p></article>
+  </div>
+  <div class="support-banner"><strong>Support Information</strong><br><br>This is a fictional banking demo. No real financial services or transactions are provided.</div>
+ </section>
 </main>
+<div class="demo-toast" id="demoToast" role="status">This is a fictional demo. This feature is a visual preview only; no applications, cards, payments or financial services are processed.</div>
 <script>
 const API='https://harborline-banking-api.onrender.com';
 const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');
@@ -96,6 +208,9 @@ function selectAccount(key){
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
+document.querySelectorAll('[data-demo-info]').forEach(button=>button.addEventListener('click',()=>{
+ const toast=$('demoToast');toast.style.display='block';clearTimeout(window.demoToastTimer);window.demoToastTimer=setTimeout(()=>toast.style.display='none',4200);
+}));
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
 }));
