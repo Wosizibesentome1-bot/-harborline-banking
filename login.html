@@ -36,22 +36,39 @@ footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;bor
 <header class="top"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="home" href="/">← Back to Home</a></header>
 <main>
 <section class="intro"><div class="eyebrow">MEMBER ACCESS</div><h1>Your Harborline space, all in one place.</h1><p>Continue to your sample account overview with a clean, simple sign-in experience.</p><div class="points"><span><i class="tick">✓</i> A clear view of your sample account</span><span><i class="tick">✓</i> Your profile details in one place</span><span><i class="tick">✓</i> Designed for a smooth, simple experience</span></div></section>
-<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Sample access</span></div><h2>Sign in</h2><p class="lead">Enter your sample profile details to open the account overview.</p>
+<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Sample access</span></div><h2>Sign in</h2><p class="lead">Sign in with the email address and demo password used when you created your sample profile.</p>
 <form id="loginForm" novalidate>
-<label for="displayName">Full name</label><input id="displayName" name="displayName" maxlength="60" autocomplete="name" placeholder="Enter your full name" required>
-<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="name@example.com" required>
-<div class="error" id="error" role="alert"></div><button class="submit" type="submit">Continue to account overview <span aria-hidden="true">→</span></button>
+<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="160" autocomplete="username" placeholder="name@example.com" required>
+<label for="password">Demo password</label><div style="position:relative"><input id="password" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="Enter your demo password" required><button type="button" id="togglePassword" aria-label="Show password" style="position:absolute;right:10px;top:10px;height:31px;padding:0 9px;border:1px solid #465b72;border-radius:7px;background:#24364b;color:#c9d8e6;font-size:11px;cursor:pointer">Show</button></div>
+<label style="display:flex;align-items:center;gap:9px;font-weight:500;margin-top:17px"><input id="remember" type="checkbox" style="width:16px;height:16px;margin:0;accent-color:#56bce9"> Keep me signed in on this device</label>
+<div class="error" id="error" role="alert"></div><button class="submit" id="loginSubmit" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
 </form>
 <div class="divider">NEW TO HARBORLINE?</div><a class="create" href="/register.html">Create a sample profile</a>
-<p class="note">This is a fictional website demonstration. This page does not authenticate a real bank account. Do not enter passwords, payment details, or sensitive personal information. All account information and balances shown are illustrative samples only.</p>
+<p class="note">Fictional demo access only. Use a made-up email and password for this sample profile. Never reuse a real password or enter banking or payment details.</p>
 </section>
 </main>
 <footer>© <span id="year"></span> Harborline Banking · Fictional website concept.</footer>
 <script>
+const API='https://harborline-banking-api.onrender.com';
 document.getElementById('year').textContent=new Date().getFullYear();
-const savedName=sessionStorage.getItem('harbor_profile_name');const savedEmail=sessionStorage.getItem('harbor_email');
-if(savedName)document.getElementById('displayName').value=savedName;
+const savedEmail=sessionStorage.getItem('harbor_email')||localStorage.getItem('harbor_email');
 if(savedEmail)document.getElementById('email').value=savedEmail;
-document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('displayName').value.trim();const email=document.getElementById('email').value.trim();const error=document.getElementById('error');error.textContent='';if(!name){error.textContent='Please enter your full name.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';return}sessionStorage.setItem('harbor_profile_name',name);sessionStorage.setItem('harbor_email',email);window.location.href='/dashboard.html'});
+document.getElementById('togglePassword').onclick=()=>{const p=document.getElementById('password');const show=p.type==='password';p.type=show?'text':'password';document.getElementById('togglePassword').textContent=show?'Hide':'Show';document.getElementById('togglePassword').setAttribute('aria-label',show?'Hide password':'Show password')};
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const error=document.getElementById('error');const button=document.getElementById('loginSubmit');error.textContent='';
+ const email=document.getElementById('email').value.trim();const password=document.getElementById('password').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';return}
+ if(!password){error.textContent='Please enter your demo password.';return}
+ button.disabled=true;button.textContent='Signing in…';
+ try{
+  const response=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to sign in.');
+  sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');
+  const store=document.getElementById('remember').checked?localStorage:sessionStorage;
+  store.setItem('harbor_token',data.token);store.setItem('harbor_email',data.profile.email);store.setItem('harbor_profile_name',data.profile.fullName);
+  window.location.href='/dashboard.html';
+ }catch(err){error.textContent=err.message||'Unable to connect. Please try again.'}
+ finally{button.disabled=false;button.innerHTML='Sign in securely <span aria-hidden="true">→</span>'}
+});
 </script>
 </body></html>
