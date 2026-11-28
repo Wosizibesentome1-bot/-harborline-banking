@@ -83,8 +83,19 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
 .metric{padding:14px 8px;background:#ffffff08;border-radius:16px}
 .metric strong{display:block;font-size:20px;margin-top:8px;color:#f2f6fc}
 .metric .positive{color:#6fd28c}.metric .negative{color:#ff8a8a}
+.activity-list{overflow:hidden}
+.activity-row{display:flex;align-items:center;gap:13px;padding:17px 18px;border-bottom:1px solid #ffffff16}
+.activity-row:last-child{border-bottom:0}
+.activity-symbol{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#ffffff12;color:#74d395;font-size:21px;flex:none}
+.activity-symbol.debit{color:#ff9a9a;background:#ff777714}
+.activity-main{min-width:0;flex:1}
+.activity-name{font-size:15px;font-weight:700;color:#f4f7fc}
+.activity-meta{font-size:12px;color:#aebbd0;margin-top:5px;line-height:1.45}
+.activity-amount{font-size:15px;font-weight:800;white-space:nowrap;color:#75d394}
+.activity-amount.debit{color:#ff9a9a}
 .activity-empty{padding:24px;text-align:center;color:#b8c5d6;font-size:14px}
 .activity-empty .empty-activity-icon{font-size:28px;margin-bottom:8px;color:#8ebfe6}
+
 .achievement{display:flex;align-items:center;gap:14px;padding:18px 20px;background:linear-gradient(110deg,#233d58,#22334b);border:1px solid #3d5975;border-radius:18px}
 .achievement-icon{width:48px;height:48px;border-radius:14px;background:#ffffff12;display:grid;place-items:center;color:#8bc7f0;font-size:23px}
 .achievement h3{margin:0 0 4px;font-size:16px;color:#f5f8fc}.achievement p{margin:0;color:#b7c5d7;font-size:13px}
@@ -163,7 +174,7 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
 
  <section class="lower-section" aria-labelledby="activityTitle">
   <div class="section-title"><h2 id="activityTitle">Recent Activity</h2><span class="section-link">View All ›</span></div>
-  <div class="surface-card activity-empty"><div class="empty-activity-icon">⌁</div><strong>No recent activity</strong><div class="muted" style="margin-top:7px">Your sample account activity will appear here.</div></div>
+  <div class="surface-card activity-list" id="activityList"><div class="activity-empty"><div class="empty-activity-icon">⌁</div><strong>Loading activity…</strong></div></div>
  </section>
 
  <section class="lower-section" aria-labelledby="achievementsTitle">
@@ -198,8 +209,26 @@ else{
   $('greeting').textContent=displayName;$('avatar').textContent=(displayName.trim()[0]||'M').toUpperCase();
   (p.accounts||[]).forEach(a=>{accountData[a.account_type]=a.balance_minor});
   selectAccount('everyday');
+  renderActivity(data.history||[]);
  })
  .catch(()=>signOut());
+}
+
+function renderActivity(history){
+ const container=$('activityList');
+ if(!history.length){
+  container.innerHTML='<div class="activity-empty"><div class="empty-activity-icon">⌁</div><strong>No recent activity</strong><div class="muted" style="margin-top:7px">Sample account credits and adjustments will appear here.</div></div>';
+  return;
+ }
+ container.innerHTML=history.map(item=>{
+  const added=item.direction==='add';
+  const amount=(added?'+':'−')+money(item.amount_minor);
+  const date=new Date(item.created_at);
+  const dateText=Number.isNaN(date.getTime())?'Date unavailable':date.toLocaleString('en-NG',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const title=added?'Funds added':'Funds deducted';
+  const reason=String(item.reason||'Sample balance adjustment').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  return '<article class="activity-row"><div class="activity-symbol '+(added?'':'debit')+'">'+(added?'↙':'↗')+'</div><div class="activity-main"><div class="activity-name">'+title+'</div><div class="activity-meta">'+reason+'<br>'+dateText+'</div></div><div class="activity-amount '+(added?'':'debit')+'">'+amount+'</div></article>';
+ }).join('');
 }
 function selectAccount(key){
  $('balanceLabel').textContent=key==='everyday'?'AVAILABLE BALANCE · EVERYDAY':'AVAILABLE BALANCE · SAVINGS';
