@@ -18,8 +18,8 @@ a{color:inherit;text-decoration:none}
 .welcome{font-size:14px;color:#c7d0df;margin:0 0 4px}
 .member-name{font-size:22px;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
 .round-control{width:56px;height:56px;border:1px solid #46546a;border-radius:50%;background:#354258;color:#fff;display:grid;place-items:center;font-size:22px;cursor:pointer;box-shadow:0 5px 16px #0002}
-main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
-.account-overview{max-width:700px;padding:22px;border:1px solid #52627a;border-radius:28px;background:linear-gradient(145deg,#24364e,#18263b);box-shadow:0 20px 48px #0004}
+main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
+.account-overview{max-width:700px;padding:0 22px 22px;border:1px solid #52627a;border-radius:28px;background:linear-gradient(145deg,#24364e,#18263b);box-shadow:0 20px 48px #0004}
 .balance-card{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:205px;border:1px solid #3a9ab0;border-radius:22px;padding:24px 27px;background:linear-gradient(125deg,#123c59,#17677a);box-shadow:0 14px 32px #0003;display:flex;flex-direction:column;justify-content:center}
 .balance-card:before,.balance-card:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
 .balance-card:before{width:190px;height:190px;right:-55px;top:-85px;background:#ffffff12;border:1px solid #ffffff12}
@@ -51,13 +51,13 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
 .action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
 .action-btn:active{transform:scale(.98)}
 @media(max-width:520px){
- .topbar{padding:24px 20px 20px}
+ .topbar{padding:28px 4px 24px}
  .avatar{width:58px;height:58px}
  .member-name{font-size:20px;max-width:190px}
  .welcome{font-size:13px}
  .round-control{width:52px;height:52px}
- main{padding:18px 16px 42px}
- .account-overview{padding:16px;border-radius:25px}
+ main{padding:0 16px 42px}
+ .account-overview{padding:0 16px 16px;border-radius:25px}
  .balance-card{min-height:190px;border-radius:20px;padding:21px}
  .actions{gap:9px;margin-top:15px}
  .balance-tools{margin-top:12px;gap:8px}
@@ -142,12 +142,13 @@ body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;bo
 </style>
 </head>
 <body>
+<main>
+ <section class="account-overview" aria-label="Account profile, balance and quick transactions">
 <header class="topbar">
  <div class="profile"><div class="avatar" id="avatar">H</div><div><p class="welcome">Good day 👋</p><div class="member-name" id="greeting">Member</div></div></div>
  <button class="round-control" id="signOut" type="button" aria-label="Sign out" title="Sign out">↪</button>
 </header>
-<main>
- <section class="account-overview" aria-label="Account balance and quick transactions">
+
  <div class="balance-card" aria-label="Fictional sample account balance">
   <div class="card-topline"><span class="bank-name">HARBORLINE BANKING</span><span class="account-number">ACCOUNT · •••• 2048</span></div>
   <div class="balance-caption" id="balanceLabel">AVAILABLE BALANCE · EVERYDAY</div>
