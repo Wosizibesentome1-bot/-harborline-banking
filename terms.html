@@ -14,7 +14,7 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:15px;font-weight:850;letter-spacing:.13em}
 .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#c8eaff,#78c9ee);color:#142033;font-size:22px;font-weight:950}
 .back-link{font-size:14px;font-weight:750;color:#c7d9e8;text-decoration:none;padding:11px 17px;border:1px solid #53677d;border-radius:999px}
-.back-link:hover{background:#26394e}
+.back-link:hover{background:#26394e}.terms-actions{display:flex;align-items:center;gap:10px}.terms-action{font-size:13px;font-weight:800;text-decoration:none;padding:11px 17px;border-radius:999px;white-space:nowrap}.terms-login{color:#d6e5f0;border:1px solid #53677d}.terms-register{background:#c8eaff;color:#142033}.terms-login:hover{background:#26394e}.terms-register:hover{background:#a9ddf8}
 .terms-hero{padding:78px clamp(22px,8vw,120px) 62px;border-bottom:1px solid #344256;background:linear-gradient(110deg,#101d2d99,#17364b88)}
 .terms-shell{max-width:1060px;margin:auto}
 .kicker{display:inline-flex;align-items:center;gap:9px;color:#83d5f5;font-size:12px;font-weight:850;letter-spacing:.18em}
@@ -36,13 +36,13 @@ h1{font-size:clamp(46px,6vw,68px);line-height:1.04;letter-spacing:-2.7px;margin:
 .end-card p{font-size:15px;color:#c1ceda;margin:8px 0 0}
 .home-button{display:inline-flex;align-items:center;gap:13px;padding:13px 19px;background:#c8eaff;color:#142033;text-decoration:none;border-radius:999px;font-size:13px;font-weight:850}
 .footer{padding:24px clamp(22px,8vw,120px);border-top:1px solid #344256;color:#9eacbd;font-size:12px;text-align:center}
-@media(max-width:600px){.terms-topbar{height:70px;padding:0 16px}.brand{font-size:12px;letter-spacing:.1em}.brand-mark{width:36px;height:36px}.back-link{font-size:12px;padding:9px 12px}.terms-hero{padding:57px 21px 45px}h1{font-size:45px}.hero-copy{font-size:16px}.terms-content{padding:27px 16px 55px}.notice{padding:20px}.notice p{font-size:14px}.term-item{grid-template-columns:34px 1fr;gap:10px;padding:23px 1px}.number{font-size:15px}.term-item h2{font-size:22px}.term-item p{font-size:15px;line-height:1.8}.end-card{padding:23px;align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.terms-topbar{height:70px;padding:0 13px}.brand{font-size:11px;letter-spacing:.08em;gap:8px}.brand-mark{width:34px;height:34px}.terms-actions{gap:6px}.terms-action{font-size:11px;padding:9px 10px}.back-link{display:none;font-size:12px;padding:9px 12px}.terms-hero{padding:57px 21px 45px}h1{font-size:45px}.hero-copy{font-size:16px}.terms-content{padding:27px 16px 55px}.notice{padding:20px}.notice p{font-size:14px}.term-item{grid-template-columns:34px 1fr;gap:10px;padding:23px 1px}.number{font-size:15px}.term-item h2{font-size:22px}.term-item p{font-size:15px;line-height:1.8}.end-card{padding:23px;align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header class="terms-topbar">
  <a class="brand" href="/" aria-label="Harborline Banking home"><span class="brand-mark">H</span><span>HARBORLINE BANKING</span></a>
- <a class="back-link" href="/">← Back to Home</a>
+ <nav class="terms-actions" aria-label="Account access"><a class="terms-action terms-login" href="/?view=login">Login</a><a class="terms-action terms-register" href="/?view=register">Register</a></nav>
 </header>
 <main>
  <section class="terms-hero"><div class="terms-shell">
