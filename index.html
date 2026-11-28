@@ -741,6 +741,14 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
  }
 })();
 </script>
+
+<style>
+/* Slightly reduce the fixed Login and Register buttons */
+.landing-bottom-bar{min-height:50px!important}
+.landing-bottom-bar button{font-size:14px!important;gap:7px!important}
+.landing-bottom-bar button span{font-size:17px!important}
+@media(max-width:520px){.landing-bottom-bar{min-height:50px!important}.landing-bottom-bar button{font-size:14px!important}.landing-bottom-bar button span{font-size:17px!important}}
+</style>
 </body></html>
 <style>
 .landing-stats{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,58px);flex-wrap:wrap;margin:0 auto 30px;padding:17px 22px;width:max-content;max-width:100%;border:1px solid #ffffff55;border-radius:15px;background:rgba(7,20,35,.48);backdrop-filter:blur(9px);box-shadow:0 10px 28px #0003}
