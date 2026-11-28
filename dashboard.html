@@ -1,50 +1,73 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111b2b"><title>Account Balance | Harborline Banking</title>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b2b">
+<title>Account Balance | Harborline Banking</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:radial-gradient(ellipse at 50% 18%,#26354b 0%,#1b263b 48%,#10182c 100%) fixed;color:#e8eef6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:radial-gradient(ellipse at 50% 18%,#26354b 0%,#1b263b 48%,#10182c 100%) fixed;color:#e8eef6}
 a{color:inherit;text-decoration:none}
-.topbar{width:min(100%,760px);margin:0 auto;padding:30px 30px 24px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:0}
-.profile{display:flex;align-items:center;gap:14px;min-width:0}.avatar{width:58px;height:58px;border-radius:50%;border:2px solid #63718a;background:#34445e;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800;flex:none}.welcome{font-size:14px;color:#c7d0df;margin:0 0 4px}.member-name{font-size:22px;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
-.header-actions{display:flex;gap:12px;align-items:center}.round-control{width:58px;height:58px;border:0;border-radius:50%;background:#354258;color:#fff;display:grid;place-items:center;font-size:23px}
-main{width:min(100%,760px);margin:0 auto;padding:20px 30px 46px}
-.heading{display:none}
+.topbar{width:min(100%,760px);margin:0 auto;padding:30px 30px 24px;display:flex;align-items:center;justify-content:space-between}
+.profile{display:flex;align-items:center;gap:14px;min-width:0}
+.avatar{width:58px;height:58px;border-radius:50%;border:2px solid #63718a;background:linear-gradient(145deg,#52647e,#27364d);display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800;flex:none;box-shadow:0 5px 16px #0003}
+.welcome{font-size:14px;color:#c7d0df;margin:0 0 4px}
+.member-name{font-size:22px;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.round-control{width:56px;height:56px;border:1px solid #46546a;border-radius:50%;background:#354258;color:#fff;display:grid;place-items:center;font-size:22px;cursor:pointer;box-shadow:0 5px 16px #0002}
+main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
 .balance-card{max-width:700px;min-height:250px;border:1px solid #347d8c;border-radius:22px;padding:clamp(25px,5vw,42px);background:linear-gradient(125deg,#123c59,#17677a);box-shadow:0 20px 50px #0003;display:flex;flex-direction:column;justify-content:center}
-.balance-label{font-size:12px;font-weight:800;letter-spacing:.13em;color:#d1e4ed}.balance-value{font-size:clamp(32px,6vw,48px);font-weight:850;letter-spacing:-1.5px;margin:20px 0 12px;color:#fff}.balance-sub{font-size:12px;color:#c0dce5}
-@media(max-width:520px){.topbar{padding:24px 20px 20px}.avatar{width:58px;height:58px}.member-name{font-size:20px;max-width:190px}.welcome{font-size:13px}.header-actions{gap:9px}.round-control{width:54px;height:54px}main{padding:24px 20px 42px}.balance-card{min-height:220px;border-radius:22px}}
-
-.account-switcher{max-width:700px;margin:18px 0 25px}
-.switcher-hint{display:flex;align-items:center;justify-content:center;gap:9px;color:#c0ccd9;font-size:12px;margin:0 0 12px}
-.account-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:#60758c transparent}
-.account-option{flex:0 0 10px;width:10px;height:10px;scroll-snap-align:center;border:0;background:#65778b;border-radius:50%;padding:0;cursor:pointer}
-.account-option[aria-pressed="true"]{background:#8bdcf0;box-shadow:0 0 0 4px #8bdcf033}
-.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.action-btn{min-height:88px;border:1px solid #52677e;border-radius:15px;background:#202f43;color:#edf5fc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font:700 12px inherit;cursor:pointer}
-.action-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#31546b;color:#dff7ff;font-size:21px;line-height:1}
+.balance-label{font-size:12px;font-weight:800;letter-spacing:.13em;color:#d1e4ed}
+.balance-value{font-size:clamp(32px,6vw,48px);font-weight:850;letter-spacing:-1.5px;margin:20px 0 12px;color:#fff}
+.balance-sub{font-size:12px;color:#c0dce5}
+.quick-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:36px 2px 19px}
+.quick-heading h2{margin:0;font-size:18px;letter-spacing:.01em;color:#f4f7fc;font-weight:750}
+.quick-heading p{margin:5px 0 0;font-size:12px;color:#9eacc0}
+.quick-mark{width:34px;height:4px;border-radius:8px;background:linear-gradient(90deg,#ffd21b,#4aa7c8);margin-bottom:4px}
+.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.action-btn{min-height:118px;border:1px solid rgba(147,166,191,.12);border-radius:19px;background:linear-gradient(155deg,rgba(61,76,99,.88),rgba(39,52,73,.88));color:#f2f5fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;font:600 14px inherit;cursor:pointer;box-shadow:0 9px 22px #0002;transition:transform .18s,border-color .18s}
+.action-btn:hover{transform:translateY(-3px);border-color:#7189a7}
+.action-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#46536a;color:#fff;font-size:29px;line-height:1;box-shadow:inset 0 1px 0 #ffffff20,0 4px 10px #0002}
+.action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
 .action-btn:active{transform:scale(.98)}
-
-@media(max-width:520px){.account-option{flex-basis:46%}.actions{gap:8px}.action-btn{min-height:78px;font-size:11px;border-radius:12px}.action-icon{width:31px;height:31px}}
+@media(max-width:520px){
+ .topbar{padding:24px 20px 20px}
+ .avatar{width:58px;height:58px}
+ .member-name{font-size:20px;max-width:190px}
+ .welcome{font-size:13px}
+ .round-control{width:52px;height:52px}
+ main{padding:24px 20px 42px}
+ .balance-card{min-height:220px;border-radius:22px}
+ .quick-heading{margin:40px 2px 18px}
+ .quick-heading h2{font-size:17px}
+ .actions{gap:9px}
+ .action-btn{min-height:112px;border-radius:16px;font-size:13px;gap:10px}
+ .action-icon{width:62px;height:62px;font-size:27px}
+}
+@media(max-width:370px){.actions{gap:6px}.action-btn{font-size:11px}.action-icon{width:55px;height:55px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-<div class="profile"><div class="avatar" id="avatar">H</div><div><p class="welcome">Good day 👋</p><div class="member-name" id="greeting">Member</div></div></div>
-<div class="header-actions"><button class="round-control" id="signOut" type="button" aria-label="Sign out">↪</button></div>
+ <div class="profile"><div class="avatar" id="avatar">H</div><div><p class="welcome">Good day 👋</p><div class="member-name" id="greeting">Member</div></div></div>
+ <button class="round-control" id="signOut" type="button" aria-label="Sign out" title="Sign out">↪</button>
 </header>
 <main>
-<section class="balance-card" aria-label="Illustrative sample account balance">
-<div class="balance-label" id="balanceLabel"> AVAILABLE BALANCE · EVERYDAY</div>
-<div class="balance-value" id="balanceValue">₦0.00</div>
-<div class="balance-sub"></div>
-</section>
-<section class="actions" aria-label="Sample account actions">
-<button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
-<button class="action-btn" type="button" data-action="Send"><span class="action-icon">➤</span><span>Send</span></button>
-<button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
-<button class="action-btn" type="button" data-action="More"><span class="action-icon">▦</span><span>More</span></button>
-</section>
+ <section class="balance-card" aria-label="Illustrative sample account balance">
+  <div class="balance-label" id="balanceLabel">AVAILABLE BALANCE · EVERYDAY</div>
+  <div class="balance-value" id="balanceValue">₦0.00</div>
+  <div class="balance-sub"></div>
+ </section>
+ <div class="quick-heading"><div><h2>Quick Actions</h2><p>Choose a service to continue</p></div><span class="quick-mark" aria-hidden="true"></span></div>
+ <section class="actions" aria-label="Sample account actions">
+  <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
+  <button class="action-btn" type="button" data-action="Send"><span class="action-icon">➤</span><span>Send</span></button>
+  <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
+  <button class="action-btn" type="button" data-action="More"><span class="action-icon">▦</span><span>More</span></button>
+ </section>
 </main>
 <script>
 const API='https://harborline-banking-api.onrender.com';
@@ -59,29 +82,23 @@ else{
  fetch(API+'/api/me',{headers:{Authorization:'Bearer '+token}})
  .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Please sign in again.');return data})
  .then(data=>{
-  const p=data.profile;const displayName=p.fullName||'Member';$('greeting').textContent=displayName;$('avatar').textContent=(displayName.trim()[0]||'M').toUpperCase();
+  const p=data.profile;const displayName=p.fullName||'Member';
+  $('greeting').textContent=displayName;$('avatar').textContent=(displayName.trim()[0]||'M').toUpperCase();
   (p.accounts||[]).forEach(a=>{accountData[a.account_type]=a.balance_minor});
   selectAccount('everyday');
  })
  .catch(()=>signOut());
 }
 function selectAccount(key){
- const label=key==='everyday'?' AVAILABLE BALANCE · EVERYDAY':' AVAILABLE BALANCE · SAVINGS';
- $('balanceLabel').textContent=label;$('balanceValue').textContent=money(accountData[key]);
+ $('balanceLabel').textContent=key==='everyday'?'AVAILABLE BALANCE · EVERYDAY':'AVAILABLE BALANCE · SAVINGS';
+ $('balanceValue').textContent=money(accountData[key]);
 }
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
- else{}
 }));
 </script>
-</body></html
-.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:38px auto 0}
-.action-btn{min-height:120px;border:0;background:transparent;color:#f2f5fa;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;font:600 16px inherit;cursor:pointer}
-.action-icon{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:#414b60;color:#fff;font-size:35px;line-height:1;box-shadow:0 3px 10px #0002}
-.action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
-.action-btn:active{transform:scale(.98)}
-@media(max-width:520px){.actions{gap:8px;margin-top:38px}.action-btn{min-height:110px;font-size:15px;gap:10px}.action-icon{width:82px;height:82px;font-size:32px}}
->
+</body>
+</html>
