@@ -29,7 +29,11 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
 .account-number{font-size:11px;color:#d2e7ee;letter-spacing:.08em}
 .balance-caption{font-size:12px;color:#c9e2ea;margin-top:20px}
 .balance-value-row{display:flex;align-items:center;gap:12px}
-.balance-eye{border:0;background:#ffffff20;color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px;cursor:pointer}
+.balance-tools{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:14px 4px 0}
+.balance-eye,.theme-toggle{border:1px solid #61738b;background:#34465e;color:#fff;border-radius:14px;min-height:42px;padding:0 15px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 5px 13px #0002}
+.balance-eye svg{width:19px;height:19px;display:block}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle{margin-left:auto}
 .card-bottomline{margin-top:16px;font-size:11px;color:#d0e5ec}
 .account-status{display:inline-flex;align-items:center;gap:7px}
 .status-dot{width:8px;height:8px;border-radius:50%;background:#55e09a;box-shadow:0 0 10px #55e09a88}
@@ -56,6 +60,8 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
  .account-overview{padding:16px;border-radius:25px}
  .balance-card{min-height:190px;border-radius:20px;padding:21px}
  .actions{gap:9px;margin-top:15px}
+ .balance-tools{margin-top:12px;gap:8px}
+ .balance-eye,.theme-toggle{min-height:40px;padding:0 11px;font-size:12px}
  .action-btn{min-height:82px;border-radius:15px;font-size:12px;gap:6px}
  .action-icon{width:44px;height:44px;font-size:22px}
  .card-bottomline{margin-top:13px}
@@ -120,6 +126,19 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
 .demo-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(90%,420px);padding:14px 16px;border-radius:14px;background:#f3f7fb;color:#263449;box-shadow:0 10px 35px #0005;font-size:13px;line-height:1.45;z-index:20;display:none}
 @media(max-width:520px){.lower-section{margin-top:36px}.section-title h2{font-size:19px}.service-grid{gap:12px}.service-card{padding:15px 13px;min-height:185px}.service-card h3{font-size:15px}.service-card p{font-size:12px}.service-icon{width:46px;height:46px}.card-empty{padding:27px 16px}.support-grid{gap:10px}}
 
+
+/* Optional white appearance for the overview and quick-action area */
+body.light-mode{background:#f4f7fb;color:#1e293b}
+body.light-mode .account-overview{background:linear-gradient(145deg,#ffffff,#eaf0f7);border-color:#d5deea;box-shadow:0 16px 38px #1d35551a}
+body.light-mode .balance-card{background:linear-gradient(130deg,#ffffff,#e8f2fa);border-color:#c6d8e7;box-shadow:0 12px 28px #203b561c}
+body.light-mode .bank-name,body.light-mode .account-number,body.light-mode .balance-caption,body.light-mode .balance-value,body.light-mode .card-bottomline{color:#263b50}
+body.light-mode .balance-card:before{background:#2e83b00c;border-color:#2e83b018}
+body.light-mode .balance-card:after{background:#2e83b008;border-color:#2e83b018}
+body.light-mode .action-btn{background:linear-gradient(155deg,#ffffff,#e8eef6);border-color:#d4deea;color:#26364a;box-shadow:0 6px 16px #1c35521a}
+body.light-mode .action-icon{background:#dce7f2;color:#28435d;box-shadow:inset 0 1px 0 #fff,0 3px 8px #243b5512}
+body.light-mode .action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
+body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;border-color:#cbd7e5;color:#263b50}
+
 </style>
 </head>
 <body>
@@ -132,8 +151,12 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
  <div class="balance-card" aria-label="Fictional sample account balance">
   <div class="card-topline"><span class="bank-name">HARBORLINE BANKING</span><span class="account-number">ACCOUNT · •••• 2048</span></div>
   <div class="balance-caption" id="balanceLabel">AVAILABLE BALANCE · EVERYDAY</div>
-  <div class="balance-value-row"><div class="balance-value" id="balanceValue">₦0.00</div><button class="balance-eye" id="toggleBalance" type="button" aria-label="Hide balance" title="Hide balance">◉</button></div>
+  <div class="balance-value-row"><div class="balance-value" id="balanceValue">₦0.00</div></div>
   <div class="card-bottomline"><span class="account-status"><i class="status-dot"></i> Sample account</span><span id="lastUpdated">Updated just now</span></div>
+ </div>
+ <div class="balance-tools">
+  <button class="balance-eye" id="toggleBalance" type="button" aria-label="Hide balance" title="Hide balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="eyeLabel">Hide balance</span></button>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to white background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">White background</span></button>
  </div>
  <section class="actions" aria-label="Sample account actions">
   <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
@@ -252,7 +275,23 @@ function selectAccount(key){
  $('balanceValue').textContent=balanceHidden?'••••••':money(accountData[key]);
  $('lastUpdated').textContent='Updated '+new Date().toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
 }
-$('toggleBalance').addEventListener('click',()=>{balanceHidden=!balanceHidden;$('balanceValue').textContent=balanceHidden?'••••••':money(accountData[activeAccount]);$('toggleBalance').textContent=balanceHidden?'◎':'◉';$('toggleBalance').setAttribute('aria-label',balanceHidden?'Show balance':'Hide balance');});
+const eyeOpen='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const eyeClosed='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"/></svg>';
+function updateBalanceVisibility(){
+ $('balanceValue').textContent=balanceHidden?'••••••':money(accountData[activeAccount]);
+ $('toggleBalance').innerHTML=(balanceHidden?eyeClosed:eyeOpen)+'<span id="eyeLabel">'+(balanceHidden?'Show balance':'Hide balance')+'</span>';
+ $('toggleBalance').setAttribute('aria-label',balanceHidden?'Show balance':'Hide balance');
+ $('toggleBalance').title=balanceHidden?'Show balance':'Hide balance';
+}
+$('toggleBalance').addEventListener('click',()=>{balanceHidden=!balanceHidden;updateBalanceVisibility();});
+$('themeToggle').addEventListener('click',()=>{
+ const light=document.body.classList.toggle('light-mode');
+ $('themeLabel').textContent=light?'Dark background':'White background';
+ $('themeToggle').setAttribute('aria-label',light?'Switch to dark background':'Switch to white background');
+ try{localStorage.setItem('harborlineDashboardTheme',light?'light':'dark');}catch(e){}
+});
+try{if(localStorage.getItem('harborlineDashboardTheme')==='light'){document.body.classList.add('light-mode');$('themeLabel').textContent='Dark background';$('themeToggle').setAttribute('aria-label','Switch to dark background');}}catch(e){}
+
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
