@@ -1,51 +1,61 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111b2b"><title>Send Money | Harborline Banking</title>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b2b">
+<title>Send Money | Harborline Banking</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:radial-gradient(ellipse at 50% 12%,#2b3d50 0%,#1d2a3c 43%,#111b2b 100%) fixed;color:#e8eef6}
-a{color:inherit;text-decoration:none}
-.topbar{height:76px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;background:rgba(15,24,39,.96);border-bottom:1px solid #344256}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.12em;font-size:14px}
-.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#c8eaff,#5bbce8);color:#10263d;display:grid;place-items:center;font-size:21px;font-weight:950}
-.back{border:1px solid #52647a;background:#202d40;color:#dceafa;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750}
-main{width:min(100%,560px);margin:0 auto;padding:30px 18px}
-.heading{text-align:center;margin-bottom:20px}
-h1{font-size:clamp(24px,4vw,30px);letter-spacing:-1.4px;margin:0 0 9px;color:#f5f8fc}
-.sub{margin:0;color:#bdcad8;font-size:13px}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.option{position:relative;display:grid;grid-template-columns:32px 1fr;grid-template-rows:auto auto auto;align-items:center;column-gap:11px;min-height:112px;padding:13px 15px;border:1px solid #52677d;border-radius:15px;background:linear-gradient(155deg,rgba(35,55,77,.97),rgba(19,32,49,.98));box-shadow:0 18px 45px #0003;transition:transform .18s ease,border-color .18s ease}
-.option:hover{transform:translateY(-3px);border-color:#8bdcf0}
-.option-icon{width:30px;height:30px;border-radius:9px;background:#31546b;color:#e5f8ff;display:grid;place-items:center;font-size:16px;margin:0;grid-column:1;grid-row:1 / 4}
-.option h2{font-size:15px;letter-spacing:-.25px;margin:0 0 3px;grid-column:2;grid-row:1;color:#f5f8fc}
-.option p{font-size:11px;line-height:1.35;color:#bdcad8;margin:0 0 7px;max-width:260px;grid-column:2;grid-row:2}
-.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:0;grid-column:2;grid-row:3}
-.pill{font-size:9px;font-weight:750;color:#c9f5e5;background:rgba(35,137,105,.2);border:1px solid rgba(93,211,167,.3);border-radius:20px;padding:4px 7px}
-.pill.blue{color:#d9f3ff;background:rgba(65,151,190,.17);border-color:rgba(119,205,235,.3)}
-.arrow{position:absolute;right:13px;top:12px;color:#9edff1;font-size:16px}
-.disclosure{margin:14px auto 0;text-align:center;color:#9eafc1;font-size:9px;line-height:1.5;max-width:500px}
-@media(max-width:580px){.topbar{height:68px;padding:0 14px}.brand{font-size:12px}.brand-mark{width:35px;height:35px}.back{padding:9px 11px;font-size:11px}main{padding:28px 16px}.options{grid-template-columns:1fr;gap:9px}.option{min-height:102px;padding:11px 13px;grid-template-columns:29px 1fr;column-gap:10px}.option-icon{width:27px;height:27px;font-size:14px}.option h2{font-size:14px}.option p{font-size:10px;margin-bottom:5px}.heading{margin-bottom:18px}}
+html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#172033}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 42%,rgba(0,154,220,.85) 0%,rgba(0,107,164,.75) 27%,transparent 53%),radial-gradient(ellipse at 50% 8%,#253247 0%,#111b2b 65%);position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30px;background:radial-gradient(ellipse at 50% 40%,rgba(15,177,235,.38),transparent 48%),linear-gradient(135deg,#111b2b,#26384d 55%,#111b2b);filter:blur(22px);z-index:-1}
+.panel{width:min(100%,620px);border-radius:28px;background:rgba(250,252,255,.97);box-shadow:0 24px 80px rgba(0,0,0,.28);padding:32px 30px 28px;position:relative}
+.close{position:absolute;right:24px;top:23px;width:44px;height:44px;border:0;border-radius:15px;background:#f1f3f7;color:#657080;font-size:25px;cursor:pointer;display:grid;place-items:center}
+.hero-icon{width:92px;height:92px;margin:0 auto 28px;border-radius:27px;background:linear-gradient(145deg,#13b7e8,#087ac5);display:grid;place-items:center;color:white;font-size:40px;box-shadow:0 14px 28px rgba(0,139,203,.22);position:relative}
+.hero-icon:before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#64d59a;right:-9px;top:-9px;box-shadow:0 0 0 10px rgba(100,213,154,.13)}
+.hero-icon:after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#f4d329;left:-5px;bottom:-4px}
+h1{text-align:center;font-size:31px;letter-spacing:-.8px;margin:0 0 10px;font-weight:800;color:#151d2e}
+.subtitle{text-align:center;font-size:18px;color:#697383;margin:0 0 34px}
+.options{display:grid;gap:22px}
+.option{min-height:146px;padding:22px 58px 20px 22px;border-radius:22px;background:linear-gradient(145deg,#fff,#f8fafc);box-shadow:0 5px 18px rgba(21,39,61,.055);border:1px solid #f1f3f6;display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:20px;position:relative;text-decoration:none;color:inherit;transition:transform .18s,border-color .18s}
+.option:hover{transform:translateY(-2px);border-color:#c8e7f5}
+.option-icon{width:64px;height:64px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#1cb9dc,#0879c2);color:white;font-size:27px;box-shadow:0 8px 16px rgba(0,133,190,.18)}
+.option-icon.globe{background:linear-gradient(145deg,#4288f4,#2361d7)}
+.option h2{font-size:23px;line-height:1.2;margin:0 0 7px;font-weight:780;color:#172033}
+.option p{font-size:17px;line-height:1.4;margin:0 0 10px;color:#667181}
+.pills{display:flex;gap:9px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:12px;background:#d9f8e8;color:#258653;font-size:15px;font-weight:750;white-space:nowrap}
+.pill.blue{background:#e0f1ff;color:#236ba9}
+.pill.secure{background:#e2edff;color:#3266c0}
+.pill.gold{background:#fff2c8;color:#a36b00}
+.arrow{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(30,50,70,.08);display:grid;place-items:center;color:#667282;font-size:25px}
+.demo-note{margin:22px 3px 0;padding:15px 17px;border-radius:16px;background:#f2f5f8;color:#687383;display:flex;gap:13px;align-items:flex-start;font-size:14px;line-height:1.45}
+.info{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#7d8794;color:white;display:grid;place-items:center;font-weight:800;font-size:18px}
+@media(max-width:520px){body{padding:20px 10px}.panel{padding:32px 16px 22px;border-radius:25px}.close{right:17px;top:17px;width:40px;height:40px}.hero-icon{width:88px;height:88px;margin-bottom:28px}h1{font-size:29px}.subtitle{font-size:17px;margin-bottom:32px}.options{gap:20px}.option{min-height:145px;padding:18px 48px 18px 17px;grid-template-columns:64px minmax(0,1fr);gap:14px;border-radius:21px}.option h2{font-size:20px}.option p{font-size:16px}.option-icon{width:62px;height:62px}.arrow{right:13px;width:43px;height:43px;font-size:22px}.pill{font-size:13px;padding:5px 9px}.demo-note{font-size:13px;padding:13px 14px}}
+@media(max-width:370px){.option{grid-template-columns:52px minmax(0,1fr);gap:11px;padding-left:13px}.option-icon{width:52px;height:52px}.option h2{font-size:18px}.option p{font-size:14px}.pill{font-size:11px}}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-mark">H</span> HARBORLINE</a><a class="back" href="/dashboard.html">← Back to Account</a></header>
-<main>
-<div class="heading"><h1>Send Money</h1><p class="sub">Swift &amp; Secure Money Transfer</p></div>
-<div class="options">
-<a class="option" href="/local-transfer.html" aria-label="Local Transfer information">
-<span class="arrow">→</span><span class="option-icon">⌂</span>
-<h2>Local Transfer</h2><p>Send money to local accounts instantly</p>
-<div class="meta"><span class="pill">✦ Instant</span><span class="pill blue">• 0% Fee</span></div>
+<main class="panel">
+<button class="close" type="button" aria-label="Close" onclick="location.href='/dashboard.html'">×</button>
+<div class="hero-icon" aria-hidden="true">➤</div>
+<h1>Send Money</h1>
+<p class="subtitle">Swift &amp; Secure Money Transfer</p>
+<section class="options" aria-label="Choose transfer type">
+<a class="option" href="/local-transfer.html">
+<span class="option-icon" aria-hidden="true">♟</span>
+<div><h2>Local Transfer</h2><p>Send money to local accounts instantly</p><div class="pills"><span class="pill">⚡ Instant</span><span class="pill blue">▣ 0% Fee</span></div></div>
+<span class="arrow" aria-hidden="true">→</span>
 </a>
-<a class="option" href="/international-transfer.html" aria-label="International Wire information">
-<span class="arrow">→</span><span class="option-icon">◎</span>
-<h2>International Wire</h2><p>Global transfers within 72 hours</p>
-<div class="meta"><span class="pill blue">✓ Secure</span><span class="pill">72hrs</span></div>
+<a class="option" href="/international-transfer.html">
+<span class="option-icon globe" aria-hidden="true">◎</span>
+<div><h2>International Wire</h2><p>Global transfers within 72 hours</p><div class="pills"><span class="pill secure">✓ Secure</span><span class="pill gold">◷ 72hrs</span></div></div>
+<span class="arrow" aria-hidden="true">→</span>
 </a>
-</div>
-
+</section>
+<div class="demo-note"><span class="info">i</span><span>Demo experience only. No money is sent, received, or processed. Use fictional details only.</span></div>
 </main>
 </body>
 </html>
