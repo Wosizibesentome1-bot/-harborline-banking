@@ -4,15 +4,16 @@
 <meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111b2b"><title>Account Balance | Harborline Banking</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:radial-gradient(ellipse at 50% 20%,#2b3d50 0%,#1d2a3c 43%,#111b2b 100%) fixed;color:#e8eef6}
-a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 clamp(18px,5vw,70px);display:flex;align-items:center;justify-content:space-between;background:rgba(15,24,39,.96);border-bottom:1px solid #344256}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.12em;font-size:15px}.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#c8eaff,#5bbce8);color:#10263d;display:grid;place-items:center;font-size:21px;font-weight:950}
-.home-link{border:1px solid #52647a;background:#202d40;color:#dceafa;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750}
-main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18px,5vw,48px)}
-.heading{margin-bottom:28px}.heading h1{font-size:clamp(25px,4vw,34px);letter-spacing:-1px;margin:0;color:#f0f5fb}.heading p{font-size:13px;color:#b4c0cf;margin:8px 0 0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;background:radial-gradient(ellipse at 50% 18%,#26354b 0%,#1b263b 48%,#10182c 100%) fixed;color:#e8eef6}
+a{color:inherit;text-decoration:none}
+.topbar{width:min(100%,760px);margin:0 auto;padding:30px 30px 24px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:0}
+.profile{display:flex;align-items:center;gap:14px;min-width:0}.avatar{width:58px;height:58px;border-radius:50%;border:2px solid #63718a;background:#34445e;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:800;flex:none}.welcome{font-size:14px;color:#c7d0df;margin:0 0 4px}.member-name{font-size:22px;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.header-actions{display:flex;gap:12px;align-items:center}.round-control{width:58px;height:58px;border:0;border-radius:50%;background:#354258;color:#fff;display:grid;place-items:center;font-size:23px}
+main{width:min(100%,760px);margin:0 auto;padding:20px 30px 46px}
+.heading{display:none}
 .balance-card{max-width:700px;min-height:250px;border:1px solid #347d8c;border-radius:22px;padding:clamp(25px,5vw,42px);background:linear-gradient(125deg,#123c59,#17677a);box-shadow:0 20px 50px #0003;display:flex;flex-direction:column;justify-content:center}
 .balance-label{font-size:12px;font-weight:800;letter-spacing:.13em;color:#d1e4ed}.balance-value{font-size:clamp(32px,6vw,48px);font-weight:850;letter-spacing:-1.5px;margin:20px 0 12px;color:#fff}.balance-sub{font-size:12px;color:#c0dce5}
-@media(max-width:520px){.topbar{height:68px;padding:0 14px}.brand{font-size:12px}.brand-mark{width:35px;height:35px}.home-link{padding:9px 11px;font-size:11px}main{padding:36px 16px}.balance-card{min-height:220px;border-radius:18px}}
+@media(max-width:520px){.topbar{padding:24px 20px 20px}.avatar{width:58px;height:58px}.member-name{font-size:20px;max-width:190px}.welcome{font-size:13px}.header-actions{gap:9px}.round-control{width:54px;height:54px}main{padding:24px 20px 42px}.balance-card{min-height:220px;border-radius:22px}}
 
 .account-switcher{max-width:700px;margin:18px 0 25px}
 .switcher-hint{display:flex;align-items:center;justify-content:center;gap:9px;color:#c0ccd9;font-size:12px;margin:0 0 12px}
@@ -28,23 +29,21 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-mark">H</span> HARBORLINE</a><button class="home-link" id="signOut" type="button">Sign out</button></header>
+<header class="topbar">
+<div class="profile"><div class="avatar" id="avatar">H</div><div><p class="welcome">Good day 👋</p><div class="member-name" id="greeting">Member</div></div></div>
+<div class="header-actions"><button class="round-control" id="signOut" type="button" aria-label="Sign out">↪</button></div>
+</header>
 <main>
-<div class="heading"><h1 id="greeting">Good day, Sample Member</h1></div>
 <section class="balance-card" aria-label="Illustrative sample account balance">
 <div class="balance-label" id="balanceLabel"> AVAILABLE BALANCE · EVERYDAY</div>
 <div class="balance-value" id="balanceValue">₦0.00</div>
 <div class="balance-sub"></div>
 </section>
-<section class="account-switcher" aria-label="Switch sample accounts">
-<p class="switcher-hint">↔ <span>Swipe to switch between accounts</span></p>
-
-</section>
 <section class="actions" aria-label="Sample account actions">
 <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
-<button class="action-btn" type="button" data-action="Send"><span class="action-icon">↑</span><span>Send</span></button>
+<button class="action-btn" type="button" data-action="Send"><span class="action-icon">➤</span><span>Send</span></button>
 <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
-<button class="action-btn" type="button" data-action="More"><span class="action-icon">•••</span><span>More</span></button>
+<button class="action-btn" type="button" data-action="More"><span class="action-icon">▦</span><span>More</span></button>
 </section>
 </main>
 <script>
@@ -60,7 +59,7 @@ else{
  fetch(API+'/api/me',{headers:{Authorization:'Bearer '+token}})
  .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Please sign in again.');return data})
  .then(data=>{
-  const p=data.profile;$('greeting').textContent='Good day, '+(p.fullName||'Sample Member');
+  const p=data.profile;const displayName=p.fullName||'Member';$('greeting').textContent=displayName;$('avatar').textContent=(displayName.trim()[0]||'M').toUpperCase();
   (p.accounts||[]).forEach(a=>{accountData[a.account_type]=a.balance_minor});
   selectAccount('everyday');
  })
@@ -78,4 +77,11 @@ document.querySelectorAll('[data-action]').forEach(button=>button.addEventListen
  else{}
 }));
 </script>
-</body></html>
+</body></html
+.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:38px auto 0}
+.action-btn{min-height:120px;border:0;background:transparent;color:#f2f5fa;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;font:600 16px inherit;cursor:pointer}
+.action-icon{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:#414b60;color:#fff;font-size:35px;line-height:1;box-shadow:0 3px 10px #0002}
+.action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
+.action-btn:active{transform:scale(.98)}
+@media(max-width:520px){.actions{gap:8px;margin-top:38px}.action-btn{min-height:110px;font-size:15px;gap:10px}.action-icon{width:82px;height:82px;font-size:32px}}
+>
