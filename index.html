@@ -747,7 +747,8 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 (function(){
  const params=new URLSearchParams(window.location.search);
  const requestedView=params.get('view');
- if(['login','register','dashboard'].includes(requestedView)){
+ if(requestedView==='dashboard'){window.location.replace('/dashboard.html');return;}
+ if(['login','register'].includes(requestedView)){
   window.addEventListener('DOMContentLoaded',function(){
    if(typeof showView!=='function') return;
    if(requestedView==='dashboard'){
