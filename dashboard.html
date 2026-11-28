@@ -23,7 +23,7 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 .action-btn{min-height:88px;border:1px solid #52677e;border-radius:15px;background:#202f43;color:#edf5fc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font:700 12px inherit;cursor:pointer}
 .action-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#31546b;color:#dff7ff;font-size:21px;line-height:1}
 .action-btn:active{transform:scale(.98)}
-.demo-toast{max-width:700px;margin-top:14px;min-height:18px;color:#c0dce5;font-size:12px;text-align:center}
+
 @media(max-width:520px){.account-option{flex-basis:46%}.actions{gap:8px}.action-btn{min-height:78px;font-size:11px;border-radius:12px}.action-icon{width:31px;height:31px}}
 </style>
 </head>
@@ -46,7 +46,6 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
 <button class="action-btn" type="button" data-action="More"><span class="action-icon">•••</span><span>More</span></button>
 </section>
-<p class="demo-toast" id="demoToast" role="status" aria-live="polite">Sample controls only · No real deposits or transfers are available.</p>
 </main>
 <script>
 const API='https://harborline-banking-api.onrender.com';
@@ -76,7 +75,7 @@ document.querySelector('.balance-card').addEventListener('touchstart',event=>{to
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
- else{$('demoToast').textContent=button.dataset.action+' is a visual demo control only. No real money movement or account service is available.';}
+ else{}
 }));
 </script>
 </body></html>
