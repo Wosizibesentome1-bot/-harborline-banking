@@ -745,10 +745,17 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 </style>
 <script>
 (function(){
- const requestedView=new URLSearchParams(window.location.search).get('view');
- if(requestedView==='login'||requestedView==='register'){
+ const params=new URLSearchParams(window.location.search);
+ const requestedView=params.get('view');
+ if(['login','register','dashboard'].includes(requestedView)){
   window.addEventListener('DOMContentLoaded',function(){
-   if(typeof showView==='function') showView(requestedView);
+   if(typeof showView!=='function') return;
+   if(requestedView==='dashboard'){
+    const name=sessionStorage.getItem('harbor_profile_name')||[sessionStorage.getItem('harbor_first'),sessionStorage.getItem('harbor_last')].filter(Boolean).join(' ')||'Sample Member';
+    const email=sessionStorage.getItem('harbor_email')||'';
+    const accountType=sessionStorage.getItem('harbor_account_type')||'Personal';
+    if(typeof setProfile==='function') setProfile(name,email,accountType+' sample account');
+   }else showView(requestedView);
   });
  }
 })();
