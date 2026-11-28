@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b2b">
+<title>Login | Harborline Banking</title>
+<style>
+:root{color-scheme:dark;--bg:#111b2b;--panel:#202d40;--line:#405168;--text:#f3f7fc;--muted:#aebdcd;--accent:#54b8e8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--text);background:radial-gradient(ellipse at 18% 12%,#29435c 0%,#1b293b 43%,#101a29 100%);display:flex;flex-direction:column}
+.top{height:78px;padding:0 clamp(20px,6vw,86px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:12px;color:#f4f8fc;text-decoration:none;font-weight:850;letter-spacing:.13em;font-size:14px}
+.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#c8eaff,#5bbce8);display:grid;place-items:center;color:#10263d;font-size:20px;font-weight:950;box-shadow:0 7px 22px #51b8e833}
+.home{color:#c1d0df;text-decoration:none;font-size:13px}.home:hover{color:#fff}
+main{width:min(1080px,calc(100% - 36px));margin:auto;display:grid;grid-template-columns:1fr minmax(320px,450px);gap:clamp(35px,8vw,110px);align-items:center;padding:55px 0 65px}
+.intro .eyebrow{color:#75c9f2;font-size:11px;font-weight:850;letter-spacing:.2em}
+.intro h1{font-size:clamp(38px,5vw,59px);line-height:1.08;letter-spacing:-.045em;margin:17px 0;color:#f5f8fc;max-width:520px}
+.intro p{max-width:460px;color:#b6c5d5;font-size:16px;line-height:1.8;margin:0}
+.points{display:grid;gap:14px;margin-top:35px;color:#cbd7e3;font-size:13px}.points span{display:flex;align-items:center;gap:12px}.tick{width:25px;height:25px;border:1px solid #4c7188;border-radius:50%;display:grid;place-items:center;color:#78d5c4;font-size:12px}
+.card{padding:38px 36px 30px;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(150deg,#243449ed,#192638f5);box-shadow:0 30px 85px #0005;backdrop-filter:blur(14px)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.card-top small{color:#8fa6bb;font-size:10px;font-weight:800;letter-spacing:.17em}.secure{font-size:11px;color:#9ed9cb;border:1px solid #39766d;border-radius:30px;padding:7px 10px}
+.card h2{font-size:29px;letter-spacing:-.03em;margin:0 0 8px}.lead{font-size:13px;line-height:1.6;color:#aebdcd;margin:0 0 27px}
+label{display:block;font-size:12px;font-weight:700;color:#dce7f2;margin:17px 0 8px}
+input{width:100%;height:51px;border:1px solid #4a5c72;border-radius:11px;background:#172437;color:#f4f8fc;padding:0 14px;font:inherit;outline:none;transition:border .2s,box-shadow .2s}
+input::placeholder{color:#8092a6}input:focus{border-color:#56bce9;box-shadow:0 0 0 3px #56bce922}
+.submit{width:100%;height:52px;margin-top:23px;border:0;border-radius:11px;background:linear-gradient(100deg,#078bc8,#0871a8);color:#fff;font-weight:800;font-size:14px;box-shadow:0 9px 24px #078bc833;cursor:pointer}.submit:hover{filter:brightness(1.1)}
+.error{min-height:18px;color:#ffb6a9;font-size:12px;margin-top:10px}
+.divider{display:flex;align-items:center;gap:12px;color:#8294a8;font-size:10px;letter-spacing:.13em;margin:24px 0 17px}.divider:before,.divider:after{content:"";height:1px;background:#ffffff1b;flex:1}
+.create{display:block;text-align:center;color:#79cafa;font-size:13px;font-weight:750;text-decoration:none}.create:hover{text-decoration:underline}
+.note{margin:24px 0 0;padding:13px 14px;border-radius:11px;background:#17283a;border:1px solid #354a60;color:#9eafc1;font-size:11px;line-height:1.6}
+footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;border-top:1px solid #ffffff12}
+@media(max-width:760px){main{grid-template-columns:1fr;gap:30px;padding:38px 0 45px}.intro{text-align:center}.intro h1,.intro p{margin-left:auto;margin-right:auto}.points{display:none}.card{width:min(100%,480px);margin:auto;padding:30px 24px}.top{height:68px}}
+@media(max-width:390px){.card{padding:26px 19px}.card h2{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="home" href="/">← Back to Home</a></header>
+<main>
+<section class="intro"><div class="eyebrow">MEMBER ACCESS</div><h1>Your Harborline space, all in one place.</h1><p>Continue to your sample account overview with a clean, simple sign-in experience.</p><div class="points"><span><i class="tick">✓</i> A clear view of your sample account</span><span><i class="tick">✓</i> Your profile details in one place</span><span><i class="tick">✓</i> Designed for a smooth, simple experience</span></div></section>
+<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Sample access</span></div><h2>Sign in</h2><p class="lead">Enter your sample profile details to open the account overview.</p>
+<form id="loginForm" novalidate>
+<label for="displayName">Full name</label><input id="displayName" name="displayName" maxlength="60" autocomplete="name" placeholder="Enter your full name" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="name@example.com" required>
+<div class="error" id="error" role="alert"></div><button class="submit" type="submit">Continue to account overview <span aria-hidden="true">→</span></button>
+</form>
+<div class="divider">NEW TO HARBORLINE?</div><a class="create" href="/register.html">Create a sample profile</a>
+<p class="note">This is a fictional website demonstration. This page does not authenticate a real bank account. Do not enter passwords, payment details, or sensitive personal information. All account information and balances shown are illustrative samples only.</p>
+</section>
+</main>
+<footer>© <span id="year"></span> Harborline Banking · Fictional website concept.</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const savedName=sessionStorage.getItem('harbor_profile_name');const savedEmail=sessionStorage.getItem('harbor_email');
+if(savedName)document.getElementById('displayName').value=savedName;
+if(savedEmail)document.getElementById('email').value=savedEmail;
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('displayName').value.trim();const email=document.getElementById('email').value.trim();const error=document.getElementById('error');error.textContent='';if(!name){error.textContent='Please enter your full name.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';return}sessionStorage.setItem('harbor_profile_name',name);sessionStorage.setItem('harbor_email',email);window.location.href='/?view=dashboard'});
+</script>
+</body></html>
