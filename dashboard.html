@@ -64,7 +64,6 @@ else{
   const p=data.profile;$('greeting').textContent='Good day, '+(p.fullName||'Sample Member');
   (p.accounts||[]).forEach(a=>{accountData[a.account_type]=a.balance_minor});
   selectAccount('everyday');
-  if(data.history&&data.history.length){$('demoToast').textContent='Your demo balance is saved to your sample profile. All amounts are fictional.'}
  })
  .catch(()=>signOut());
 }
