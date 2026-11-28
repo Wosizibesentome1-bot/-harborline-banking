@@ -5,7 +5,6 @@ databases:
     databaseName: harborline_demo_db
     user: harborline_demo_db_user
     postgresMajorVersion: "18"
-    diskSizeGB: 1
     ipAllowList: []
 
 services:
