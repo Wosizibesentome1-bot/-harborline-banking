@@ -32,7 +32,7 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 <main>
 <div class="heading"><h1 id="greeting">Good day, Sample Member</h1></div>
 <section class="balance-card" aria-label="Illustrative sample account balance">
-<div class="balance-label" id="balanceLabel">SAMPLE AVAILABLE BALANCE · EVERYDAY</div>
+<div class="balance-label" id="balanceLabel"> AVAILABLE BALANCE · EVERYDAY</div>
 <div class="balance-value" id="balanceValue">₦0.00</div>
 <div class="balance-sub"></div>
 </section>
@@ -67,7 +67,7 @@ else{
  .catch(()=>signOut());
 }
 function selectAccount(key){
- const label=key==='everyday'?'SAMPLE AVAILABLE BALANCE · EVERYDAY':'SAMPLE AVAILABLE BALANCE · SAVINGS';
+ const label=key==='everyday'?' AVAILABLE BALANCE · EVERYDAY':' AVAILABLE BALANCE · SAVINGS';
  $('balanceLabel').textContent=label;$('balanceValue').textContent=money(accountData[key]);
 }
 let touchStartX=0;
