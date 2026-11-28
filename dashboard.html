@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}
 .member-name{font-size:22px;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
 .round-control{width:56px;height:56px;border:1px solid #46546a;border-radius:50%;background:#354258;color:#fff;display:grid;place-items:center;font-size:22px;cursor:pointer;box-shadow:0 5px 16px #0002}
 main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
-.account-overview{max-width:700px;padding:0 22px 22px;border:1px solid #52627a;border-radius:28px;background:linear-gradient(145deg,#24364e,#18263b);box-shadow:0 20px 48px #0004}
+.account-overview{width:calc(100% + 60px);max-width:none;margin-left:-30px;padding:0 52px 26px;border:1px solid #52627a;border-radius:0 0 28px 28px;background:linear-gradient(145deg,#24364e,#18263b);box-shadow:0 20px 48px #0004}
 .balance-card{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:205px;border:1px solid #3a9ab0;border-radius:22px;padding:24px 27px;background:linear-gradient(125deg,#123c59,#17677a);box-shadow:0 14px 32px #0003;display:flex;flex-direction:column;justify-content:center}
 .balance-card:before,.balance-card:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
 .balance-card:before{width:190px;height:190px;right:-55px;top:-85px;background:#ffffff12;border:1px solid #ffffff12}
@@ -44,7 +44,7 @@ main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
 .quick-heading h2{margin:0;font-size:18px;letter-spacing:.01em;color:#f4f7fc;font-weight:750}
 .quick-heading p{margin:5px 0 0;font-size:12px;color:#9eacc0}
 .quick-mark{width:34px;height:4px;border-radius:8px;background:linear-gradient(90deg,#ffd21b,#4aa7c8);margin-bottom:4px}
-.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:17px}
+.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px auto 0}
 .action-btn{min-height:88px;border:1px solid rgba(147,166,191,.18);border-radius:17px;background:linear-gradient(155deg,rgba(67,84,109,.94),rgba(39,52,73,.94));color:#f2f5fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font:600 13px inherit;cursor:pointer;box-shadow:0 8px 18px #0003;transition:transform .18s,border-color .18s}
 .action-btn:hover{transform:translateY(-3px);border-color:#7189a7}
 .action-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#52627b;color:#fff;font-size:24px;line-height:1;box-shadow:inset 0 1px 0 #ffffff20,0 4px 10px #0003}
@@ -57,9 +57,9 @@ main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
  .welcome{font-size:13px}
  .round-control{width:52px;height:52px}
  main{padding:0 16px 42px}
- .account-overview{padding:0 16px 16px;border-radius:25px}
+ .account-overview{width:calc(100% + 32px);margin-left:-16px;padding:0 16px 20px;border-radius:0 0 25px 25px}
  .balance-card{min-height:190px;border-radius:20px;padding:21px}
- .actions{gap:9px;margin-top:15px}
+ .actions{gap:9px;margin-top:23px}
  .balance-tools{margin-top:12px;gap:8px}
  .balance-eye,.theme-toggle{min-height:40px;padding:0 11px;font-size:12px}
  .action-btn{min-height:82px;border-radius:15px;font-size:12px;gap:6px}
