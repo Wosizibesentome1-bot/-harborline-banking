@@ -9,22 +9,19 @@
 .shell{max-width:780px;margin:auto}.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;color:#f3f7fc;text-decoration:none;font-size:16px;font-weight:850;letter-spacing:.12em}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#c8eaff,#5bbce8);color:#10263d;display:grid;place-items:center;font-size:20px;font-weight:950}.back{color:#bcd0e2;text-decoration:none;font-size:13px}.card{max-width:690px;margin:0 auto;padding:35px 42px 26px;border:1px solid #3a4a60;border-radius:25px;background:linear-gradient(145deg,#202d40,#1a2637);box-shadow:0 25px 65px #0004}.steps{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 35px;max-width:560px}.steps i{height:1px;background:#4b5a6d;flex:1}.step{display:flex;align-items:center;gap:8px;color:#92a2b5;white-space:nowrap;font-size:12px}.step span{width:29px;height:29px;border:1px solid #596a7e;border-radius:50%;display:grid;place-items:center;font-weight:800}.step.active{color:#eaf5ff}.step.active span,.step.complete span{background:#c8eaff;border-color:#c8eaff;color:#132b40}.step.complete{color:#b9d9ec}.heading{text-align:center;margin-bottom:28px}.kicker{font-size:10px;letter-spacing:.17em;color:#70c9f4;font-weight:850}.heading h1{font-size:34px;color:#f3f7fc;margin:9px 0 5px}.heading p{color:#b3c0cf;font-size:14px;margin:0}.progress{display:inline-block;margin-top:17px;padding:7px 13px;border-radius:30px;background:#293b51;color:#c4d1df;font-size:11px}.panel h2{font-size:20px;color:#f2f6fb;margin:0 0 6px}.panel>p{font-size:13px;color:#aebdcd;margin:0 0 22px}.field{margin:16px 0}.field label{display:block;color:#dce7f2;font-size:13px;margin-bottom:8px}.field input,.field select{width:100%;min-height:49px;border:1px solid #46566b;border-radius:11px;background:#172437;color:#f2f6fb;padding:13px 14px;font:inherit}.field input::placeholder{color:#8e9eb1}.google-wrap{display:flex;justify-content:center;margin:17px 0 12px}.google-btn{width:100%;min-height:52px;border:1px solid #d5dce5;border-radius:11px;background:#fff;color:#263238;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}.google-btn:disabled{opacity:.55;cursor:not-allowed}.google-btn img{width:20px;height:20px}.hint{font-size:12px;color:#aebdcd;text-align:center;line-height:1.6;margin:0 0 19px}.selected{display:none;padding:13px 15px;border-radius:11px;border:1px solid #2e7c6d;background:#173d38;color:#c8f4e8;font-size:13px;margin:15px 0}.note{border:1px solid #46566b;background:#26364a;border-radius:13px;padding:14px;color:#c5d2df;font-size:12px;line-height:1.6;margin-top:18px}.actions{display:flex;gap:12px;margin-top:25px}.actions a,.actions button{min-height:49px;border-radius:12px;padding:0 22px;font-weight:800;cursor:pointer;font:inherit;display:flex;align-items:center;justify-content:center;text-decoration:none}.backbtn{background:transparent;border:1px solid #53657a;color:#dce7f2}.next{flex:1;border:0;background:linear-gradient(100deg,#078bc8,#0871a8);color:white;font-weight:800}.error{color:#ffb5a8;font-size:12px;margin-top:10px;min-height:18px}.footer{text-align:center;border-top:1px solid #ffffff18;padding-top:18px;margin:22px 0 0;color:#8999ab;font-size:11px}
 @media(max-width:600px){body{padding:0 12px 28px}.header{height:68px;margin-bottom:20px}.card{padding:25px 18px 22px;border-radius:19px}.steps{gap:4px;margin-bottom:27px}.step{flex-direction:column;gap:5px;font-size:10px}.step span{width:27px;height:27px}.steps i{margin-bottom:16px}.heading h1{font-size:29px}.actions a,.actions button{padding:0 16px}}
 </style>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+
 </head>
 <body><main class="shell">
 <header class="header"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="back" href="/register.html">← Back</a></header>
 <section class="card">
 <div class="steps"><div class="step complete"><span>✓</span><b>Personal</b></div><i></i><div class="step active"><span>2</span><b>Contact</b></div><i></i><div class="step"><span>3</span><b>Account</b></div><i></i><div class="step"><span>4</span><b>Security</b></div></div>
-<div class="heading"><span class="kicker">HARBORLINE BANKING</span><h1>Contact Information</h1><p>Select your Google account and add your contact details.</p><div class="progress">Step <strong>2</strong> of 4</div></div>
-<section class="panel"><h2>Connect your Google account</h2><p>Use Google's secure account chooser to select an account.</p>
-<div class="google-wrap"><button class="google-btn" id="googleBtn" type="button" disabled><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">Continue with Google</button></div>
-<p class="hint" id="googleHint">Google sign-in needs the website owner's OAuth Client ID before account selection can be activated.</p>
-<div class="selected" id="selected"></div>
-<div class="field"><label for="email">Google Email Address</label><input id="email" type="email" placeholder="Choose your Google account above" readonly></div>
+<div class="heading"><span class="kicker">HARBORLINE BANKING</span><h1>Contact Information</h1><p>Add your email address and contact details.</p><div class="progress">Step <strong>2</strong> of 4</div></div>
+<section class="panel"><h2>Contact Details</h2><p>Enter an email address where you can be reached.</p>
+<div class="field"><label for="email">Email Address *</label><input id="email" type="email" placeholder="name@example.com" maxlength="100" autocomplete="email" required></div>
 <div class="field"><label for="phone">Phone Number (optional)</label><input id="phone" type="tel" placeholder="Enter a phone number" maxlength="24"></div>
-<div class="field"><label for="country">Country</label><select id="country"><option value="">Select your country</option><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Ghana</option><option>South Africa</option><option>Other</option></select></div>
+<div class="field"><label for="country">Country</label><select id="country"><option value="">Select your country</option></select></div>
 <div class="field"><label for="city">City (optional)</label><input id="city" placeholder="Enter your city" maxlength="60"></div>
-<div class="note">This is a fictional website demonstration. Google sign-in is intended only to identify the selected account for this sample profile. Do not provide banking, payment, identity or password information. No real bank account is created.</div>
+<div class="note">This is a fictional website demonstration. Use sample contact details only. Do not provide banking, payment, identity or password information. No real bank account is created.</div>
 <div class="error" id="error" role="alert"></div>
 <div class="actions"><a class="backbtn" href="/register.html">Back</a><button class="next" id="next" type="button">Next →</button></div>
 </section>
@@ -32,34 +29,20 @@
 </section></main>
 <script>
 const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
-const GOOGLE_CLIENT_ID='YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com';
-function onGoogleCredential(response){
- try{
-  const payload=JSON.parse(atob(response.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-  if(!payload.email)throw new Error('No email was returned.');
-  $('email').value=payload.email;
-  $('selected').textContent='Google account selected: '+payload.email;
-  $('selected').style.display='block';
-  sessionStorage.setItem('harbor_email',payload.email);
-  sessionStorage.setItem('harbor_google_name',payload.name||'');
- }catch(e){$('error').textContent='We could not read the selected Google account. Please try again.'}
-}
-function setupGoogle(){
- if(GOOGLE_CLIENT_ID.startsWith('YOUR_'))return;
- if(!window.google?.accounts?.id){setTimeout(setupGoogle,250);return}
- google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogleCredential,auto_select:false});
- $('googleBtn').disabled=false;
- $('googleHint').textContent='You will choose an account in Google’s secure sign-in window.';
- $('googleBtn').onclick=()=>google.accounts.id.prompt();
-}
-setupGoogle();
+// ISO country and territory codes; names are displayed in the visitor's browser language.
+const countryCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+const names=new Intl.DisplayNames([navigator.language||'en'],{type:'region'});
+const countrySelect=$('country');
+countryCodes.map(code=>({code,name:names.of(code)||code})).sort((a,b)=>a.name.localeCompare(b.name)).forEach(item=>{const option=document.createElement('option');option.value=item.name;option.textContent=item.name;countrySelect.appendChild(option)});
 $('phone').value=sessionStorage.getItem('harbor_phone')||'';
 $('country').value=sessionStorage.getItem('harbor_country')||'';
 $('city').value=sessionStorage.getItem('harbor_city')||'';
 $('email').value=sessionStorage.getItem('harbor_email')||'';
-if($('email').value){$('selected').textContent='Google account selected: '+$('email').value;$('selected').style.display='block'}
 $('next').onclick=()=>{
- if(!$('email').value){$('error').textContent='Please select your Google account first.';return}
+ const email=$('email').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('error').textContent='Please enter a valid email address.';$('email').focus();return}
+ if(!$('country').value){$('error').textContent='Please select your country.';$('country').focus();return}
+ sessionStorage.setItem('harbor_email',email);
  sessionStorage.setItem('harbor_phone',$('phone').value.trim());
  sessionStorage.setItem('harbor_country',$('country').value);
  sessionStorage.setItem('harbor_city',$('city').value.trim());
