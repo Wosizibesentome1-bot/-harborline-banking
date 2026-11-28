@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f7fb">
+<title>Deposit Funds | Harborline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f5f8fc,#eaf1fb);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#172033;padding-bottom:110px}
+header{max-width:720px;margin:auto;padding:22px 24px 18px;display:flex;align-items:center;gap:16px}
+.back{width:44px;height:44px;border:0;border-radius:50%;background:#eef1f6;color:#4c586b;font-size:26px;cursor:pointer}
+header h1{font-size:20px;margin:0;font-weight:750;color:#303b4d}
+main{max-width:720px;margin:0 auto;padding:12px 24px 32px}
+.panel{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 38px #19395b17;border:1px solid #e9edf3}
+.hero{background:radial-gradient(circle at 90% 12%,#ffffff20 0 100px,transparent 101px),linear-gradient(130deg,#159dd8,#0871aa 80%);color:#fff;text-align:center;padding:42px 24px 38px}
+.hero-icon{width:82px;height:82px;border-radius:20px;background:#ffffff27;display:grid;place-items:center;margin:0 auto 25px;font-size:38px}
+.hero h2{font-size:clamp(27px,5vw,36px);margin:0 0 15px;letter-spacing:-.7px}
+.hero p{font-size:16px;line-height:1.55;margin:0;color:#e6f5ff}
+.form-area{padding:28px 24px 30px}
+label.heading{display:block;font-size:17px;font-weight:750;color:#394456;margin:0 0 18px}
+.methods{display:grid;gap:13px}
+.method{width:100%;display:flex;align-items:center;gap:16px;text-align:left;border:1.5px solid #e1e5eb;border-radius:18px;background:#fff;padding:17px 18px;min-height:88px;cursor:pointer;color:#172033}
+.method.selected{border-color:#70c5eb;box-shadow:0 5px 14px #188ac51a}
+.method-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;color:white;font-size:24px;flex:none;background:linear-gradient(145deg,#8b6bf0,#673bd4)}
+.method:nth-child(2) .method-icon{background:linear-gradient(145deg,#42d58b,#0c9f6b)}
+.method:nth-child(3) .method-icon{background:linear-gradient(145deg,#5a9bf7,#2864d8)}
+.method:nth-child(4) .method-icon{background:linear-gradient(145deg,#55a0f0,#2764ce)}
+.method:nth-child(5) .method-icon{background:linear-gradient(145deg,#ffc33f,#f08a12)}
+.method-name{font-size:17px;font-weight:750;flex:1}
+.radio{width:22px;height:22px;border:2px solid #cbd0d8;border-radius:50%;position:relative;flex:none}
+.method.selected .radio{border-color:#269ed2}
+.method.selected .radio:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#269ed2}
+.amount-box{margin-top:26px;padding:24px 20px;border:1px solid #edf0f5;border-radius:19px;background:#fbfcfe;box-shadow:0 3px 8px #17203308}
+.amount-box label{display:block;font-size:17px;font-weight:750;color:#414b5a;margin-bottom:16px}
+.amount-input{display:flex;align-items:center;gap:12px;border:2px solid #d9effb;border-radius:16px;background:#fff;padding:16px 18px}
+.amount-input span{font-size:23px;font-weight:800;color:#697386}
+.amount-input input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:29px;font-weight:800;color:#283448}
+.amount-input input::placeholder{color:#a5adba}
+.presets{display:flex;flex-wrap:wrap;gap:11px;margin-top:18px}
+.preset{border:0;border-radius:15px;padding:12px 16px;background:#f0f2f6;color:#303a4b;font-size:16px;font-weight:700;cursor:pointer}
+.continue{width:100%;margin-top:28px;border:0;border-radius:17px;padding:18px 14px;background:linear-gradient(105deg,#69c4e9,#54a9d5);color:#fff;font-size:19px;font-weight:800;box-shadow:0 9px 20px #2498cb30;cursor:pointer}
+.back-dashboard{width:100%;margin-top:13px;border:1.5px solid #d5d9df;border-radius:16px;padding:16px;background:#fff;color:#3d4757;font-size:17px;font-weight:750;cursor:pointer}
+.disclosure{margin-top:20px;padding:19px 20px;border:1px solid #e4edf6;border-radius:18px;background:#f8fbff;display:flex;gap:14px;color:#657184;font-size:13px;line-height:1.55}
+.disclosure b{display:block;color:#263449;font-size:15px;margin-bottom:5px}.shield{font-size:24px;color:#239bd0}
+.notice{display:none;margin-top:16px;padding:15px;border-radius:14px;background:#fff5dc;color:#76550e;font-size:14px;line-height:1.5}
+.bottom-nav{position:fixed;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),680px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:12px 8px;background:#ffffffed;backdrop-filter:blur(15px);border:1px solid #edf0f4;border-radius:28px;box-shadow:0 12px 35px #263d5b22}
+.bottom-nav button{border:0;background:transparent;color:#697386;display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px 2px;font-size:12px;font-weight:650;cursor:pointer}
+.bottom-nav span{font-size:24px;line-height:1.2}
+@media(max-width:480px){header{padding:18px 18px 12px}main{padding:10px 16px 28px}.hero{padding:38px 20px 34px}.form-area{padding:24px 18px}.method{min-height:82px;padding:14px}.method-icon{width:54px;height:54px}.amount-box{padding:21px 16px}.amount-input input{font-size:26px}.preset{padding:11px 14px;font-size:15px}}
+</style>
+</head>
+<body>
+<header><button class="back" type="button" onclick="location.href='/dashboard.html'" aria-label="Back">‹</button><h1>Deposit Funds</h1></header>
+<main>
+<section class="panel">
+ <div class="hero"><div class="hero-icon">🐷</div><h2>Fund Your Account</h2><p>Choose a preferred method and enter an amount to preview the deposit flow.</p></div>
+ <div class="form-area">
+  <label class="heading">Select Deposit Method</label>
+  <div class="methods" id="methods">
+   <button class="method" type="button" data-method="Credit Card"><span class="method-icon">▤</span><span class="method-name">Credit Card</span><span class="radio"></span></button>
+   <button class="method" type="button" data-method="USDT"><span class="method-icon">◈</span><span class="method-name">USDT</span><span class="radio"></span></button>
+   <button class="method" type="button" data-method="Bank Transfer"><span class="method-icon">▥</span><span class="method-name">Bank Transfer</span><span class="radio"></span></button>
+   <button class="method" type="button" data-method="PayPal"><span class="method-icon">ℙ</span><span class="method-name">PayPal</span><span class="radio"></span></button>
+   <button class="method" type="button" data-method="Bitcoin"><span class="method-icon">₿</span><span class="method-name">Bitcoin</span><span class="radio"></span></button>
+  </div>
+  <div class="amount-box"><label for="amount">Deposit Amount</label><div class="amount-input"><span>₦</span><input id="amount" type="number" min="1" step="0.01" inputmode="decimal" placeholder="0.00"></div><div class="presets"><button class="preset" data-value="100">₦100</button><button class="preset" data-value="500">₦500</button><button class="preset" data-value="1000">₦1,000</button><button class="preset" data-value="5000">₦5,000</button><button class="preset" data-value="10000">₦10,000</button></div></div>
+  <button class="continue" id="continue">▤ &nbsp; Continue to Deposit</button>
+  <button class="back-dashboard" type="button" onclick="location.href='/dashboard.html'">← &nbsp; Back to Dashboard</button>
+  <div class="notice" id="notice" role="status"></div>
+ </div>
+</section>
+<div class="disclosure"><span class="shield">ⓘ</span><div><b>Demo Deposit Preview</b>This is a fictional banking demo. No deposits, card payments, bank transfers or cryptocurrency payments are accepted or processed. Do not enter payment or wallet details.</div></div>
+</main>
+<nav class="bottom-nav" aria-label="Dashboard navigation">
+ <button onclick="location.href='/dashboard.html#activityTitle'"><span>⌁</span>Activity</button>
+ <button onclick="location.href='/send.html'"><span>➤</span>Transfer</button>
+ <button onclick="location.href='/dashboard.html'"><span>⌂</span>Home</button>
+ <button onclick="document.getElementById('notice').style.display='block';document.getElementById('notice').textContent='Card features are a visual demo preview only.'"><span>▤</span>Cards</button>
+ <button onclick="location.href='/dashboard.html'"><span>♙</span>Profile</button>
+</nav>
+<script>
+let selected='';
+document.querySelectorAll('.method').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.method').forEach(item=>item.classList.remove('selected'));
+ button.classList.add('selected');selected=button.dataset.method;
+}));
+document.querySelectorAll('.preset').forEach(button=>button.addEventListener('click',()=>{document.getElementById('amount').value=button.dataset.value;}));
+document.getElementById('continue').addEventListener('click',()=>{
+ const amount=Number(document.getElementById('amount').value),notice=document.getElementById('notice');
+ notice.style.display='block';
+ if(!selected||!Number.isFinite(amount)||amount<=0){notice.textContent='Select a deposit method and enter a valid amount to preview.';return;}
+ notice.textContent='Demo preview only: '+selected+' selected for ₦'+amount.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})+'. No payment will be taken and your sample balance will not change.';
+});
+</script>
+</body>
+</html>
