@@ -18,7 +18,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({
-  origin: process.env.FRONTEND_ORIGIN.split(',').map(s => s.trim()),
+  origin: [...process.env.FRONTEND_ORIGIN.split(',').map(s => s.trim()), 'https://harborline-admin-panel.onrender.com'],
   methods: ['GET', 'POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -35,6 +35,7 @@ const pool = new Pool({
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false });
 const registerLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false });
 const adminLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 6, standardHeaders: 'draft-7', legacyHeaders: false });
+const publicAdminLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 60, standardHeaders: 'draft-7', legacyHeaders: false });
 
 function issueToken(subject, role) {
   return jwt.sign({ role }, process.env.JWT_SECRET, { subject: String(subject), expiresIn: '12h', issuer: 'harborline-demo' });
@@ -184,6 +185,28 @@ app.get('/api/me', requireAuth('user'), async (req, res) => {
     res.status(500).json({ error: 'Unable to load your sample profile.' });
   }
 });
+
+app.get('/api/public-admin/stats', publicAdminLimiter, async (_req, res) => {
+  try { const r=await pool.query(`SELECT COUNT(DISTINCT u.id)::int AS profiles, COALESCE(SUM(a.balance_minor),0)::text AS total_minor FROM demo_users u LEFT JOIN demo_accounts a ON a.user_id=u.id`); const ledger=await pool.query('SELECT COUNT(*)::int AS adjustments FROM demo_ledger'); res.json({profiles:r.rows[0].profiles,totalMinor:r.rows[0].total_minor,adjustments:ledger.rows[0].adjustments}); }
+  catch(err){console.error(err.message);res.status(500).json({error:'Unable to load demo summary.'});}
+});
+app.get('/api/public-admin/profiles', publicAdminLimiter, async (req,res)=>{
+  const search=String(req.query.search||'').trim().slice(0,20);
+  try { const r=await pool.query(`SELECT u.id, COALESCE(MAX(a.balance_minor) FILTER (WHERE a.account_type='everyday'),0)::text AS everyday_minor, COALESCE(MAX(a.balance_minor) FILTER (WHERE a.account_type='savings'),0)::text AS savings_minor FROM demo_users u LEFT JOIN demo_accounts a ON a.user_id=u.id WHERE ($1='' OR u.id::text=$1) GROUP BY u.id ORDER BY u.id DESC LIMIT 100`,[search]); res.json({profiles:r.rows.map(x=>({id:x.id,everydayMinor:x.everyday_minor,savingsMinor:x.savings_minor}))});}
+  catch(err){console.error(err.message);res.status(500).json({error:'Unable to load sample profiles.'});}
+});
+app.get('/api/public-admin/profiles/:id', publicAdminLimiter, async(req,res)=>{
+  try { const user=await pool.query('SELECT id FROM demo_users WHERE id=$1',[req.params.id]); if(!user.rows[0])return res.status(404).json({error:'Sample profile not found.'}); const accounts=await pool.query('SELECT account_type,balance_minor FROM demo_accounts WHERE user_id=$1',[req.params.id]); const history=await pool.query('SELECT direction,amount_minor,reason,created_at FROM demo_ledger WHERE user_id=$1 ORDER BY created_at DESC LIMIT 30',[req.params.id]); const balance=type=>String((accounts.rows.find(a=>a.account_type===type)||{}).balance_minor||0); res.json({profile:{id:user.rows[0].id,everydayMinor:balance('everyday'),savingsMinor:balance('savings')},history:history.rows.map(x=>({direction:x.direction,amountMinor:x.amount_minor,reason:x.reason,createdAt:x.created_at}))});}
+  catch(err){console.error(err.message);res.status(500).json({error:'Unable to load sample account.'});}
+});
+app.post('/api/public-admin/profiles/:id/adjust', publicAdminLimiter, async(req,res)=>{
+  const accountType=String(req.body.accountType||''),direction=String(req.body.direction||''),reason=String(req.body.reason||'').trim().slice(0,240),amountMinor=toMinorUnits(req.body.amount);
+  if(!['everyday','savings'].includes(accountType)||!['add','subtract'].includes(direction)||!reason||!amountMinor)return res.status(400).json({error:'Enter a valid amount, account, adjustment type and reason.'});
+  const client=await pool.connect();
+  try { await client.query('BEGIN'); const locked=await client.query('SELECT a.id,a.balance_minor FROM demo_accounts a JOIN demo_users u ON u.id=a.user_id WHERE u.id=$1 AND a.account_type=$2 FOR UPDATE',[req.params.id,accountType]); if(!locked.rows[0]){await client.query('ROLLBACK');return res.status(404).json({error:'Sample account not found.'});} const current=Number(locked.rows[0].balance_minor),next=direction==='add'?current+amountMinor:current-amountMinor; if(!Number.isSafeInteger(next)||next<0){await client.query('ROLLBACK');return res.status(400).json({error:'This adjustment would make the sample balance negative or too large.'});} await client.query('UPDATE demo_accounts SET balance_minor=$1 WHERE id=$2',[next,locked.rows[0].id]); await client.query('INSERT INTO demo_ledger(user_id,account_id,direction,amount_minor,reason,admin_username,balance_after_minor) VALUES($1,$2,$3,$4,$5,$6,$7)',[req.params.id,locked.rows[0].id,direction,amountMinor,reason,'public-demo-panel',next]); await client.query('COMMIT');res.json({ok:true,balanceMinor:String(next),accountType});}
+  catch(err){await client.query('ROLLBACK');console.error('Public demo adjustment error:',err.message);res.status(500).json({error:'Unable to update the illustrative balance.'});} finally{client.release();}
+});
+
 app.post('/api/admin/login', adminLimiter, (req, res) => {
   const username = String(req.body.username || '');
   const password = String(req.body.password || '');
