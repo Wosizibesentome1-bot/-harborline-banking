@@ -242,6 +242,7 @@ document.querySelectorAll('[data-demo-info]').forEach(button=>button.addEventLis
 }));
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
+ if(button.dataset.action==='Top Up'){window.location.href='/deposit.html';}
 }));
 </script>
 </body>
