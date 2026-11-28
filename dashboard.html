@@ -38,10 +38,7 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 </section>
 <section class="account-switcher" aria-label="Switch sample accounts">
 <p class="switcher-hint">↔ <span>Swipe to switch between accounts</span></p>
-<div class="account-rail" id="accountRail" aria-label="Account selector">
-<button class="account-option" type="button" data-account="everyday" aria-label="Show first sample balance" aria-pressed="true"></button>
-<button class="account-option" type="button" data-account="savings" aria-label="Show second sample balance" aria-pressed="false"></button>
-</div>
+
 </section>
 <section class="actions" aria-label="Sample account actions">
 <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
@@ -71,16 +68,13 @@ else{
  })
  .catch(()=>signOut());
 }
-const rail=$('accountRail');
 function selectAccount(key){
  const label=key==='everyday'?'SAMPLE AVAILABLE BALANCE · EVERYDAY':'SAMPLE AVAILABLE BALANCE · SAVINGS';
  $('balanceLabel').textContent=label;$('balanceValue').textContent=money(accountData[key]);
- rail.querySelectorAll('.account-option').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.account===key)));
 }
-rail.querySelectorAll('.account-option').forEach(button=>button.addEventListener('click',()=>selectAccount(button.dataset.account)));
 let touchStartX=0;
-rail.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
-rail.addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
+document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
+document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
  else{$('demoToast').textContent=button.dataset.action+' is a visual demo control only. No real money movement or account service is available.';}
