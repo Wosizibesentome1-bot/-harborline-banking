@@ -19,18 +19,19 @@ a{color:inherit;text-decoration:none}
 .member-name{font-size:22px;font-weight:750;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
 .round-control{width:56px;height:56px;border:1px solid #46546a;border-radius:50%;background:#354258;color:#fff;display:grid;place-items:center;font-size:22px;cursor:pointer;box-shadow:0 5px 16px #0002}
 main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
-.balance-card{max-width:700px;min-height:250px;border:1px solid #347d8c;border-radius:22px;padding:clamp(25px,5vw,42px);background:linear-gradient(125deg,#123c59,#17677a);box-shadow:0 20px 50px #0003;display:flex;flex-direction:column;justify-content:center}
+.account-overview{max-width:700px;padding:18px;border:1px solid #43536a;border-radius:26px;background:linear-gradient(145deg,#1c2b40,#152238);box-shadow:0 18px 42px #0003}
+.balance-card{width:100%;min-height:174px;border:1px solid #347d8c;border-radius:20px;padding:22px 25px;background:linear-gradient(125deg,#123c59,#17677a);box-shadow:0 12px 28px #0002;display:flex;flex-direction:column;justify-content:center}
 .balance-label{font-size:12px;font-weight:800;letter-spacing:.13em;color:#d1e4ed}
-.balance-value{font-size:clamp(32px,6vw,48px);font-weight:850;letter-spacing:-1.5px;margin:20px 0 12px;color:#fff}
+.balance-value{font-size:clamp(29px,5vw,40px);font-weight:850;letter-spacing:-1.2px;margin:12px 0 8px;color:#fff}
 .balance-sub{font-size:12px;color:#c0dce5}
-.quick-heading{display:flex;align-items:flex-end;justify-content:space-between;margin:36px 2px 19px}
+.quick-heading{display:none}
 .quick-heading h2{margin:0;font-size:18px;letter-spacing:.01em;color:#f4f7fc;font-weight:750}
 .quick-heading p{margin:5px 0 0;font-size:12px;color:#9eacc0}
 .quick-mark{width:34px;height:4px;border-radius:8px;background:linear-gradient(90deg,#ffd21b,#4aa7c8);margin-bottom:4px}
-.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.action-btn{min-height:118px;border:1px solid rgba(147,166,191,.12);border-radius:19px;background:linear-gradient(155deg,rgba(61,76,99,.88),rgba(39,52,73,.88));color:#f2f5fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;font:600 14px inherit;cursor:pointer;box-shadow:0 9px 22px #0002;transition:transform .18s,border-color .18s}
+.actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.action-btn{min-height:78px;border:1px solid rgba(147,166,191,.12);border-radius:15px;background:linear-gradient(155deg,rgba(61,76,99,.88),rgba(39,52,73,.88));color:#f2f5fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:600 12px inherit;cursor:pointer;box-shadow:0 6px 14px #0002;transition:transform .18s,border-color .18s}
 .action-btn:hover{transform:translateY(-3px);border-color:#7189a7}
-.action-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#46536a;color:#fff;font-size:29px;line-height:1;box-shadow:inset 0 1px 0 #ffffff20,0 4px 10px #0002}
+.action-icon{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#46536a;color:#fff;font-size:22px;line-height:1;box-shadow:inset 0 1px 0 #ffffff20,0 3px 8px #0002}
 .action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
 .action-btn:active{transform:scale(.98)}
 @media(max-width:520px){
@@ -39,13 +40,12 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
  .member-name{font-size:20px;max-width:190px}
  .welcome{font-size:13px}
  .round-control{width:52px;height:52px}
- main{padding:24px 20px 42px}
- .balance-card{min-height:220px;border-radius:22px}
- .quick-heading{margin:40px 2px 18px}
- .quick-heading h2{font-size:17px}
- .actions{gap:9px}
- .action-btn{min-height:112px;border-radius:16px;font-size:13px;gap:10px}
- .action-icon{width:62px;height:62px;font-size:27px}
+ main{padding:18px 16px 42px}
+ .account-overview{padding:13px;border-radius:23px}
+ .balance-card{min-height:158px;border-radius:18px;padding:20px}
+ .actions{gap:7px;margin-top:12px}
+ .action-btn{min-height:70px;border-radius:13px;font-size:11px;gap:5px}
+ .action-icon{width:38px;height:38px;font-size:20px}
 }
 @media(max-width:370px){.actions{gap:6px}.action-btn{font-size:11px}.action-icon{width:55px;height:55px}}
 
@@ -115,17 +115,18 @@ main{width:min(100%,760px);margin:0 auto;padding:20px 30px 48px}
  <button class="round-control" id="signOut" type="button" aria-label="Sign out" title="Sign out">↪</button>
 </header>
 <main>
- <section class="balance-card" aria-label="Illustrative sample account balance">
+ <section class="account-overview" aria-label="Account balance and quick transactions">
+ <div class="balance-card" aria-label="Illustrative sample account balance">
   <div class="balance-label" id="balanceLabel">AVAILABLE BALANCE · EVERYDAY</div>
   <div class="balance-value" id="balanceValue">₦0.00</div>
   <div class="balance-sub"></div>
- </section>
- <div class="quick-heading"><div><h2>Quick Actions</h2><p>Choose a service to continue</p></div><span class="quick-mark" aria-hidden="true"></span></div>
+ </div>
  <section class="actions" aria-label="Sample account actions">
   <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
   <button class="action-btn" type="button" data-action="Send"><span class="action-icon">➤</span><span>Send</span></button>
   <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
   <button class="action-btn" type="button" data-action="More"><span class="action-icon">▦</span><span>More</span></button>
+ </section>
  </section>
 
  <section class="lower-section" aria-labelledby="beneficiariesTitle">
