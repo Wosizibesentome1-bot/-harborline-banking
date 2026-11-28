@@ -731,6 +731,16 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 @media(max-width:850px){.landing-menu{top:66px;bottom:90px;padding:28px max(6vw,26px) 30px}.landing-menu .menu-item{min-height:82px;font-size:18px}}
 @media(min-width:851px){.landing-menu{top:82px;bottom:0;left:auto;right:0;width:min(420px,42vw);padding:28px 34px;border-left:1px solid #29435b}.landing-menu-backdrop{inset:82px 0 0}}
 </style>
+<script>
+(function(){
+ const requestedView=new URLSearchParams(window.location.search).get('view');
+ if(requestedView==='login'||requestedView==='register'){
+  window.addEventListener('DOMContentLoaded',function(){
+   if(typeof showView==='function') showView(requestedView);
+  });
+ }
+})();
+</script>
 </body></html>
 <style>
 .landing-stats{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,58px);flex-wrap:wrap;margin:0 auto 30px;padding:17px 22px;width:max-content;max-width:100%;border:1px solid #ffffff55;border-radius:15px;background:rgba(7,20,35,.48);backdrop-filter:blur(9px);box-shadow:0 10px 28px #0003}
