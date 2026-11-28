@@ -52,6 +52,6 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const savedName=sessionStorage.getItem('harbor_profile_name');const savedEmail=sessionStorage.getItem('harbor_email');
 if(savedName)document.getElementById('displayName').value=savedName;
 if(savedEmail)document.getElementById('email').value=savedEmail;
-document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('displayName').value.trim();const email=document.getElementById('email').value.trim();const error=document.getElementById('error');error.textContent='';if(!name){error.textContent='Please enter your full name.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';return}sessionStorage.setItem('harbor_profile_name',name);sessionStorage.setItem('harbor_email',email);window.location.href='/?view=dashboard'});
+document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const name=document.getElementById('displayName').value.trim();const email=document.getElementById('email').value.trim();const error=document.getElementById('error');error.textContent='';if(!name){error.textContent='Please enter your full name.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';return}sessionStorage.setItem('harbor_profile_name',name);sessionStorage.setItem('harbor_email',email);window.location.href='/dashboard.html'});
 </script>
 </body></html>
