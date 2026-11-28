@@ -489,7 +489,7 @@ body{background:#f3f6f8;color:#1b3042}
   <button class="menu-item" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});closeLandingMenu()"><span class="menu-icon menu-contact">✉</span><span>Contact</span></button>
   <button class="menu-item" onclick="document.getElementById('story-title').scrollIntoView({behavior:'smooth'});closeLandingMenu()"><span class="menu-icon menu-mobile">▣</span><span>Mobile App</span></button>
   <div class="menu-divider"></div>
-  <div class="menu-demo-note">Harborline Banking · Fictional demo experience</div>
+
  </nav>
 </header>
 <section id="home" class="view active">
@@ -511,7 +511,7 @@ body{background:#f3f6f8;color:#1b3042}
   <div class="promo-inner">
    <div class="promo-offer-pill"><span aria-hidden="true">$</span> Explore a checking account experience built around you</div>
    <h2 id="promo-title">Start Building Your <span>Financial Strength</span></h2>
-   <p class="promo-copy">Explore a sample checking account experience designed to make everyday money management feel clear and convenient. This demonstration is for design preview purposes only.</p>
+   <p class="promo-copy">Explore a checking account experience designed to make everyday money management feel clear and convenient.</p>
    <ul class="promo-benefits">
     <li><span>✓</span> A clear, easy-to-follow account overview</li>
     <li><span>✓</span> A sample online and mobile banking experience</li>
@@ -615,7 +615,7 @@ body{background:#f3f6f8;color:#1b3042}
 <div class="register-panel" data-step-panel="3"><h2>Account Preferences</h2><p>Choose which sample area you would like to explore.</p><div class="field"><label for="regType">Account Type *</label><select id="regType"><option value="Personal banking">Personal</option><option value="Business banking">Business</option><option value="Savings and financial planning">Savings</option></select></div><div class="register-demo-note">This selection only personalises the demonstration dashboard. It does not open a real bank account.</div></div>
 <div class="register-panel" data-step-panel="4"><h2>Security</h2><p>Review the safe-use details for your sample profile.</p><div class="register-demo-note">This demonstration does not create passwords, verify identity, or provide real account security. Do not enter a real password, PIN, identity number, or financial information.</div><label class="register-consent"><input id="regConsent" type="checkbox" required><span>I understand this is a fictional sample profile and will use fictional details only.</span></label></div>
 <div class="auth-error" id="registerError" role="alert"></div><div class="register-actions"><button class="register-back" id="registerBack" type="button" onclick="changeRegisterStep(-1)" style="display:none">Back</button><button class="register-next" id="registerNext" type="button" onclick="changeRegisterStep(1)">Next <span>→</span></button><button class="register-next" id="registerSubmit" type="submit" style="display:none">Create Sample Profile <span>→</span></button></div></form>
-<p class="register-signin">Already have an account? <button type="button" class="text-link" onclick="window.location.href='/login.html'">Sign In</button></p><p class="register-footer">© <span class="auth-year"></span> Harborline Banking · Fictional website concept.</p></div></div></section>
+<p class="register-signin">Already have an account? <button type="button" class="text-link" onclick="window.location.href='/login.html'">Sign In</button></p><p class="register-footer">© <span class="auth-year"></span> Harborline Banking.</p></div></div></section>
 <section id="dashboard" class="view"><div class="app-shell">
  <aside class="sidebar"><div class="side-brand"><div class="brand"><span class="brand-mark">H</span> HARBORLINE</div></div><div class="side-link active" data-tab="overview" onclick="tab('overview',this)">▦ &nbsp; Overview</div><div class="side-link" data-tab="activity" onclick="tab('activity',this)">↔ &nbsp; Activity</div><div class="side-link" data-tab="profile" onclick="tab('profile',this)">♙ &nbsp; Profile</div><div class="side-link" onclick="showView('home')">⌂ &nbsp; Exit sample</div></aside>
  <main class="main"><div class="dash-head"><div><h1 id="greeting">Good day, sample Member</h1><p>Here is your fictional account overview.</p></div><span class="sample-pill">● sample ACCOUNT</span></div>
@@ -682,7 +682,7 @@ body{background:#f3f6f8;color:#1b3042}
   <nav class="footer-column" aria-label="Services"><h3>Services</h3><a href="#rates-title">› Personal Banking</a><a href="#business-banking">› Business Banking</a><a href="#rates-title">› Loans &amp; Credit</a><a href="#rates-title">› Cards</a></nav>
   <nav class="footer-column" aria-label="Member services"><h3>Member Services</h3><a href="#login">› Online Banking Demo</a><a href="#story-title">› Mobile Experience</a><a href="#contact">› Locations Information</a><a href="#contact">› Security Information</a></nav>
  </div>
- <div class="footer-bottom"><p>© <span id="year"></span> Harborline Banking · Fictional website concept.</p><div><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/accessibility.html">Accessibility</a><a href="#footer">Sitemap</a></div></div>
+ <div class="footer-bottom"><p>© <span id="year"></span> Harborline Banking · Fictional banking concept; figures are illustrative.</p><div><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/accessibility.html">Accessibility</a><a href="#footer">Sitemap</a></div></div>
 </footer>
 <script>
 function toggleLandingMenu(){const m=document.getElementById("landingMenu"),b=document.getElementById("landingMenuBackdrop"),t=document.querySelector(".landing-topbar .mobile-menu");if(!m)return;const opening=!m.classList.contains("open");m.classList.toggle("open",opening);if(b)b.classList.toggle("open",opening);if(t){t.textContent=opening?"×":"☰";t.setAttribute("aria-label",opening?"Close menu":"Open menu");t.setAttribute("aria-expanded",String(opening));}}
