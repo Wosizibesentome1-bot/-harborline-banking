@@ -17,10 +17,8 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 .account-switcher{max-width:700px;margin:18px 0 25px}
 .switcher-hint{display:flex;align-items:center;justify-content:center;gap:9px;color:#c0ccd9;font-size:12px;margin:0 0 12px}
 .account-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;scrollbar-width:thin;scrollbar-color:#60758c transparent}
-.account-option{flex:0 0 min(48%,230px);scroll-snap-align:start;text-align:left;border:1px solid #53677e;background:#1c2a3d;color:#eaf2fa;border-radius:14px;padding:14px 16px;cursor:pointer}
-.account-option[aria-pressed="true"]{border-color:#70c6df;background:#23465a;box-shadow:0 0 0 1px #70c6df inset}
-.account-option small{display:block;color:#b8c7d7;font-size:10px;letter-spacing:.1em;font-weight:800;margin-bottom:7px}
-.account-option strong{font-size:15px}
+.account-option{flex:0 0 10px;width:10px;height:10px;scroll-snap-align:center;border:0;background:#65778b;border-radius:50%;padding:0;cursor:pointer}
+.account-option[aria-pressed="true"]{background:#8bdcf0;box-shadow:0 0 0 4px #8bdcf033}
 .actions{max-width:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .action-btn{min-height:88px;border:1px solid #52677e;border-radius:15px;background:#202f43;color:#edf5fc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font:700 12px inherit;cursor:pointer}
 .action-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#31546b;color:#dff7ff;font-size:21px;line-height:1}
@@ -40,9 +38,9 @@ main{width:min(100%,1050px);margin:0 auto;padding:clamp(34px,7vw,76px) clamp(18p
 </section>
 <section class="account-switcher" aria-label="Switch sample accounts">
 <p class="switcher-hint">↔ <span>Swipe to switch between accounts</span></p>
-<div class="account-rail" id="accountRail">
-<button class="account-option" type="button" data-account="everyday" aria-pressed="true"><small> SAMPLE ACCOUNT 01</small><strong>Everyday</strong></button>
-<button class="account-option" type="button" data-account="savings" aria-pressed="false"><small> SAMPLE ACCOUNT 02</small><strong>Savings</strong></button>
+<div class="account-rail" id="accountRail" aria-label="Account selector">
+<button class="account-option" type="button" data-account="everyday" aria-label="Show first sample balance" aria-pressed="true"></button>
+<button class="account-option" type="button" data-account="savings" aria-label="Show second sample balance" aria-pressed="false"></button>
 </div>
 </section>
 <section class="actions" aria-label="Sample account actions">
@@ -58,7 +56,7 @@ const name=sessionStorage.getItem('harbor_profile_name')||[sessionStorage.getIte
 document.getElementById('greeting').textContent='Good day, '+name;
 const accounts={everyday:{label:'SAMPLE AVAILABLE BALANCE · EVERYDAY',balance:'₦2,450,000.00'},savings:{label:'SAMPLE AVAILABLE BALANCE · SAVINGS',balance:'₦1,200,000.00'}};
 const rail=document.getElementById('accountRail');
-function selectAccount(key){const account=accounts[key];document.getElementById('balanceLabel').textContent=account.label;document.getElementById('balanceValue').textContent=account.balance;rail.querySelectorAll('.account-option').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.account===key)));}
+function selectAccount(key){const account=accounts[key];document.getElementById('balanceLabel').textContent='SAMPLE AVAILABLE BALANCE';document.getElementById('balanceValue').textContent=account.balance;rail.querySelectorAll('.account-option').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.account===key)));}
 rail.querySelectorAll('.account-option').forEach(button=>button.addEventListener('click',()=>selectAccount(button.dataset.account)));
 let touchStartX=0;
 rail.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
