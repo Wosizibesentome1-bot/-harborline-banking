@@ -67,5 +67,13 @@ h1{font-size:clamp(46px,6vw,68px);line-height:1.04;letter-spacing:-2.7px;margin:
  </section>
 </main>
 <footer class="footer">© 2026 Harborline Banking · Fictional website concept.</footer>\n<div class="landing-bottom-bar" aria-label="Account access"><a href="/?view=login"><span>➜</span> Login</a><a href="/?view=register"><span>♟</span> Register</a></div>
+
+<style>
+/* Match the more compact Login and Register bar on the home page */
+.landing-bottom-bar{min-height:50px!important}
+.landing-bottom-bar a{font-size:14px!important;gap:7px!important}
+.landing-bottom-bar a span{font-size:17px!important}
+@media(max-width:520px){.landing-bottom-bar{min-height:50px!important}.landing-bottom-bar a{font-size:14px!important}.landing-bottom-bar a span{font-size:17px!important}.footer{padding-bottom:78px!important}}
+</style>
 </body>
 </html>
