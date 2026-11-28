@@ -750,26 +750,12 @@ document.getElementById('year').textContent=new Date().getFullYear();document.qu
 @media(max-width:520px){.landing-bottom-bar{min-height:50px!important}.landing-bottom-bar button{font-size:14px!important}.landing-bottom-bar button span{font-size:17px!important}}
 </style>
 <style>
-/* Keep the fixed account buttons from covering the footer and Sitemap link */
-.landing-bottom-bar{transition:transform .22s ease,opacity .22s ease}
-.landing-bottom-bar.footer-visible{transform:translateY(110%);opacity:0;pointer-events:none}
-.harborline-footer{scroll-margin-bottom:58px;padding-bottom:82px}
+/* Keep Login and Register visible; give footer links enough room above the fixed bar */
+.landing-bottom-bar{transform:none!important;opacity:1!important;transition:none!important;pointer-events:auto!important}
+.landing-bottom-bar.footer-visible{transform:none!important;opacity:1!important;pointer-events:auto!important}
+.harborline-footer{scroll-margin-bottom:90px;padding-bottom:150px!important}
+@media(max-width:520px){.harborline-footer{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}}
 </style>
-<script>
-(function(){
- function setupFooterBar(){
-  const bar=document.querySelector('.landing-bottom-bar');
-  const footer=document.querySelector('.harborline-footer');
-  if(!bar||!footer||!('IntersectionObserver' in window))return;
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>bar.classList.toggle('footer-visible',entry.isIntersecting));
-  },{root:null,threshold:0.01});
-  observer.observe(footer);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupFooterBar);
- else setupFooterBar();
-})();
-</script>
 </body></html>
 <style>
 .landing-stats{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,58px);flex-wrap:wrap;margin:0 auto 30px;padding:17px 22px;width:max-content;max-width:100%;border:1px solid #ffffff55;border-radius:15px;background:rgba(7,20,35,.48);backdrop-filter:blur(9px);box-shadow:0 10px 28px #0003}
