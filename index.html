@@ -422,7 +422,7 @@ body{background:#f3f6f8;color:#1b3042}
 .landing-bottom-bar button{border:1px solid #078dce;background:#078dce;color:#fff;font-size:clamp(17px,2.5vw,23px);font-weight:750;display:flex;align-items:center;justify-content:center;gap:12px}
 .landing-bottom-bar button:first-child{background:#1b2b42;border-color:#087bb5}
 .landing-bottom-bar button span{font-size:25px}
-#login.view,#register.view{background:#f4f7fa}
+#login.view{background:#f4f7fa}#register.view{background:radial-gradient(ellipse at 50% 20%,#26384d,#1b293b 45%,#111b2b)}
 @media(min-width:900px){.landing-hero{min-height:calc(100vh - 210px)}.landing-hero-actions{grid-template-columns:1fr 1fr}.landing-hero-actions button{min-height:72px}.landing-icon{margin-bottom:28px}.landing-hero h1{margin-bottom:20px}.landing-hero h2{margin-bottom:25px}.landing-hero p{margin-bottom:30px}}
 @media(max-width:520px){.sample-banner{font-size:8px}.landing-topbar{height:78px;padding:0 18px}.landing-topbar .brand{font-size:18px}.landing-topbar .brand-mark{width:45px;height:45px}.landing-topbar .mobile-menu{width:58px;height:58px}.landing-hero{min-height:calc(100svh - 165px);padding:44px 22px 35px;background-position:center center}.landing-icon{width:116px;height:116px;margin-bottom:44px}.landing-hero h1{font-size:clamp(34px,8vw,46px);margin-bottom:38px}.landing-hero h2{font-size:25px;margin-bottom:48px}.landing-hero p{font-size:19px;line-height:1.6;margin-bottom:42px}.landing-hero-actions{gap:20px}.landing-hero-actions button{min-height:88px;border-radius:20px}.landing-bottom-bar{min-height:76px}.landing-bottom-bar button{font-size:18px}}
 
@@ -500,7 +500,7 @@ body{background:#f3f6f8;color:#1b3042}
    <h2>Your Digital Banking Partner</h2>
    <p>We do banking differently. We believe people come first, and that everyone deserves a clear, simple experience every step of the way.</p>
    <div class="landing-hero-actions">
-    <button class="landing-primary" onclick="showView('register')"><span>♟</span> Open Account Today</button>
+    <button class="landing-primary" onclick="openRegisterPage()"><span>♟</span> Open Account Today</button>
     <button class="landing-secondary" onclick="showView('login')"><span>➜</span> Login to Banking</button>
    </div>
    <div class="landing-stats" aria-label="Illustrative sample figures"><div class="landing-stat"><strong>250K+</strong><span>Happy Customers</span></div><div class="landing-stat"><strong>$7.5B+</strong><span>Assets Managed</span></div></div>
@@ -517,7 +517,7 @@ body{background:#f3f6f8;color:#1b3042}
     <li><span>✓</span> A sample online and mobile banking experience</li>
     <li><span>✓</span> Helpful information throughout the demo</li>
    </ul>
-   <button class="promo-cta" onclick="showView('register')"><span>➜</span> Open Account Now</button>
+   <button class="promo-cta" onclick="openRegisterPage()"><span>➜</span> Open Account Now</button>
    
   </div>
  </section>
@@ -602,9 +602,9 @@ body{background:#f3f6f8;color:#1b3042}
 </section>
 <div class="landing-bottom-bar" id="landingAccountBar">
   <button onclick="showView('login')"><span>➜</span> Login</button>
-  <button onclick="showView('register')"><span>♟</span> Register</button>
+  <button onclick="openRegisterPage()"><span>♟</span> Register</button>
  </div>
- <section id="login" class="view auth-view"><div class="auth-layout"><aside class="auth-story"><div class="auth-story-brand"><span class="brand-mark">H</span> HARBORLINE</div><div class="auth-story-copy"><span class="auth-kicker">YOUR FINANCIAL SPACE</span><h2>A simpler way to see the bigger picture.</h2><p>Step into a clean, considered banking interface designed around clarity and control.</p></div><div class="auth-story-foot">PRIVATE BY DESIGN <span>•</span> CLEAR BY NATURE</div></aside><div class="auth-main"><div class="auth-card"><div class="auth-mobile-brand"><span class="brand-mark">H</span> HARBORLINE</div><span class="auth-kicker dark-kicker">MEMBER ACCESS</span><h1>Welcome back.</h1><p class="auth-lead">Enter your sample profile details to preview the Harborline experience.</p><form onsubmit="entersample(event)" novalidate><div class="field"><label for="loginName">Your display name</label><input id="loginName" maxlength="40" autocomplete="off" placeholder="e.g. Jordan Sample" required></div><div class="field"><label for="loginEmail">Sample email address <span class="optional">(optional)</span></label><input id="loginEmail" type="email" maxlength="80" autocomplete="off" placeholder="name@example.test"></div><div class="auth-error" id="loginError" role="alert"></div><button class="btn btn-primary full auth-submit" type="submit">Continue to dashboard <span>→</span></button></form><div class="auth-divider"><span>NEW TO HARBORLINE?</span></div><button class="btn btn-outline full auth-secondary" onclick="showView('register')">Create a sample profile</button><p class="auth-safe-note">This is a fictional interface preview. No password, real account or payment details are used.</p></div><div class="auth-bottom-note">© <span class="auth-year"></span> Harborline · Fictional concept</div></div></div></section>
+ <section id="login" class="view auth-view"><div class="auth-layout"><aside class="auth-story"><div class="auth-story-brand"><span class="brand-mark">H</span> HARBORLINE</div><div class="auth-story-copy"><span class="auth-kicker">YOUR FINANCIAL SPACE</span><h2>A simpler way to see the bigger picture.</h2><p>Step into a clean, considered banking interface designed around clarity and control.</p></div><div class="auth-story-foot">PRIVATE BY DESIGN <span>•</span> CLEAR BY NATURE</div></aside><div class="auth-main"><div class="auth-card"><div class="auth-mobile-brand"><span class="brand-mark">H</span> HARBORLINE</div><span class="auth-kicker dark-kicker">MEMBER ACCESS</span><h1>Welcome back.</h1><p class="auth-lead">Enter your sample profile details to preview the Harborline experience.</p><form onsubmit="entersample(event)" novalidate><div class="field"><label for="loginName">Your display name</label><input id="loginName" maxlength="40" autocomplete="off" placeholder="e.g. Jordan Sample" required></div><div class="field"><label for="loginEmail">Sample email address <span class="optional">(optional)</span></label><input id="loginEmail" type="email" maxlength="80" autocomplete="off" placeholder="name@example.test"></div><div class="auth-error" id="loginError" role="alert"></div><button class="btn btn-primary full auth-submit" type="submit">Continue to dashboard <span>→</span></button></form><div class="auth-divider"><span>NEW TO HARBORLINE?</span></div><button class="btn btn-outline full auth-secondary" onclick="openRegisterPage()">Create a sample profile</button><p class="auth-safe-note">This is a fictional interface preview. No password, real account or payment details are used.</p></div><div class="auth-bottom-note">© <span class="auth-year"></span> Harborline · Fictional concept</div></div></div></section>
 <section id="register" class="view harborline-register-view"><div class="register-shell">
 <header class="register-header"><a class="register-brand" href="#" onclick="showView('home');return false"><span class="register-mark">H</span> HARBORLINE</a><span class="register-header-note">Secure sample profile setup</span></header>
 <div class="register-card"><div class="register-steps"><div class="register-step active" data-step-indicator="1"><span>1</span><b>Personal</b></div><i></i><div class="register-step" data-step-indicator="2"><span>2</span><b>Contact</b></div><i></i><div class="register-step" data-step-indicator="3"><span>3</span><b>Account</b></div><i></i><div class="register-step" data-step-indicator="4"><span>4</span><b>Security</b></div></div>
@@ -698,6 +698,7 @@ const sampleTx=[
  {icon:"↗",title:"sample subscription",date:"22 Oct 2026 · Example",amount:"− ₦6,500.00"},
  {icon:"↗",title:"sample dining",date:"20 Oct 2026 · Example",amount:"− ₦9,200.00"}
 ];
+function openRegisterPage(){const loader=document.getElementById('registerLoader');if(loader){loader.classList.add('show');loader.setAttribute('aria-hidden','false')}window.setTimeout(()=>{window.location.href='/register.html'},1100)}
 function showView(id){if(id==='register'){const loader=document.getElementById('registerLoader');loader.classList.add('show');loader.setAttribute('aria-hidden','false');window.setTimeout(()=>{loader.classList.remove('show');loader.setAttribute('aria-hidden','true');showViewNow('register')},1450);return;}showViewNow(id)}function showViewNow(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');const accountBar=document.getElementById('landingAccountBar');if(accountBar)accountBar.style.display=id==='home'?'grid':'none';window.scrollTo(0,0)}
 function row(t){return '<div class="transaction"><div class="tx-icon">'+t.icon+'</div><div><div class="tx-title">'+t.title+'</div><div class="tx-date">'+t.date+'</div></div><div class="tx-amount '+(t.positive?'positive':'negative')+'">'+t.amount+'</div></div>'}
 function renderRows(){document.getElementById('recentRows').innerHTML=sampleTx.slice(0,4).map(row).join('');document.getElementById('allRows').innerHTML=sampleTx.map(row).join('')}
