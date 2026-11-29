@@ -32,24 +32,7 @@ footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;bor
 @media(max-width:390px){.card{padding:26px 19px}.card h2{font-size:26px}}
 </style>
 
-<style id="harborline-theme-styles">
-.harborline-theme-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;border:1px solid #6b7d91;border-radius:999px;padding:11px 16px;background:#26384d;color:#fff;font:700 13px/1.1 Inter,system-ui,Arial,sans-serif;box-shadow:0 8px 24px #0003;cursor:pointer}
-.harborline-theme-toggle svg{width:17px;height:17px;flex:none}
-body.white-mode .harborline-theme-toggle{background:#fff;color:#24364a;border-color:#d3deea;box-shadow:0 8px 22px #1c35521c}
-@media(max-width:520px){.harborline-theme-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
-</style>
-<style id="harborline-white-overrides">
-body.white-mode{background:linear-gradient(145deg,#fff,#f1f6fa)!important;color:#1c2b3a!important}
-body.white-mode .top{border-color:#e1e8ef!important}
-body.white-mode .brand,body.white-mode .intro h1{color:#17334b!important}
-body.white-mode .home,body.white-mode .intro p,body.white-mode .points{color:#52677b!important}
-body.white-mode .card{background:#fff!important;border-color:#dfe7ee!important;box-shadow:0 24px 60px #17334b14!important;color:#1b2d40!important}
-body.white-mode .card h2,body.white-mode label{color:#23394e!important}
-body.white-mode .lead,body.white-mode .card-top small,body.white-mode .divider{color:#687b8d!important}
-body.white-mode input{background:#f8fafc!important;color:#1c2b3a!important;border-color:#d5e0e9!important}
-body.white-mode .note{background:#f3f7fa!important;border-color:#dfe7ee!important;color:#536779!important}
-body.white-mode footer{border-color:#e1e8ef!important;color:#687b8d!important}
-</style></head>
+</head>
 <body>
 <header class="top"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="home" href="/">← Back to Home</a></header>
 <main>
@@ -90,19 +73,4 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
 });
 </script>
 
-<script id="harborline-theme-script">
-(()=>{
- const key='harborlineSiteTheme';
- const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
- const apply=white=>{
-   document.body.classList.toggle('white-mode',white);
-   const b=document.getElementById('harborlineThemeToggle');
-   if(b){b.innerHTML=icon+'<span>'+(white?'Dark mode':'White mode')+'</span>';b.setAttribute('aria-label',white?'Switch to dark mode':'Switch to white mode');}
-   try{localStorage.setItem(key,white?'white':'dark');}catch(e){}
- };
- let saved='dark';try{saved=localStorage.getItem(key)||'dark';}catch(e){}
- if(saved==='white')document.body.classList.add('white-mode');
- const b=document.createElement('button');b.type='button';b.id='harborlineThemeToggle';b.className='harborline-theme-toggle';b.innerHTML=icon+'<span>'+(saved==='white'?'Dark mode':'White mode')+'</span>';b.setAttribute('aria-label',saved==='white'?'Switch to dark mode':'Switch to white mode');b.addEventListener('click',()=>apply(!document.body.classList.contains('white-mode')));
- document.body.appendChild(b);
-})();
-</script></body></html>
+</body></html>
