@@ -153,13 +153,13 @@ body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;bo
   <div class="card-topline"><span class="bank-name">HARBORLINE BANKING</span><span class="account-number">ACCOUNT · •••• 2048</span></div>
   <div class="balance-caption" id="balanceLabel">AVAILABLE BALANCE · EVERYDAY</div>
   <div class="balance-value-row"><div class="balance-value" id="balanceValue">₦0.00</div></div>
-  <div class="card-bottomline"><span class="account-status"><i class="status-dot"></i> Sample account</span><span id="lastUpdated">Updated just now</span></div>
+  <div class="card-bottomline"><span class="account-status"><i class="status-dot"></i> Everyday Account</span><span id="lastUpdated">Updated just now</span></div>
  </div>
  <div class="balance-tools">
   <button class="balance-eye" id="toggleBalance" type="button" aria-label="Hide balance" title="Hide balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="eyeLabel">Hide balance</span></button>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to white background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">White background</span></button>
  </div>
- <section class="actions" aria-label="Sample account actions">
+ <section class="actions" aria-label="Account actions">
   <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
   <button class="action-btn" type="button" data-action="Send"><span class="action-icon">➤</span><span>Send</span></button>
   <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
@@ -197,7 +197,7 @@ body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;bo
  <section class="lower-section" aria-labelledby="insightsTitle">
   <div class="section-title"><h2 id="insightsTitle">Financial Insights</h2><span class="section-link">View Report ›</span></div>
   <div class="surface-card insight-card">
-   <div class="health-line"><div><div class="health-label">Account Overview</div><div class="muted">Sample account snapshot</div></div><div class="muted">Illustrative</div></div>
+   <div class="health-line"><div><div class="health-label">Account Overview</div><div class="muted">Account snapshot</div></div><div class="muted">Illustrative</div></div>
    <div class="progress-track"><div class="progress-fill"></div></div>
    <div class="muted">Insights will appear here as Recent activity is added.</div>
   </div>
@@ -256,7 +256,7 @@ else{
 function renderActivity(history){
  const container=$('activityList');
  if(!history.length){
-  container.innerHTML='<div class="activity-empty"><div class="empty-activity-icon">⌁</div><strong>No recent activity</strong><div class="muted" style="margin-top:7px">Sample account credits and adjustments will appear here.</div></div>';
+  container.innerHTML='<div class="activity-empty"><div class="empty-activity-icon">⌁</div><strong>No recent activity</strong><div class="muted" style="margin-top:7px">Account activity will appear here.</div></div>';
   return;
  }
  container.innerHTML=history.map(item=>{
