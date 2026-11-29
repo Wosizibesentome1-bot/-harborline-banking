@@ -148,6 +148,28 @@ body.light-mode .lower-section h2,body.light-mode .lower-section h3,body.light-m
 
 body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50}
 @media(max-width:520px){body.light-mode .account-overview{background:#fff}}
+
+/* Saved beneficiary popup and cards */
+.beneficiary-list{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.beneficiary-entry{min-width:150px;max-width:210px;display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid #40516a;border-radius:17px;background:linear-gradient(145deg,#26364b,#202d41);color:#f4f7fc}
+.beneficiary-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#38a7d5,#2865a8);font-size:15px;font-weight:800;color:white}
+.beneficiary-entry strong{display:block;font-size:13px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.beneficiary-entry small{display:block;color:#aebbd0;font-size:11px;margin-top:4px;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.beneficiary-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,12,24,.72);backdrop-filter:blur(7px)}
+.beneficiary-modal.open{display:flex}
+.beneficiary-dialog{width:min(100%,470px);padding:27px;border:1px solid #465a73;border-radius:24px;background:linear-gradient(145deg,#26364b,#18263b);color:#f5f7fb;box-shadow:0 24px 80px #0008;position:relative}
+.beneficiary-dialog h2{font-size:23px;margin:0 40px 7px 0}
+.beneficiary-dialog .modal-subtitle{font-size:13px;color:#b6c3d4;margin:0 0 22px}
+.beneficiary-close{position:absolute;right:18px;top:17px;width:38px;height:38px;border:0;border-radius:12px;background:#ffffff14;color:#fff;font-size:24px;cursor:pointer}
+.beneficiary-form{display:grid;gap:14px}
+.beneficiary-form label{display:grid;gap:7px;font-size:13px;font-weight:700;color:#dce5f0}
+.beneficiary-form input{width:100%;height:48px;padding:0 14px;border:1px solid #53657d;border-radius:12px;background:#111d30;color:#fff;font:500 15px inherit;outline:none}
+.beneficiary-form input:focus{border-color:#4baee3;box-shadow:0 0 0 3px #4baee326}
+.beneficiary-form input::placeholder{color:#8392a7}
+.beneficiary-save{height:49px;border:0;border-radius:13px;margin-top:5px;background:linear-gradient(110deg,#45a8e6,#287fbe);color:white;font:750 15px inherit;cursor:pointer}
+.beneficiary-cancel{height:43px;border:1px solid #52647b;border-radius:12px;background:transparent;color:#d1dbea;font:650 14px inherit;cursor:pointer}
+@media(max-width:520px){.beneficiary-dialog{padding:23px 19px;border-radius:21px}.beneficiary-list{gap:9px}.beneficiary-entry{min-width:calc(50% - 5px);max-width:none;padding:10px}.beneficiary-entry strong,.beneficiary-entry small{max-width:calc(100% - 2px)}}
+
 </style>
 </head>
 <body>
@@ -179,8 +201,9 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
  <section class="lower-section" aria-labelledby="beneficiariesTitle">
   <div class="section-title"><h2 id="beneficiariesTitle">Saved Beneficiaries</h2><span class="section-link">View All ›</span></div>
   <div class="beneficiary-row">
-   <div class="beneficiary-empty"><button class="add-beneficiary" type="button" data-demo-info>＋</button><span>Add New</span></div>
-   <div class="beneficiary-empty"><div class="empty-people">♟</div><span>No saved beneficiaries</span></div>
+   <div class="beneficiary-empty"><button class="add-beneficiary" id="addBeneficiary" type="button" aria-label="Add new beneficiary">＋</button><span>Add New</span></div>
+   <div class="beneficiary-empty" id="beneficiaryEmpty"><div class="empty-people">♟</div><span>No saved beneficiaries</span></div>
+   <div class="beneficiary-list" id="beneficiaryList" aria-live="polite"></div>
   </div>
  </section>
 
@@ -239,12 +262,46 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
   <div class="support-banner"><strong>Support Information</strong><br><br>This is a fictional banking demo. No real financial services or transactions are provided.</div>
  </section>
 </main>
+<div class="beneficiary-modal" id="beneficiaryModal" aria-hidden="true">
+ <section class="beneficiary-dialog" role="dialog" aria-modal="true" aria-labelledby="beneficiaryModalTitle">
+  <button class="beneficiary-close" id="closeBeneficiary" type="button" aria-label="Close">×</button>
+  <h2 id="beneficiaryModalTitle">Add Beneficiary</h2>
+  <p class="modal-subtitle">Save an account for quicker access next time.</p>
+  <form class="beneficiary-form" id="beneficiaryForm">
+   <label>Beneficiary Name<input id="beneficiaryName" name="beneficiaryName" type="text" placeholder="Enter account holder's name" autocomplete="name" maxlength="70" required></label>
+   <label>Bank Name<input id="beneficiaryBank" name="beneficiaryBank" type="text" placeholder="Enter bank name" maxlength="70" required></label>
+   <label>Account Number<input id="beneficiaryAccount" name="beneficiaryAccount" type="text" inputmode="numeric" placeholder="Enter account number" maxlength="34" required></label>
+   <button class="beneficiary-save" type="submit">Save Beneficiary</button>
+   <button class="beneficiary-cancel" id="cancelBeneficiary" type="button">Cancel</button>
+  </form>
+ </section>
+</div>
 <div class="demo-toast" id="demoToast" role="status">This is a fictional demo. This feature is a visual preview only; no applications, cards, payments or financial services are processed.</div>
 <script>
 const API='https://harborline-banking-api.onrender.com';
 const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');
 const $=id=>document.getElementById(id);
 let accountData={everyday:0,savings:0};
+let beneficiaryStorageKey='harborlineSavedBeneficiaries:member';
+let savedBeneficiaries=[];
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function renderBeneficiaries(){
+ const list=$('beneficiaryList'),empty=$('beneficiaryEmpty');
+ if(!list||!empty)return;
+ empty.style.display=savedBeneficiaries.length?'none':'flex';
+ list.innerHTML=savedBeneficiaries.map(item=>{
+  const initials=item.name.trim().split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase();
+  return '<article class="beneficiary-entry"><span class="beneficiary-avatar">'+escapeHTML(initials)+'</span><span><strong>'+escapeHTML(item.name)+'</strong><small>'+escapeHTML(item.bank)+' · '+escapeHTML(item.account)+'</small></span></article>';
+ }).join('');
+}
+function openBeneficiaryModal(){
+ $('beneficiaryModal').classList.add('open');$('beneficiaryModal').setAttribute('aria-hidden','false');
+ setTimeout(()=>$('beneficiaryName').focus(),60);
+}
+function closeBeneficiaryModal(){
+ $('beneficiaryModal').classList.remove('open');$('beneficiaryModal').setAttribute('aria-hidden','true');
+ $('beneficiaryForm').reset();
+}
 function money(minor){return '₦'+(Number(minor||0)/100).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function signOut(){sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');window.location.href='/login.html'}
 $('signOut').onclick=signOut;
@@ -254,6 +311,9 @@ else{
  .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Please sign in again.');return data})
  .then(data=>{
   const p=data.profile;const displayName=p.fullName||'Member';
+  beneficiaryStorageKey='harborlineSavedBeneficiaries:'+(p.id||p.email||p.fullName||'member');
+  try{savedBeneficiaries=JSON.parse(localStorage.getItem(beneficiaryStorageKey)||'[]');if(!Array.isArray(savedBeneficiaries))savedBeneficiaries=[];}catch(e){savedBeneficiaries=[];}
+  renderBeneficiaries();
   $('greeting').textContent=displayName;$('avatar').textContent=(displayName.trim()[0]||'M').toUpperCase();
   (p.accounts||[]).forEach(a=>{accountData[a.account_type]=a.balance_minor});
   selectAccount('everyday');
@@ -305,6 +365,23 @@ try{if(localStorage.getItem('harborlineSiteTheme')==='white'){document.body.clas
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
+$('addBeneficiary').addEventListener('click',openBeneficiaryModal);
+$('closeBeneficiary').addEventListener('click',closeBeneficiaryModal);
+$('cancelBeneficiary').addEventListener('click',closeBeneficiaryModal);
+$('beneficiaryModal').addEventListener('click',event=>{if(event.target===$('beneficiaryModal'))closeBeneficiaryModal();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('beneficiaryModal').classList.contains('open'))closeBeneficiaryModal();});
+$('beneficiaryForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const name=$('beneficiaryName').value.trim(),bank=$('beneficiaryBank').value.trim(),account=$('beneficiaryAccount').value.trim();
+ if(!name||!bank||!account)return;
+ if(!/^[-+()\s\d]{6,34}$/.test(account)){ $('beneficiaryAccount').setCustomValidity('Enter a valid account number.');$('beneficiaryAccount').reportValidity();$('beneficiaryAccount').setCustomValidity('');return; }
+ const duplicate=savedBeneficiaries.some(item=>item.account===account&&item.bank.toLowerCase()===bank.toLowerCase());
+ if(duplicate){$('beneficiaryAccount').setCustomValidity('This beneficiary is already saved.');$('beneficiaryAccount').reportValidity();$('beneficiaryAccount').setCustomValidity('');return;}
+ savedBeneficiaries.push({name,bank,account});
+ try{localStorage.setItem(beneficiaryStorageKey,JSON.stringify(savedBeneficiaries));}
+ catch(e){alert('Unable to save this beneficiary on this device. Please check your browser storage.');return;}
+ renderBeneficiaries();closeBeneficiaryModal();
+});
 document.querySelectorAll('[data-demo-info]').forEach(button=>button.addEventListener('click',()=>{
  const toast=$('demoToast');toast.style.display='block';clearTimeout(window.demoToastTimer);window.demoToastTimer=setTimeout(()=>toast.style.display='none',4200);
 }));
