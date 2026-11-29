@@ -128,17 +128,26 @@ main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
 
 
 /* Optional white appearance for the overview and quick-action area */
-body.light-mode{background:#f4f7fb;color:#1e293b}
-body.light-mode .account-overview{background:linear-gradient(145deg,#ffffff,#eaf0f7);border-color:#d5deea;box-shadow:0 16px 38px #1d35551a}
-body.light-mode .balance-card{background:linear-gradient(130deg,#ffffff,#e8f2fa);border-color:#c6d8e7;box-shadow:0 12px 28px #203b561c}
-body.light-mode .bank-name,body.light-mode .account-number,body.light-mode .balance-caption,body.light-mode .balance-value,body.light-mode .card-bottomline{color:#263b50}
-body.light-mode .balance-card:before{background:#2e83b00c;border-color:#2e83b018}
-body.light-mode .balance-card:after{background:#2e83b008;border-color:#2e83b018}
-body.light-mode .action-btn{background:linear-gradient(155deg,#ffffff,#e8eef6);border-color:#d4deea;color:#26364a;box-shadow:0 6px 16px #1c35521a}
-body.light-mode .action-icon{background:#dce7f2;color:#28435d;box-shadow:inset 0 1px 0 #fff,0 3px 8px #243b5512}
-body.light-mode .action-btn:first-child .action-icon{background:#ffd21b;color:#111827}
-body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;border-color:#cbd7e5;color:#263b50}
 
+body.light-mode{background:#f4f7fb!important;color:#1e293b}
+body.light-mode .account-overview{background:linear-gradient(145deg,#ffffff,#f2f6fa);border-color:#d5deea;box-shadow:0 16px 38px #1d35551a}
+/* Keep the balance card and action buttons exactly as designed in both themes. */
+body.light-mode .balance-card{background:linear-gradient(125deg,#123c59,#17677a)!important;border-color:#3a9ab0!important;box-shadow:0 14px 32px #0003!important}
+body.light-mode .bank-name,body.light-mode .account-number,body.light-mode .balance-caption,body.light-mode .balance-value,body.light-mode .card-bottomline{color:#fff!important}
+body.light-mode .balance-card:before{background:#ffffff12!important;border-color:#ffffff12!important}
+body.light-mode .balance-card:after{background:#ffffff0b!important;border-color:#ffffff12!important}
+body.light-mode .action-btn{background:linear-gradient(155deg,rgba(67,84,109,.94),rgba(39,52,73,.94))!important;border-color:rgba(147,166,191,.18)!important;color:#f2f5fa!important;box-shadow:0 8px 18px #0003!important}
+body.light-mode .action-icon{background:#34465e!important;color:#fff!important}
+body.light-mode .action-btn:first-child .action-icon{background:#ffd21b!important;color:#111827!important}
+body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;border-color:#cbd7e5;color:#263b50}
+body.light-mode .lower-section .surface-card,body.light-mode .lower-section .activity-row{background:#fff;border-color:#dfe7ee;color:#24364a}
+body.light-mode .lower-section .muted,body.light-mode .lower-section .activity-meta{color:#687b8d}
+body.light-mode .lower-section h2,body.light-mode .lower-section h3,body.light-mode .lower-section .health-label{color:#24364a}
+
+
+
+body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50}
+@media(max-width:520px){body.light-mode .account-overview{background:#fff}}
 </style>
 </head>
 <body>
@@ -157,7 +166,7 @@ body.light-mode .balance-eye,body.light-mode .theme-toggle{background:#e5edf6;bo
  </div>
  <div class="balance-tools">
   <button class="balance-eye" id="toggleBalance" type="button" aria-label="Hide balance" title="Hide balance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="eyeLabel">Hide balance</span></button>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to white background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">White background</span></button>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to white background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">White mode</span></button>
  </div>
  <section class="actions" aria-label="Account actions">
   <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
@@ -287,11 +296,11 @@ function updateBalanceVisibility(){
 $('toggleBalance').addEventListener('click',()=>{balanceHidden=!balanceHidden;updateBalanceVisibility();});
 $('themeToggle').addEventListener('click',()=>{
  const light=document.body.classList.toggle('light-mode');
- $('themeLabel').textContent=light?'Dark background':'White background';
- $('themeToggle').setAttribute('aria-label',light?'Switch to dark background':'Switch to white background');
- try{localStorage.setItem('harborlineDashboardTheme',light?'light':'dark');}catch(e){}
+ $('themeLabel').textContent=light?'Dark mode':'White mode';
+ $('themeToggle').setAttribute('aria-label',light?'Switch to dark mode':'Switch to white mode');
+ try{localStorage.setItem('harborlineSiteTheme',light?'white':'dark');}catch(e){}
 });
-try{if(localStorage.getItem('harborlineDashboardTheme')==='light'){document.body.classList.add('light-mode');$('themeLabel').textContent='Dark background';$('themeToggle').setAttribute('aria-label','Switch to dark background');}}catch(e){}
+try{if(localStorage.getItem('harborlineSiteTheme')==='white'){document.body.classList.add('light-mode');$('themeLabel').textContent='Dark mode';$('themeToggle').setAttribute('aria-label','Switch to dark mode');}}catch(e){}
 
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
