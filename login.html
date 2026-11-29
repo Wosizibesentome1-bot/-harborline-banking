@@ -35,19 +35,19 @@ footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;bor
 <body>
 <header class="top"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="home" href="/">← Back to Home</a></header>
 <main>
-<section class="intro"><div class="eyebrow">MEMBER ACCESS</div><h1>Your Harborline space, all in one place.</h1><p>Continue to your sample account overview with a clean, simple sign-in experience.</p><div class="points"><span><i class="tick">✓</i> A clear view of your sample account</span><span><i class="tick">✓</i> Your profile details in one place</span><span><i class="tick">✓</i> Designed for a smooth, simple experience</span></div></section>
-<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Sample access</span></div><h2>Sign in</h2><p class="lead">Sign in with the email address and demo password used when you created your sample profile.</p>
+<section class="intro"><div class="eyebrow">MEMBER ACCESS</div><h1>Your Harborline space, all in one place.</h1><p>Continue to your account overview with a clean, simple sign-in experience.</p><div class="points"><span><i class="tick">✓</i> A clear view of your account</span><span><i class="tick">✓</i> Your profile details in one place</span><span><i class="tick">✓</i> Designed for a smooth, simple experience</span></div></section>
+<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Sample access</span></div><h2>Sign in</h2><p class="lead">Sign in with the email address and demo password used when you created your Profile.</p>
 <form id="loginForm" novalidate>
 <label for="email">Email address</label><input id="email" name="email" type="email" maxlength="160" autocomplete="username" placeholder="name@example.com" required>
-<label for="password">Demo password</label><div style="position:relative"><input id="password" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="Enter your demo password" required><button type="button" id="togglePassword" aria-label="Show password" style="position:absolute;right:10px;top:10px;height:31px;padding:0 9px;border:1px solid #465b72;border-radius:7px;background:#24364b;color:#c9d8e6;font-size:11px;cursor:pointer">Show</button></div>
+<label for="password">Password</label><div style="position:relative"><input id="password" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="togglePassword" aria-label="Show password" style="position:absolute;right:10px;top:10px;height:31px;padding:0 9px;border:1px solid #465b72;border-radius:7px;background:#24364b;color:#c9d8e6;font-size:11px;cursor:pointer">Show</button></div>
 <label style="display:flex;align-items:center;gap:9px;font-weight:500;margin-top:17px"><input id="remember" type="checkbox" style="width:16px;height:16px;margin:0;accent-color:#56bce9"> Keep me signed in on this device</label>
 <div class="error" id="error" role="alert"></div><button class="submit" id="loginSubmit" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
 </form>
-<div class="divider">NEW TO HARBORLINE?</div><a class="create" href="/register.html">Create a sample profile</a>
-<p class="note">Fictional demo access only. Use a made-up email and password for this sample profile. Never reuse a real password or enter banking or payment details.</p>
+<div class="divider">NEW TO HARBORLINE?</div><a class="create" href="/register.html">Create a Profile</a>
+<p class="note">Fictional demo access only. Use a made-up email and password for this Profile. Never reuse a real password or enter banking or payment details.</p>
 </section>
 </main>
-<footer>© <span id="year"></span> Harborline Banking · Fictional website concept.</footer>
+<footer>© <span id="year"></span> Harborline Banking</footer>
 <script>
 const API='https://harborline-banking-api.onrender.com';
 document.getElementById('year').textContent=new Date().getFullYear();
