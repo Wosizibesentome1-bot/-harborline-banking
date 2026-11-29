@@ -8,6 +8,25 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);background:radial-gradient(ellipse at 50% 15%,#26384d,#1b293b 45%,#111b2b);padding:0 18px 45px}
 .shell{max-width:780px;margin:auto}.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;color:#f3f7fc;text-decoration:none;font-size:16px;font-weight:850;letter-spacing:.12em}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#c8eaff,#5bbce8);color:#10263d;display:grid;place-items:center;font-size:20px;font-weight:950}.back{color:#bcd0e2;text-decoration:none;font-size:13px}.card{max-width:690px;margin:0 auto;padding:35px 42px 26px;border:1px solid #3a4a60;border-radius:25px;background:linear-gradient(145deg,#202d40,#1a2637);box-shadow:0 25px 65px #0004}.steps{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 auto 35px;max-width:560px}.steps i{height:1px;background:#4b5a6d;flex:1}.step{display:flex;align-items:center;gap:8px;color:#92a2b5;white-space:nowrap;font-size:12px}.step span{width:29px;height:29px;border:1px solid #596a7e;border-radius:50%;display:grid;place-items:center;font-weight:800}.step.active{color:#eaf5ff}.step.active span,.step.complete span{background:#c8eaff;border-color:#c8eaff;color:#132b40}.step.complete{color:#b9d9ec}.heading{text-align:center;margin-bottom:28px}.kicker{font-size:10px;letter-spacing:.17em;color:#70c9f4;font-weight:850}.heading h1{font-size:34px;color:#f3f7fc;margin:9px 0 5px}.heading p{color:#b3c0cf;font-size:14px;margin:0}.progress{display:inline-block;margin-top:17px;padding:7px 13px;border-radius:30px;background:#293b51;color:#c4d1df;font-size:11px}.panel{display:none}.panel.active{display:block}.panel h2{font-size:20px;color:#f2f6fb;margin:0 0 6px}.panel>p{font-size:13px;color:#aebdcd;margin:0 0 22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin:14px 0}.field label{display:block;color:#dce7f2;font-size:13px;margin-bottom:8px}.field input,.field select{width:100%;min-height:49px;border:1px solid #46566b;border-radius:11px;background:#172437;color:#f2f6fb;padding:13px 14px;font:inherit}.field input::placeholder{color:#8e9eb1}.note{border:1px solid #46566b;background:#26364a;border-radius:13px;padding:16px;color:#c5d2df;font-size:13px;line-height:1.65}.consent{display:flex;gap:11px;margin-top:20px;color:#dce7f2;font-size:13px;line-height:1.6}.consent input{margin-top:3px;accent-color:#65c9f4}.actions{display:flex;gap:12px;margin-top:25px}.actions button{min-height:49px;border-radius:12px;padding:0 22px;font-weight:800;cursor:pointer;font:inherit}.backbtn{background:transparent;border:1px solid #53657a;color:#dce7f2}.next{flex:1;border:0;background:linear-gradient(100deg,#078bc8,#0871a8);color:white;font-weight:800}.error{color:#ffb5a8;font-size:12px;margin-top:10px}.signin{text-align:center;color:#b4c0cf;font-size:13px;margin:24px 0 0}.signin a{color:#6dcaf5;font-weight:800;text-decoration:none}.footer{text-align:center;border-top:1px solid #ffffff18;padding-top:18px;margin:22px 0 0;color:#8999ab;font-size:11px}.success{display:none;margin-top:16px;padding:14px;border-radius:12px;background:#173d38;border:1px solid #26796c;color:#c8f4e8;font-size:13px;line-height:1.6}
 @media(max-width:600px){body{padding:0 12px 28px}.header{height:68px;margin-bottom:20px}.card{padding:25px 18px 22px;border-radius:19px}.steps{gap:4px;margin-bottom:27px}.step{flex-direction:column;gap:5px;font-size:10px}.step span{width:27px;height:27px}.steps i{margin-bottom:16px}.heading h1{font-size:29px}.grid{grid-template-columns:1fr;gap:0}.actions button{padding:0 16px}}
+</style>
+<style id="harborline-theme-styles">
+.harborline-theme-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;border:1px solid #6b7d91;border-radius:999px;padding:11px 16px;background:#26384d;color:#fff;font:700 13px/1.1 Inter,system-ui,Arial,sans-serif;box-shadow:0 8px 24px #0003;cursor:pointer}
+.harborline-theme-toggle svg{width:17px;height:17px;flex:none}
+body.white-mode .harborline-theme-toggle{background:#fff;color:#24364a;border-color:#d3deea;box-shadow:0 8px 22px #1c35521c}
+@media(max-width:520px){.harborline-theme-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
+</style>
+<style id="harborline-white-overrides">
+body.white-mode{background:linear-gradient(145deg,#fff,#f1f6fa)!important;color:#1c2b3a!important}
+body.white-mode .header{border-color:#e1e8ef!important}
+body.white-mode .brand,body.white-mode .heading h1,body.white-mode .panel h2{color:#17334b!important}
+body.white-mode .back,body.white-mode .heading p,body.white-mode .signin{color:#536779!important}
+body.white-mode .card{background:#fff!important;border-color:#dfe7ee!important;box-shadow:0 22px 55px #17334b14!important}
+body.white-mode .step{color:#687b8d!important}
+body.white-mode .field label,body.white-mode .consent{color:#344b60!important}
+body.white-mode .field input,body.white-mode .field select{background:#f8fafc!important;color:#1c2b3a!important;border-color:#d5e0e9!important}
+body.white-mode .note{background:#f3f7fa!important;border-color:#dfe7ee!important;color:#536779!important}
+body.white-mode .progress{background:#eef3f7!important;color:#52677b!important}
+body.white-mode .footer{border-color:#e1e8ef!important;color:#687b8d!important}
 </style></head>
 <body><main class="shell">
 <header class="header"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="back" href="/">← Back to Home</a></header>
@@ -45,4 +64,20 @@ $('regForm').onsubmit=async e=>{
  }catch(err){$('error').textContent=err.message||'Unable to connect. Please try again.'}
  finally{$('finish').disabled=false;$('finish').textContent='Create Account →'}
 };
+</script>
+<script id="harborline-theme-script">
+(()=>{
+ const key='harborlineSiteTheme';
+ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+ const apply=white=>{
+   document.body.classList.toggle('white-mode',white);
+   const b=document.getElementById('harborlineThemeToggle');
+   if(b){b.innerHTML=icon+'<span>'+(white?'Dark mode':'White mode')+'</span>';b.setAttribute('aria-label',white?'Switch to dark mode':'Switch to white mode');}
+   try{localStorage.setItem(key,white?'white':'dark');}catch(e){}
+ };
+ let saved='dark';try{saved=localStorage.getItem(key)||'dark';}catch(e){}
+ if(saved==='white')document.body.classList.add('white-mode');
+ const b=document.createElement('button');b.type='button';b.id='harborlineThemeToggle';b.className='harborline-theme-toggle';b.innerHTML=icon+'<span>'+(saved==='white'?'Dark mode':'White mode')+'</span>';b.setAttribute('aria-label',saved==='white'?'Switch to dark mode':'Switch to white mode');b.addEventListener('click',()=>apply(!document.body.classList.contains('white-mode')));
+ document.body.appendChild(b);
+})();
 </script></body></html>
