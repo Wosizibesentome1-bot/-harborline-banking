@@ -36,7 +36,18 @@ h1{text-align:center;font-size:31px;letter-spacing:-.8px;margin:0 0 10px;font-we
 @media(max-width:520px){body{padding:20px 10px}.panel{padding:32px 16px 22px;border-radius:25px}.close{right:17px;top:17px;width:40px;height:40px}.hero-icon{width:88px;height:88px;margin-bottom:28px}h1{font-size:29px}.subtitle{font-size:17px;margin-bottom:32px}.options{gap:20px}.option{min-height:145px;padding:18px 48px 18px 17px;grid-template-columns:64px minmax(0,1fr);gap:14px;border-radius:21px}.option h2{font-size:20px}.option p{font-size:16px}.option-icon{width:62px;height:62px}.arrow{right:13px;width:43px;height:43px;font-size:22px}.pill{font-size:13px;padding:5px 9px}.demo-note{font-size:13px;padding:13px 14px}}
 @media(max-width:370px){.option{grid-template-columns:52px minmax(0,1fr);gap:11px;padding-left:13px}.option-icon{width:52px;height:52px}.option h2{font-size:18px}.option p{font-size:14px}.pill{font-size:11px}}
 </style>
-</head>
+
+<style id="harborline-theme-styles">
+.harborline-theme-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:9px;border:1px solid #6b7d91;border-radius:999px;padding:11px 16px;background:#26384d;color:#fff;font:700 13px/1.1 Inter,system-ui,Arial,sans-serif;box-shadow:0 8px 24px #0003;cursor:pointer}
+.harborline-theme-toggle svg{width:17px;height:17px;flex:none}
+body.white-mode .harborline-theme-toggle{background:#fff;color:#24364a;border-color:#d3deea;box-shadow:0 8px 22px #1c35521c}
+@media(max-width:520px){.harborline-theme-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:12px}}
+</style>
+<style id="harborline-white-overrides">
+body.white-mode{background:#fff!important}
+body.white-mode:before{background:linear-gradient(145deg,#fff,#edf4f8)!important;filter:none!important}
+body.white-mode .panel{box-shadow:0 20px 60px #18334a12!important}
+</style></head>
 <body>
 <main class="panel">
 <button class="close" type="button" aria-label="Close" onclick="location.href='/dashboard.html'">×</button>
@@ -57,5 +68,21 @@ h1{text-align:center;font-size:31px;letter-spacing:-.8px;margin:0 0 10px;font-we
 </section>
 <div class="demo-note"><span class="info">i</span><span>Prototype preview. Transfers are not processed.</span></div>
 </main>
-</body>
+
+<script id="harborline-theme-script">
+(()=>{
+ const key='harborlineSiteTheme';
+ const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+ const apply=white=>{
+   document.body.classList.toggle('white-mode',white);
+   const b=document.getElementById('harborlineThemeToggle');
+   if(b){b.innerHTML=icon+'<span>'+(white?'Dark mode':'White mode')+'</span>';b.setAttribute('aria-label',white?'Switch to dark mode':'Switch to white mode');}
+   try{localStorage.setItem(key,white?'white':'dark');}catch(e){}
+ };
+ let saved='dark';try{saved=localStorage.getItem(key)||'dark';}catch(e){}
+ if(saved==='white')document.body.classList.add('white-mode');
+ const b=document.createElement('button');b.type='button';b.id='harborlineThemeToggle';b.className='harborline-theme-toggle';b.innerHTML=icon+'<span>'+(saved==='white'?'Dark mode':'White mode')+'</span>';b.setAttribute('aria-label',saved==='white'?'Switch to dark mode':'Switch to white mode');b.addEventListener('click',()=>apply(!document.body.classList.contains('white-mode')));
+ document.body.appendChild(b);
+})();
+</script></body>
 </html>
