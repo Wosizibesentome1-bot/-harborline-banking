@@ -476,6 +476,9 @@ body{background:#f3f6f8;color:#1b3042}
 </style>
 
 
+<script>
+(()=>{const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');if(!token)return;document.documentElement.style.visibility='hidden';fetch('https://harborline-banking-api.onrender.com/api/me',{headers:{Authorization:'Bearer '+token}}).then(r=>{if(!r.ok)throw new Error('expired');return r.json()}).then(()=>{location.replace('/dashboard.html')}).catch(()=>{sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');document.documentElement.style.visibility='visible'})})();
+</script>
 </head>
 <body><div id="registerLoader" class="register-loader" aria-live="polite" aria-hidden="true"><div class="loader-mark">H</div><div class="loader-spinner"></div><h2>Harborline Banking</h2><p>Secure Banking Platform <span>•</span></p></div>
 <header class="topbar landing-topbar">
