@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102a43">
+<script>
+/* Always start the Harborline landing page at the top, including browser reloads. */
+(function(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  function resetLandingScroll(){
+    if(location.pathname==='/' || location.pathname.endsWith('/index.html')){
+      window.scrollTo({top:0,left:0,behavior:'instant'});
+    }
+  }
+  window.addEventListener('pageshow',resetLandingScroll);
+  window.addEventListener('load',resetLandingScroll);
+})();
+</script>
 <title>Harborline | Digital Banking</title>
 <style>
 :root{--navy:#102a43;--navy2:#173f5f;--blue:#2878a8;--teal:#18a999;--ink:#182b3a;--muted:#718096;--line:#e5edf2;--bg:#f4f8fb;--white:#fff;--gold:#f0bd63}
