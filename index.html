@@ -546,7 +546,7 @@ body{background:#f3f6f8;color:#1b3042}
     <button class="landing-primary" onclick="openRegisterPage()"><span>♟</span> Open Account Today</button>
     <button class="landing-secondary" onclick="window.location.href='/login.html'"><span>➜</span> Login to Banking</button>
    </div>
-   <div class="landing-stats" aria-label="Fictional demo figures; all figures are illustrative"><div class="landing-stat"><strong>250K+</strong><span>Happy Customers</span></div><div class="landing-stat"><strong>$7.5B+</strong><span>Assets Managed</span></div></div>
+   <div class="landing-stats" aria-label="Customer and asset figures"><div class="landing-stat"><strong>250K+</strong><span>Happy Customers</span></div><div class="landing-stat"><strong>$7.5B+</strong><span>Assets Managed</span></div></div>
   </div>
  </main>
 
@@ -558,7 +558,7 @@ body{background:#f3f6f8;color:#1b3042}
    <ul class="promo-benefits">
     <li><span>✓</span> A clear, easy-to-follow account overview</li>
     <li><span>✓</span> A sample online and mobile banking experience</li>
-    <li><span>✓</span> Helpful information throughout the demo</li>
+    <li><span>✓</span> Helpful information throughout your banking experience</li>
    </ul>
    <button class="promo-cta" onclick="openRegisterPage()"><span>➜</span> Open Account Now</button>
    
@@ -655,7 +655,7 @@ body{background:#f3f6f8;color:#1b3042}
 <form onsubmit="finishMultiRegister(event)" novalidate>
 <div class="register-panel active" data-step-panel="1"><h2>Personal Information</h2><p>Tell us about yourself</p><div class="register-grid"><div class="field"><label for="regFirst">First Name *</label><input id="regFirst" maxlength="30" placeholder="John" required></div><div class="field"><label for="regLast">Last Name *</label><input id="regLast" maxlength="30" placeholder="Smith" required></div></div><div class="field"><label for="regMiddle">Middle Name</label><input id="regMiddle" maxlength="30" placeholder="David"></div><div class="field"><label for="regUsername">Username *</label><input id="regUsername" maxlength="30" placeholder="johnsmith123" required></div></div>
 <div class="register-panel" data-step-panel="2"><h2>Contact Information</h2><p>Add your contact details.</p><div class="field"><label for="regEmail">Email Address *</label><input id="regEmail" type="email" maxlength="80" placeholder="name@example.test" required></div><div class="field"><label for="regPhone">Phone Number</label><input id="regPhone" type="tel" maxlength="24" placeholder="Example phone number"></div></div>
-<div class="register-panel" data-step-panel="3"><h2>Account Preferences</h2><p>Choose which sample area you would like to explore.</p><div class="field"><label for="regType">Account Type *</label><select id="regType"><option value="Personal banking">Personal</option><option value="Business banking">Business</option><option value="Savings and financial planning">Savings</option></select></div><div class="register-demo-note">This selection only personalises the demonstration dashboard. It does not open a real bank account.</div></div>
+<div class="register-panel" data-step-panel="3"><h2>Account Preferences</h2><p>Choose your account preferences.</p><div class="field"><label for="regType">Account Type *</label><select id="regType"><option value="Personal banking">Personal</option><option value="Business banking">Business</option><option value="Savings and financial planning">Savings</option></select></div><div class="register-demo-note">This selection only personalises the demonstration dashboard. It does not open a real bank account.</div></div>
 <div class="register-panel" data-step-panel="4"><h2>Security</h2><p>Review the safe-use details for your Profile.</p><div class="register-demo-note">This demonstration does not create passwords, verify identity, or provide real account security. Do not enter a real password, PIN, identity number, or financial information.</div><label class="register-consent"><input id="regConsent" type="checkbox" required><span>I understand this is a fictional Profile and will use fictional details only.</span></label></div>
 <div class="auth-error" id="registerError" role="alert"></div><div class="register-actions"><button class="register-back" id="registerBack" type="button" onclick="changeRegisterStep(-1)" style="display:none">Back</button><button class="register-next" id="registerNext" type="button" onclick="changeRegisterStep(1)">Next <span>→</span></button><button class="register-next" id="registerSubmit" type="submit" style="display:none">Create Account <span>→</span></button></div></form>
 <p class="register-signin">Already have an account? <button type="button" class="text-link" onclick="window.location.href='/login.html'">Sign In</button></p><p class="register-footer">© <span class="auth-year"></span> Harborline Banking.</p></div></div></section>
@@ -715,7 +715,7 @@ body{background:#f3f6f8;color:#1b3042}
    <article><span class="contact-icon">◷</span><h3>Example Hours</h3><p>Mon–Fri: 9AM–5PM<br>Sat: 9AM–1PM<br>Sun: Closed</p></article>
    <article><span class="contact-icon">☎</span><h3>Phone Support</h3><p><a href="tel:+14502793836">+1 (450) 279-3836</a></p></article>
    <article><span class="contact-icon">✉</span><h3>Email Information</h3><p><a href="mailto:Harborlincompany@gamail.com">Harborlincompany@gamail.com</a></p></article>
-   <article><span class="contact-icon">⌖</span><h3>Visit Us</h3><p>100 Harborline Way<br>Toronto, ON, Canada<br><small>Sample address — not a real branch</small></p></article>
+   <article><span class="contact-icon">⌖</span><h3>Visit Us</h3><p>100 Harborline Way<br>Toronto, ON, Canada<br></p></article>
   </div>
  </section>
 <footer class="harborline-footer" id="footer">
@@ -723,9 +723,9 @@ body{background:#f3f6f8;color:#1b3042}
   <div class="footer-brand"><div class="footer-logo-mark">H</div><strong>HARBORLINE BANKING</strong><p>Building financial strength together with a clear, welcoming digital banking concept.</p><div class="footer-social" aria-label="Decorative social media icons"><span>f</span><span>𝕏</span><span>in</span><span>◎</span></div></div>
   <nav class="footer-column" aria-label="Quick links"><h3>Quick Links</h3><a href="#story-title">› About Us</a><a href="#rates-title">› Services</a><a href="#contact">› Grants &amp; Aid</a><a href="#contact">› Contact</a></nav>
   <nav class="footer-column" aria-label="Services"><h3>Services</h3><a href="#rates-title">› Personal Banking</a><a href="#business-banking">› Business Banking</a><a href="#rates-title">› Loans &amp; Credit</a><a href="#rates-title">› Cards</a></nav>
-  <nav class="footer-column" aria-label="Member services"><h3>Member Services</h3><a href="#login">› Online Banking Demo</a><a href="#story-title">› Mobile Experience</a><a href="#contact">› Locations Information</a><a href="#contact">› Security Information</a></nav>
+  <nav class="footer-column" aria-label="Member services"><h3>Member Services</h3><a href="#login">› Online Banking</a><a href="#story-title">› Mobile Experience</a><a href="#contact">› Locations Information</a><a href="#contact">› Security Information</a></nav>
  </div>
- <div class="footer-bottom"><p>© <span id="year"></span> Harborline Banking · Fictional banking concept; figures are illustrative.</p><div><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/accessibility.html">Accessibility</a><a href="#footer">Sitemap</a></div></div>
+ <div class="footer-bottom"><p>© <span id="year"></span> Harborline Banking. Harborline is a website prototype, not a real bank. Payments and transfers are not processed.</p><div><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/accessibility.html">Accessibility</a><a href="#footer">Sitemap</a></div></div>
 </footer>
 <script>
 function toggleLandingMenu(){const m=document.getElementById("landingMenu"),b=document.getElementById("landingMenuBackdrop"),t=document.querySelector(".landing-topbar .mobile-menu");if(!m)return;const opening=!m.classList.contains("open");m.classList.toggle("open",opening);if(b)b.classList.toggle("open",opening);if(t){t.textContent=opening?"×":"☰";t.setAttribute("aria-label",opening?"Close menu":"Open menu");t.setAttribute("aria-expanded",String(opening));}}
