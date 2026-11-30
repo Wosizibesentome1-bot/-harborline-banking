@@ -316,7 +316,30 @@ app.get('/internal/migrate-neon', async (req, res) => {
       for (let offset = 0; offset < rows.length; offset += 400) {
         const batch = rows.slice(offset, offset + 400);
         const values = [];
-        const tuples = batch.map(row => '(' + spec.columns.map(col => { values.push(row[col]); return '
+        const tuples = batch.map(row => '(' + spec.columns.map(col => { values.push(row[col]); return String.fromCharCode(36) + values.length; }).join(',') + ')');
+        if (tuples.length) await client.query('INSERT INTO ' + spec.table + ' (' + spec.columns.join(',') + ') VALUES ' + tuples.join(','), values);
+      }
+    }
+    const counts = {};
+    for (let i = 0; i < specs.length; i++) {
+      const spec = specs[i];
+      const n = Number((await client.query('SELECT COUNT(*)::int AS n FROM ' + spec.table)).rows[0].n);
+      if (n !== sourceRows[i].length) throw new Error('Verification failed for ' + spec.table);
+      counts[spec.table] = n;
+      await client.query("SELECT setval(pg_get_serial_sequence('" + spec.table + "','id'), COALESCE((SELECT MAX(id) FROM " + spec.table + "), 1), (SELECT COUNT(*) > 0 FROM " + spec.table + "))");
+    }
+    await client.query('COMMIT');
+    console.log('Neon migration verified:', JSON.stringify(counts));
+    return res.json({ ok: true, counts });
+  } catch (err) {
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    console.error('Neon migration failed:', err.message);
+    return res.status(500).json({ error: 'Migration failed safely. The current database was not changed.' });
+  } finally {
+    if (client) client.release();
+    await target.end();
+  }
+});
   console.error('Unhandled API error:', err.message);
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
