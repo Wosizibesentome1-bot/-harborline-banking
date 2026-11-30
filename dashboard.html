@@ -194,7 +194,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
  <button class="round-control" id="signOut" type="button" aria-label="Sign out" title="Sign out">↪</button>
 </header>
 
- <div class="balance-card" aria-label="Fictional account balance">
+ <div class="balance-card" aria-label="Account balance">
   <div class="card-topline"><span class="bank-name">HARBORLINE BANKING</span><span class="account-number">ACCOUNT · •••• 2048</span></div>
   <div class="balance-caption" id="balanceLabel">AVAILABLE BALANCE · EVERYDAY</div>
   <div class="balance-value-row"><div class="balance-value" id="balanceValue">₦0.00</div></div>
@@ -226,7 +226,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
   <div class="surface-card card-empty">
    <div class="card-empty-icon">▤</div><h3>No active cards</h3>
    <p>Explore the virtual card preview in this sample dashboard. No payment card will be issued.</p>
-   <button class="primary-demo" type="button" data-demo-info>＋ &nbsp; Explore Card Preview</button>
+   <button class="primary-demo" type="button" data-demo-info>＋ &nbsp; View Card Options</button>
   </div>
  </section>
 
@@ -243,7 +243,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
  <section class="lower-section" aria-labelledby="insightsTitle">
   <div class="section-title"><h2 id="insightsTitle">Financial Insights</h2><span class="section-link">View Report ›</span></div>
   <div class="surface-card insight-card">
-   <div class="health-line"><div><div class="health-label">Account Overview</div><div class="muted">Account snapshot</div></div><div class="muted">Illustrative</div></div>
+   <div class="health-line"><div><div class="health-label">Account Overview</div><div class="muted">Account snapshot</div></div></div>
    <div class="progress-track"><div class="progress-fill"></div></div>
    <div class="muted">Insights will appear here as Recent activity is added.</div>
   </div>
@@ -273,7 +273,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
    <article class="surface-card support-card"><div class="support-icon">▣</div><h3>Phone Support</h3><p><a href="tel:+14502793836">+1 (450) 279-3836</a></p></article>
    <article class="surface-card support-card"><div class="support-icon" style="background:#d9f6e4;color:#399b5b">✉</div><h3>Email Support</h3><p><a href="mailto:Harborlincompany@gamail.com">Harborlincompany@gamail.com</a></p></article>
   </div>
-  <div class="support-banner"><strong>Support Information</strong><br><br>This is a fictional banking demo. No real financial services or transactions are provided.</div>
+  <div class="support-banner"><strong>Support Information</strong><br><br>This service is not available at this time.</div>
  </section>
 </main>
 <div class="beneficiary-modal" id="beneficiaryModal" aria-hidden="true">
@@ -290,14 +290,14 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
   </form>
  </section>
 </div>
-<div class="demo-toast" id="demoToast" role="status">This is a fictional demo. This feature is a visual preview only; no applications, cards, payments or financial services are processed.</div>
+<div class="demo-toast" id="demoToast" role="status">This feature is currently unavailable.</div>
 <div class="application-modal" id="applicationModal" aria-hidden="true">
  <section class="application-dialog" role="dialog" aria-modal="true" aria-labelledby="applicationTitle">
   <button class="application-close" id="closeApplication" type="button" aria-label="Close">×</button>
   <h2 id="applicationTitle">Apply Now</h2>
   <p class="application-note" id="applicationDescription"></p>
   <form class="application-form" id="applicationForm"></form>
-  <div class="application-confirm" id="applicationConfirm" role="status">Your details have been entered in this demonstration. Nothing has been transmitted or submitted to a financial institution.</div>
+  <div class="application-confirm" id="applicationConfirm" role="status">Your details have not been submitted. This form is for enquiries only.</div>
  </section>
 </div>
 <script>
@@ -422,7 +422,7 @@ const applicationConfigs={
   ['Full name','text','fullName','Your full name',true],['Email address','email','email','name@example.com',true],['Phone number','tel','phone','Your contact number',true],
   ['Tax year','number','taxYear','e.g. 2025',true],['Estimated refund amount (₦)','number','amount','If known',false],
   ['Refund enquiry type','select','refundType','',true,['PAYE tax refund','Overpayment','Withheld tax','Other']],['Short description','textarea','notes','Briefly explain your enquiry',true,'full']]},
- card:{title:'Virtual Card Interest',description:'Register your interest in a virtual card demonstration.',fields:[
+ card:{title:'Virtual Card Interest',description:'Register your interest in a virtual card.',fields:[
   ['Full name','text','fullName','Your full name',true],['Email address','email','email','name@example.com',true],['Phone number','tel','phone','Your contact number',true],
   ['Preferred card type','select','cardType','',true,['Virtual debit card','Virtual prepaid card','Not sure']],['Intended use','textarea','purpose','What would you use it for?',false,'full']]}
 };
@@ -442,7 +442,7 @@ function openApplication(type){
   else{control=document.createElement('input');control.type=type;control.placeholder=placeholder;if(type==='number'){control.min='0';control.step='any';}}
   control.name=name;control.required=!!required;wrap.append(document.createTextNode(label),control);form.append(wrap);
  });
- const privacy=document.createElement('div');privacy.className='application-privacy';privacy.textContent='Demonstration only: do not enter passwords, PINs, card details, bank login credentials, tax IDs or other sensitive information. This form does not send or store your information.';form.append(privacy);
+ const privacy=document.createElement('div');privacy.className='application-privacy';privacy.textContent='Do not enter passwords, PINs, card details, bank login credentials, tax IDs or other sensitive information. This form does not transmit your information.';form.append(privacy);
  const submit=document.createElement('button');submit.type='submit';submit.className='application-submit';submit.textContent='Submit Details';form.append(submit);
  $('applicationModal').classList.add('open');$('applicationModal').setAttribute('aria-hidden','false');
 }
