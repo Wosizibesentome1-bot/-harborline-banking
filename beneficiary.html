@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Add Beneficiary | Harborline Banking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 15%,#26354b 0%,#1b263b 48%,#10182c 100%);color:#edf3fa;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial}
+.wrap{width:min(100%,650px);margin:0 auto}.top{display:flex;align-items:center;gap:14px;margin:10px 0 34px}.back{width:43px;height:43px;border:1px solid #52627a;border-radius:14px;background:#ffffff10;color:white;font-size:22px;cursor:pointer}.brand{font-size:12px;letter-spacing:.14em;font-weight:850;color:#b9d9e8}.panel{padding:30px;border:1px solid #40536c;border-radius:25px;background:linear-gradient(145deg,#26364b,#18263b);box-shadow:0 22px 55px #0004}.eyebrow{font-size:11px;letter-spacing:.14em;font-weight:800;color:#7fc5e9}.panel h1{font-size:27px;margin:9px 0 8px}.intro{font-size:14px;line-height:1.55;color:#b8c6d7;margin:0 0 25px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:15px}.choice{min-height:155px;text-align:left;padding:20px;border:1px solid #52657e;border-radius:19px;background:#ffffff09;color:#f5f8fc;cursor:pointer;transition:.18s}.choice:hover,.choice:focus{border-color:#63b8e5;background:#ffffff12;transform:translateY(-2px)}.choice-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#dceeff;color:#267bb8;font-size:24px;margin-bottom:15px}.choice strong{display:block;font-size:16px}.choice small{display:block;margin-top:7px;color:#b5c4d6;font-size:12px;line-height:1.45}.form-area{display:none;margin-top:24px;padding-top:23px;border-top:1px solid #ffffff20}.form-area.show{display:block}.form-title{font-size:19px;font-weight:800;margin:0 0 6px}.form-note{font-size:12px;color:#b7c5d6;margin:0 0 18px;line-height:1.5}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#dce6f1}.field input,.field select{height:48px;width:100%;padding:0 13px;border:1px solid #52657e;border-radius:12px;background:#111d30;color:#fff;font:14px inherit;outline:none}.field input:focus,.field select:focus{border-color:#4baee3;box-shadow:0 0 0 3px #4baee326}.field input::placeholder{color:#8796aa}.save{width:100%;height:50px;margin-top:20px;border:0;border-radius:13px;background:linear-gradient(110deg,#45a8e6,#287fbe);color:#fff;font-size:15px;font-weight:800;cursor:pointer}.cancel{width:100%;height:44px;margin-top:9px;border:1px solid #52647b;border-radius:12px;background:transparent;color:#d1dbea;font-size:14px;font-weight:650;cursor:pointer}.notice{margin-top:18px;padding:13px 15px;border:1px solid #53647a;border-radius:13px;background:#ffffff08;color:#bdcad9;font-size:11px;line-height:1.5}.hidden{display:none!important}@media(max-width:520px){body{padding:16px}.top{margin:7px 0 25px}.panel{padding:23px 18px}.panel h1{font-size:24px}.choices{grid-template-columns:1fr}.choice{min-height:125px}.choice-icon{margin-bottom:10px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><button class="back" id="back" aria-label="Go back">‹</button><div class="brand">HARBORLINE BANKING</div></header>
+ <main class="panel">
+  <div class="eyebrow">SAVED BENEFICIARIES</div>
+  <h1>Add a new beneficiary</h1>
+  <p class="intro">Choose the type of account you want to save. We’ll ask for the relevant beneficiary and bank details next.</p>
+  <div class="choices" id="choices">
+   <button class="choice" type="button" data-type="local"><span class="choice-icon">⌂</span><strong>Local transfer account</strong><small>For a bank account within Nigeria. Add the account holder, bank and account number.</small></button>
+   <button class="choice" type="button" data-type="international"><span class="choice-icon">◎</span><strong>International transfer account</strong><small>For an account outside Nigeria. Add the beneficiary’s country and international bank details.</small></button>
+  </div>
+  <section class="form-area" id="formArea">
+   <h2 class="form-title" id="formTitle">Local account details</h2>
+   <p class="form-note" id="formNote">Enter the details exactly as provided by the account holder. This prototype saves the information on this device only.</p>
+   <form id="beneficiaryForm">
+    <div class="fields" id="fields"></div>
+    <button class="save" type="submit">Save Beneficiary</button>
+    <button class="cancel" id="changeType" type="button">Choose a different account type</button>
+   </form>
+  </section>
+  <div class="notice">Harborline Banking is a fictional banking prototype. Beneficiary details are saved only in this browser for display; no transfer, payment, account verification or banking service is performed.</div>
+ </main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let selectedType='';
+const storageKey=localStorage.getItem('harborlineBeneficiaryStorageKey')||'harborlineSavedBeneficiaries:member';
+const field=(id,label,placeholder,required=true,full=false,type='text')=>'<div class="field '+(full?'full':'')+'"><label for="'+id+'">'+label+(required?'':' (optional)')+'</label><input id="'+id+'" name="'+id+'" type="'+type+'" placeholder="'+placeholder+'" '+(required?'required':'')+'></div>';
+function choose(type){
+ selectedType=type;
+ $('choices').classList.add('hidden');
+ $('formArea').classList.add('show');
+ if(type==='local'){
+  $('formTitle').textContent='Local transfer account details';
+  $('formNote').textContent='For a bank account within Nigeria. Enter the beneficiary and bank details.';
+  $('fields').innerHTML=
+   field('name','Account holder’s full name','Enter full name',true,true)+
+   field('bank','Bank name','e.g. Access Bank')+
+   field('account','Account number','Enter account number',true,false,'text')+
+   field('bankCode','Bank code','Enter bank code',false);
+ }else{
+  $('formTitle').textContent='International transfer account details';
+  $('formNote').textContent='For a bank account outside Nigeria. Include the international routing details supplied by the beneficiary’s bank.';
+  $('fields').innerHTML=
+   field('name','Beneficiary’s full name','Enter full legal name',true,true)+
+   field('country','Beneficiary country','Enter country')+
+   field('bank','Bank name','Enter bank name')+
+   field('account','IBAN or account number','Enter IBAN or account number',true,true)+
+   field('swift','SWIFT / BIC code','Enter SWIFT or BIC')+
+   field('currency','Account currency','e.g. USD, GBP, EUR')+
+   field('bankAddress','Bank address','Street, city and postal code',false,true);
+ }
+}
+document.querySelectorAll('[data-type]').forEach(button=>button.addEventListener('click',()=>choose(button.dataset.type)));
+$('changeType').addEventListener('click',()=>{$('formArea').classList.remove('show');$('choices').classList.remove('hidden');selectedType='';});
+$('back').addEventListener('click',()=>{if(history.length>1)history.back();else location.href='/dashboard.html';});
+$('beneficiaryForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const value=id=>($(id)?.value||'').trim();
+ const name=value('name'),bank=value('bank'),account=value('account');
+ if(!name||!bank||!account)return;
+ if(selectedType==='local'&&!/^\d{6,12}$/.test(account)){ $('account').setCustomValidity('Enter a valid local account number (6–12 digits).');$('account').reportValidity();$('account').setCustomValidity('');return; }
+ if(selectedType==='international'&&!/^[A-Za-z0-9 -]{5,34}$/.test(account)){ $('account').setCustomValidity('Enter a valid IBAN or account number.');$('account').reportValidity();$('account').setCustomValidity('');return; }
+ let saved=[];try{saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(!Array.isArray(saved))saved=[];}catch(e){saved=[];}
+ const duplicate=saved.some(item=>String(item.account).toLowerCase()===account.toLowerCase()&&String(item.bank).toLowerCase()===bank.toLowerCase());
+ if(duplicate){$('account').setCustomValidity('This beneficiary account is already saved.');$('account').reportValidity();$('account').setCustomValidity('');return;}
+ saved.push({name,bank,account,type:selectedType,country:value('country'),swift:value('swift'),currency:value('currency'),bankCode:value('bankCode'),bankAddress:value('bankAddress')});
+ try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(e){alert('Unable to save on this device. Check your browser storage.');return;}
+ localStorage.removeItem('harborlineBeneficiaryStorageKey');
+ location.href='/dashboard.html';
+});
+</script>
+</body></html>
