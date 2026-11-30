@@ -286,5 +286,5 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
 });
 const port = Number(process.env.PORT || 10000);
-initDb().then(() => app.listen(port, '0.0.0.0', () => console.log('Harborline demo API listening on', port)))
+initDb().then(async () => { if (process.env.RUN_NEON_MIGRATION === 'true') { const counts = await require('./migrate-neon')(pool, process.env.NEON_DATABASE_URL); console.log('Neon migration completed:', JSON.stringify(counts)); } return app.listen(port, '0.0.0.0', () => console.log('Harborline demo API listening on', port)); })
   .catch(err => { console.error('Database initialization failed:', err); process.exit(1); });
