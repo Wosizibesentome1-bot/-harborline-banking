@@ -32,6 +32,9 @@ footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;bor
 @media(max-width:390px){.card{padding:26px 19px}.card h2{font-size:26px}}
 </style>
 
+<script>
+(()=>{const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');if(!token)return;document.documentElement.style.visibility='hidden';fetch('https://harborline-banking-api.onrender.com/api/me',{headers:{Authorization:'Bearer '+token}}).then(r=>{if(!r.ok)throw new Error('expired');return r.json()}).then(()=>{location.replace('/dashboard.html')}).catch(()=>{sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');document.documentElement.style.visibility='visible'})})();
+</script>
 </head>
 <body>
 <header class="top"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="home" href="/">← Back to Home</a></header>
@@ -41,7 +44,7 @@ footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;bor
 <form id="loginForm" novalidate>
 <label for="email">Email address</label><input id="email" name="email" type="email" maxlength="160" autocomplete="username" placeholder="name@example.com" required>
 <label for="password">Password</label><div style="position:relative"><input id="password" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="togglePassword" aria-label="Show password" style="position:absolute;right:10px;top:10px;height:31px;padding:0 9px;border:1px solid #465b72;border-radius:7px;background:#24364b;color:#c9d8e6;font-size:11px;cursor:pointer">Show</button></div>
-<label style="display:flex;align-items:center;gap:9px;font-weight:500;margin-top:17px"><input id="remember" type="checkbox" style="width:16px;height:16px;margin:0;accent-color:#56bce9"> Keep me signed in on this device</label>
+<label style="display:flex;align-items:center;gap:9px;font-weight:500;margin-top:17px"><input id="remember" type="checkbox" checked style="width:16px;height:16px;margin:0;accent-color:#56bce9"> Keep me signed in on this device</label>
 <div class="error" id="error" role="alert"></div><button class="submit" id="loginSubmit" type="submit">Sign in securely <span aria-hidden="true">→</span></button>
 </form>
 <div class="divider">NEW TO HARBORLINE?</div><a class="create" href="/register.html">Create a Profile</a>
