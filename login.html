@@ -40,7 +40,7 @@ footer{text-align:center;color:#8394a7;font-size:11px;padding:18px 15px 25px;bor
 <header class="top"><a class="brand" href="/"><span class="mark">H</span> HARBORLINE</a><a class="home" href="/">← Back to Home</a></header>
 <main>
 <section class="intro"><div class="eyebrow">MEMBER ACCESS</div><h1>Your Harborline space, all in one place.</h1><p>Continue to your account overview with a clean, simple sign-in experience.</p><div class="points"><span><i class="tick">✓</i> A clear view of your account</span><span><i class="tick">✓</i> Your profile details in one place</span><span><i class="tick">✓</i> Designed for a smooth, simple experience</span></div></section>
-<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Sample access</span></div><h2>Sign in</h2><p class="lead">Sign in with the email address and demo password used when you created your Profile.</p>
+<section class="card"><div class="card-top"><small>WELCOME BACK</small><span class="secure">● Secure access</span></div><h2>Sign in</h2><p class="lead">Sign in with the email address and password used when you created your Profile.</p>
 <form id="loginForm" novalidate>
 <label for="email">Email address</label><input id="email" name="email" type="email" maxlength="160" autocomplete="username" placeholder="name@example.com" required>
 <label for="password">Password</label><div style="position:relative"><input id="password" name="password" type="password" maxlength="72" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="togglePassword" aria-label="Show password" style="position:absolute;right:10px;top:10px;height:31px;padding:0 9px;border:1px solid #465b72;border-radius:7px;background:#24364b;color:#c9d8e6;font-size:11px;cursor:pointer">Show</button></div>
@@ -62,7 +62,7 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();const error=document.getElementById('error');const button=document.getElementById('loginSubmit');error.textContent='';
  const email=document.getElementById('email').value.trim();const password=document.getElementById('password').value;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Please enter a valid email address.';return}
- if(!password){error.textContent='Please enter your demo password.';return}
+ if(!password){error.textContent='Please enter your password.';return}
  button.disabled=true;button.innerHTML='<span class="loading-spinner" aria-hidden="true"></span>Signing in…';const signInStarted=Date.now();
  try{
   const response=await fetch(API+'/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
