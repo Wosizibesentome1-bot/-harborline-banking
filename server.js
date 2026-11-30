@@ -27,6 +27,10 @@ app.use((req, res, next) => {
   if (process.env.MAINTENANCE_MODE === 'true' && req.path !== '/health') return res.status(503).json({ error: 'Temporarily unavailable during a database upgrade.' });
   next();
 });
+app.use((req, res, next) => {
+  if (process.env.MAINTENANCE_MODE === 'true' && req.path !== '/health') return res.status(503).json({ error: 'Temporarily unavailable during a database upgrade.' });
+  next();
+});
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
