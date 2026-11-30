@@ -295,8 +295,8 @@ function renderBeneficiaries(){
  }).join('');
 }
 function openBeneficiaryModal(){
- $('beneficiaryModal').classList.add('open');$('beneficiaryModal').setAttribute('aria-hidden','false');
- setTimeout(()=>$('beneficiaryName').focus(),60);
+ try{localStorage.setItem('harborlineBeneficiaryStorageKey',beneficiaryStorageKey);}catch(e){}
+ window.location.href='/beneficiary.html';
 }
 function closeBeneficiaryModal(){
  $('beneficiaryModal').classList.remove('open');$('beneficiaryModal').setAttribute('aria-hidden','true');
