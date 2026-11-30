@@ -88,7 +88,7 @@ document.getElementById('continue').addEventListener('click',()=>{
  const amount=Number(document.getElementById('amount').value),notice=document.getElementById('notice');
  notice.style.display='block';
  if(!selected||!Number.isFinite(amount)||amount<=0){notice.textContent='Select a deposit method and enter a valid amount to preview.';return;}
- notice.textContent='Demo preview only: '+selected+' selected for ₦'+amount.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})+'. No payment will be taken and your sample balance will not change.';
+ notice.textContent=selected+' selected for ₦'+amount.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})+'. Payments are not processed and your balance will not change.';
 });
 </script>
 
