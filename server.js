@@ -281,6 +281,72 @@ app.post('/api/admin/profiles/:id/adjust', requireAuth('admin'), async (req, res
     res.status(500).json({ error: 'Unable to update the illustrative balance.' });
   } finally { client.release(); }
 });
+app.get('/internal/migrate-neon', async (req, res) => {
+  if (!process.env.MIGRATION_SECRET || req.query.key !== process.env.MIGRATION_SECRET) return res.sendStatus(404);
+  if (!process.env.NEON_DATABASE_URL) return res.status(503).json({ error: 'Migration target is not configured.' });
+  const target = new Pool({ connectionString: process.env.NEON_DATABASE_URL, max: 2, connectionTimeoutMillis: 15000, ssl: { rejectUnauthorized: false } });
+  let client;
+  try {
+    client = await target.connect();
+    await client.query('BEGIN');
+    const ddl = [
+      "CREATE TABLE IF NOT EXISTS demo_users (id BIGSERIAL PRIMARY KEY, first_name VARCHAR(60) NOT NULL, last_name VARCHAR(60) NOT NULL, username VARCHAR(40) NOT NULL, email VARCHAR(160) NOT NULL, phone VARCHAR(30) DEFAULT '', country VARCHAR(100) NOT NULL, city VARCHAR(100) DEFAULT '', account_type VARCHAR(30) NOT NULL DEFAULT 'Personal', password_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())",
+      'CREATE UNIQUE INDEX IF NOT EXISTS demo_users_email_lower_uq ON demo_users (LOWER(email))',
+      'CREATE UNIQUE INDEX IF NOT EXISTS demo_users_username_lower_uq ON demo_users (LOWER(username))',
+      "CREATE TABLE IF NOT EXISTS demo_accounts (id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES demo_users(id) ON DELETE CASCADE, account_type VARCHAR(20) NOT NULL CHECK (account_type IN ('everyday','savings')), balance_minor BIGINT NOT NULL DEFAULT 0 CHECK (balance_minor >= 0), created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), UNIQUE(user_id, account_type))",
+      "CREATE TABLE IF NOT EXISTS demo_ledger (id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES demo_users(id) ON DELETE CASCADE, account_id BIGINT NOT NULL REFERENCES demo_accounts(id) ON DELETE CASCADE, direction VARCHAR(10) NOT NULL CHECK (direction IN ('add','subtract')), amount_minor BIGINT NOT NULL CHECK (amount_minor > 0), reason VARCHAR(240) NOT NULL, admin_username VARCHAR(100) NOT NULL, balance_after_minor BIGINT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())",
+      'CREATE INDEX IF NOT EXISTS demo_ledger_user_created_idx ON demo_ledger(user_id, created_at DESC)'
+    ];
+    for (const sql of ddl) await client.query(sql);
+    const specs = [
+      { table: 'demo_users', columns: ['id','first_name','last_name','username','email','phone','country','city','account_type','password_hash','created_at'] },
+      { table: 'demo_accounts', columns: ['id','user_id','account_type','balance_minor','created_at'] },
+      { table: 'demo_ledger', columns: ['id','user_id','account_id','direction','amount_minor','reason','admin_username','balance_after_minor','created_at'] }
+    ];
+    const sourceRows = [];
+    let targetCount = 0;
+    for (const spec of specs) {
+      sourceRows.push((await pool.query('SELECT ' + spec.columns.join(',') + ' FROM ' + spec.table + ' ORDER BY id')).rows);
+      targetCount += Number((await client.query('SELECT COUNT(*)::int AS n FROM ' + spec.table)).rows[0].n);
+    }
+    if (targetCount !== 0) throw new Error('Neon target is not empty; migration stopped without overwriting data.');
+    for (let i = 0; i < specs.length; i++) {
+      const spec = specs[i];
+      const rows = sourceRows[i];
+      for (let offset = 0; offset < rows.length; offset += 400) {
+        const batch = rows.slice(offset, offset + 400);
+        const values = [];
+        const tuples = batch.map(row => '(' + spec.columns.map(col => { values.push(row[col]); return '
+  console.error('Unhandled API error:', err.message);
+  res.status(500).json({ error: 'Something went wrong. Please try again.' });
+});
+const port = Number(process.env.PORT || 10000);
+initDb().then(() => app.listen(port, '0.0.0.0', () => console.log('Harborline demo API listening on', port)))
+  .catch(err => { console.error('Database initialization failed:', err); process.exit(1); });
+ + values.length; }).join(',') + ')');
+        if (tuples.length) await client.query('INSERT INTO ' + spec.table + ' (' + spec.columns.join(',') + ') VALUES ' + tuples.join(','), values);
+      }
+    }
+    const counts = {};
+    for (let i = 0; i < specs.length; i++) {
+      const spec = specs[i];
+      const n = Number((await client.query('SELECT COUNT(*)::int AS n FROM ' + spec.table)).rows[0].n);
+      if (n !== sourceRows[i].length) throw new Error('Verification failed for ' + spec.table);
+      counts[spec.table] = n;
+      await client.query("SELECT setval(pg_get_serial_sequence('" + spec.table + "','id'), COALESCE((SELECT MAX(id) FROM " + spec.table + "), 1), (SELECT COUNT(*) > 0 FROM " + spec.table + "))");
+    }
+    await client.query('COMMIT');
+    console.log('Neon migration verified:', JSON.stringify(counts));
+    return res.json({ ok: true, counts });
+  } catch (err) {
+    if (client) await client.query('ROLLBACK').catch(() => {});
+    console.error('Neon migration failed:', err.message);
+    return res.status(500).json({ error: 'Migration failed safely. The current database was not changed.' });
+  } finally {
+    if (client) client.release();
+    await target.end();
+  }
+});
 app.use((err, _req, res, _next) => {
   console.error('Unhandled API error:', err.message);
   res.status(500).json({ error: 'Something went wrong. Please try again.' });
