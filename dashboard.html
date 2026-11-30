@@ -225,7 +225,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
   <div class="section-title"><h2 id="cardsTitle">Your Active Cards</h2></div>
   <div class="surface-card card-empty">
    <div class="card-empty-icon">▤</div><h3>No active cards</h3>
-   <p>Explore the virtual card preview in this sample dashboard. No payment card will be issued.</p>
+   <p>Explore the virtual card options available on this page.</p>
    <button class="primary-demo" type="button" data-demo-info>＋ &nbsp; View Card Options</button>
   </div>
  </section>
@@ -357,7 +357,7 @@ function renderActivity(history){
   const date=new Date(item.created_at);
   const dateText=Number.isNaN(date.getTime())?'Date unavailable':date.toLocaleString('en-NG',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const title=added?'Funds added':'Funds deducted';
-  const reason=String(item.reason||'Sample balance adjustment').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const reason=String(item.reason||'Balance adjustment').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   return '<article class="activity-row"><div class="activity-symbol '+(added?'':'debit')+'">'+(added?'↙':'↗')+'</div><div class="activity-main"><div class="activity-name">'+title+'</div><div class="activity-meta">'+reason+'<br>'+dateText+'</div></div><div class="activity-amount '+(added?'':'debit')+'">'+amount+'</div></article>';
  }).join('');
 }
