@@ -492,6 +492,32 @@ body{background:#f3f6f8;color:#1b3042}
 <script>
 (()=>{const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');if(!token)return;document.documentElement.style.visibility='hidden';fetch('https://harborline-banking-api.onrender.com/api/me',{headers:{Authorization:'Bearer '+token}}).then(r=>{if(!r.ok)throw new Error('expired');return r.json()}).then(()=>{location.replace('/dashboard.html')}).catch(()=>{sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');document.documentElement.style.visibility='visible'})})();
 </script>
+
+<style>
+/* Give Member Care the same visual weight as the loan-rate card. */
+.member-care-panel{margin:26px auto 0!important}
+@media(max-width:700px){
+ .member-care-panel{
+  min-height:550px!important;
+  padding:44px 28px!important;
+  margin-top:26px!important;
+  gap:22px!important;
+  border-radius:28px!important;
+ }
+ .member-care-symbol{
+  width:76px!important;
+  height:76px!important;
+  min-width:76px!important;
+  flex-basis:76px!important;
+  border-radius:22px!important;
+  font-size:32px!important;
+ }
+ .member-care-panel h3{font-size:clamp(22px,5.5vw,28px)!important;line-height:1.2!important}
+ .member-care-panel p{font-size:16px!important;line-height:1.65!important}
+ .member-care-arrow{font-size:34px!important}
+}
+</style>
+
 </head>
 <body><div id="registerLoader" class="register-loader" aria-live="polite" aria-hidden="true"><div class="loader-mark">H</div><div class="loader-spinner"></div><h2>Harborline Banking</h2><p>Secure Banking Platform <span>•</span></p></div>
 <header class="topbar landing-topbar">
