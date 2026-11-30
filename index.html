@@ -1063,3 +1063,24 @@ body{background:radial-gradient(ellipse at 50% 34%,#2b3d50 0%,#1d2a3c 43%,#111b2
 .landing-stats{margin-top:14px!important}
 @media(max-width:520px){.landing-stats{margin-top:12px!important}}
 </style>
+
+
+<script>
+/* Return signed-in members directly to their account balance page. */
+(function(){
+  const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');
+  if(!token)return;
+  fetch('https://harborline-banking-api.onrender.com/api/me',{
+    headers:{Authorization:'Bearer '+token},
+    cache:'no-store'
+  }).then(response=>{
+    if(!response.ok)throw new Error('Session expired');
+    return response.json();
+  }).then(()=>{
+    window.location.replace('/dashboard.html');
+  }).catch(()=>{
+    sessionStorage.removeItem('harbor_token');
+    localStorage.removeItem('harbor_token');
+  });
+})();
+</script>
