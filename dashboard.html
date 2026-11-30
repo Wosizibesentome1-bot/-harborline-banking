@@ -124,6 +124,20 @@ main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
 .support-card h3{margin:0 0 7px;font-size:15px;color:#f5f7fb}.support-card p{margin:0;color:#b8c5d6;font-size:12px;line-height:1.4}
 .support-banner{margin-top:14px;padding:18px;border-radius:18px;background:#233b53;border:1px solid #3c5873;text-align:center;color:#c5d4e5;font-size:13px}
 .demo-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(90%,420px);padding:14px 16px;border-radius:14px;background:#f3f7fb;color:#263449;box-shadow:0 10px 35px #0005;font-size:13px;line-height:1.45;z-index:20;display:none}
+.application-modal{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,12,24,.76);backdrop-filter:blur(7px)}
+.application-modal.open{display:flex}
+.application-dialog{width:min(100%,540px);max-height:90vh;overflow:auto;padding:25px;border:1px solid #465a73;border-radius:23px;background:linear-gradient(145deg,#26364b,#18263b);color:#f5f7fb;box-shadow:0 24px 80px #0008;position:relative}
+.application-dialog h2{margin:0 42px 7px 0;font-size:23px}.application-dialog .application-note{margin:0 0 18px;color:#c1ccda;font-size:13px;line-height:1.5}
+.application-close{position:absolute;right:17px;top:16px;width:38px;height:38px;border:0;border-radius:12px;background:#ffffff14;color:#fff;font-size:24px;cursor:pointer}
+.application-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.application-form label{display:grid;gap:7px;color:#dce5f0;font-size:13px;font-weight:700}
+.application-form input,.application-form select,.application-form textarea{width:100%;min-height:45px;padding:10px 12px;border:1px solid #53657d;border-radius:11px;background:#111d30;color:#fff;font:500 14px inherit;outline:none}
+.application-form textarea{min-height:85px;resize:vertical}.application-form input:focus,.application-form select:focus,.application-form textarea:focus{border-color:#4baee3;box-shadow:0 0 0 3px #4baee326}
+.application-form .full{grid-column:1/-1}.application-submit{grid-column:1/-1;height:49px;border:0;border-radius:13px;background:linear-gradient(110deg,#45a8e6,#287fbe);color:#fff;font:750 15px inherit;cursor:pointer}
+.application-confirm{display:none;margin-top:14px;padding:13px;border-radius:12px;background:#dff7e8;color:#185b35;font-size:13px;line-height:1.45}
+.application-privacy{grid-column:1/-1;color:#aebbd0;font-size:11px;line-height:1.45}
+@media(max-width:520px){.application-dialog{padding:22px 17px}.application-form{grid-template-columns:1fr}.application-form .full,.application-submit,.application-privacy{grid-column:1}}
+
 @media(max-width:520px){.lower-section{margin-top:36px}.section-title h2{font-size:19px}.service-grid{gap:12px}.service-card{padding:15px 13px;min-height:185px}.service-card h3{font-size:15px}.service-card p{font-size:12px}.service-icon{width:46px;height:46px}.card-empty{padding:27px 16px}.support-grid{gap:10px}}
 
 
@@ -219,10 +233,10 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
  <section class="lower-section" aria-labelledby="servicesTitle">
   <div class="section-title"><h2 id="servicesTitle">Financial Services</h2><span class="section-link">View All ›</span></div>
   <div class="service-grid">
-   <article class="surface-card service-card"><div class="service-top"><span class="service-icon">▤</span><div><h3>Loans</h3><span class="status-pill">● Preview</span></div></div><p>Explore a sample loan information page.</p><button type="button" data-demo-info>Explore</button></article>
-   <article class="surface-card service-card"><div class="service-top"><span class="service-icon green">♧</span><div><h3>Grants</h3><span class="status-pill">● Preview</span></div></div><p>View sample grant information.</p><button type="button" data-demo-info>Explore</button></article>
-   <article class="surface-card service-card"><div class="service-top"><span class="service-icon purple">▤</span><div><h3>Tax Refunds</h3><span class="status-pill">● Preview</span></div></div><p>See an illustrative tax-refund service card.</p><button type="button" data-demo-info>Explore</button></article>
-   <article class="surface-card service-card"><div class="service-top"><span class="service-icon orange">▣</span><div><h3>Virtual Cards</h3><span class="status-pill">● Preview</span></div></div><p>Preview a virtual card feature.</p><button type="button" data-demo-info>Explore</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon">▤</span><div><h3>Loans</h3><span class="status-pill">● Preview</span></div></div><p>Review loan options and provide basic application details.</p><button type="button" data-apply="loan">Apply Now</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon green">♧</span><div><h3>Grants</h3><span class="status-pill">● Preview</span></div></div><p>Tell us about the grant you are interested in and how it will be used.</p><button type="button" data-apply="grant">Apply Now</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon purple">▤</span><div><h3>Tax Refunds</h3><span class="status-pill">● Preview</span></div></div><p>Provide basic information about a potential tax refund request.</p><button type="button" data-apply="tax">Apply Now</button></article>
+   <article class="surface-card service-card"><div class="service-top"><span class="service-icon orange">▣</span><div><h3>Virtual Cards</h3><span class="status-pill">● Preview</span></div></div><p>Register your interest in a virtual card preview.</p><button type="button" data-apply="card">Apply Now</button></article>
   </div>
  </section>
 
@@ -277,6 +291,15 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
  </section>
 </div>
 <div class="demo-toast" id="demoToast" role="status">This is a fictional demo. This feature is a visual preview only; no applications, cards, payments or financial services are processed.</div>
+<div class="application-modal" id="applicationModal" aria-hidden="true">
+ <section class="application-dialog" role="dialog" aria-modal="true" aria-labelledby="applicationTitle">
+  <button class="application-close" id="closeApplication" type="button" aria-label="Close">×</button>
+  <h2 id="applicationTitle">Apply Now</h2>
+  <p class="application-note" id="applicationDescription"></p>
+  <form class="application-form" id="applicationForm"></form>
+  <div class="application-confirm" id="applicationConfirm" role="status">Your details have been entered in this demonstration. Nothing has been transmitted or submitted to a financial institution.</div>
+ </section>
+</div>
 <script>
 const API='https://harborline-banking-api.onrender.com';
 const token=sessionStorage.getItem('harbor_token')||localStorage.getItem('harbor_token');
@@ -385,6 +408,55 @@ $('beneficiaryForm').addEventListener('submit',event=>{
 document.querySelectorAll('[data-demo-info]').forEach(button=>button.addEventListener('click',()=>{
  const toast=$('demoToast');toast.style.display='block';clearTimeout(window.demoToastTimer);window.demoToastTimer=setTimeout(()=>toast.style.display='none',4200);
 }));
+const applicationConfigs={
+ loan:{title:'Loan Application',description:'Share a few basic details about the loan you are interested in.',fields:[
+  ['Full name','text','fullName','Your full name',true],['Email address','email','email','name@example.com',true],['Phone number','tel','phone','Your contact number',true],
+  ['Requested amount (₦)','number','amount','e.g. 500000',true],['Loan purpose','select','purpose','',true,['Personal expenses','Education','Business','Home improvement','Other']],
+  ['Preferred repayment period','select','term','',true,['3 months','6 months','12 months','18 months','24 months','Other']],['Employment status','select','employment','',true,['Employed','Self-employed','Business owner','Student','Other']],
+  ['Approx. monthly income (₦)','number','income','Optional',false],['Additional information','textarea','notes','Briefly describe your request',false,'full']]},
+ grant:{title:'Grant Application',description:'Tell us what type of grant you are interested in and how it would be used.',fields:[
+  ['Full name','text','fullName','Your full name',true],['Email address','email','email','name@example.com',true],['Phone number','tel','phone','Your contact number',true],
+  ['Grant category','select','category','',true,['Education','Small business','Community project','Agriculture','Personal development','Other']],['Amount requested (₦)','number','amount','e.g. 250000',true],
+  ['How will the grant be used?','textarea','purpose','Describe the intended use',true,'full'],['Additional information','textarea','notes','Optional details',false,'full']]},
+ tax:{title:'Tax Refund Enquiry',description:'Provide general details about the refund enquiry. Do not enter tax identification numbers or upload documents here.',fields:[
+  ['Full name','text','fullName','Your full name',true],['Email address','email','email','name@example.com',true],['Phone number','tel','phone','Your contact number',true],
+  ['Tax year','number','taxYear','e.g. 2025',true],['Estimated refund amount (₦)','number','amount','If known',false],
+  ['Refund enquiry type','select','refundType','',true,['PAYE tax refund','Overpayment','Withheld tax','Other']],['Short description','textarea','notes','Briefly explain your enquiry',true,'full']]},
+ card:{title:'Virtual Card Interest',description:'Register your interest in a virtual card demonstration.',fields:[
+  ['Full name','text','fullName','Your full name',true],['Email address','email','email','name@example.com',true],['Phone number','tel','phone','Your contact number',true],
+  ['Preferred card type','select','cardType','',true,['Virtual debit card','Virtual prepaid card','Not sure']],['Intended use','textarea','purpose','What would you use it for?',false,'full']]}
+};
+function closeApplication(){ $('applicationModal').classList.remove('open');$('applicationModal').setAttribute('aria-hidden','true'); }
+function openApplication(type){
+ const config=applicationConfigs[type];if(!config)return;
+ $('applicationTitle').textContent=config.title;$('applicationDescription').textContent=config.description;
+ $('applicationConfirm').style.display='none';
+ const form=$('applicationForm');form.innerHTML='';
+ config.fields.forEach(([label,type,name,placeholder,required,optionsOrFull])=>{
+  const full=optionsOrFull==='full'||(Array.isArray(optionsOrFull)&&arguments.length>99);
+  const options=Array.isArray(optionsOrFull)?optionsOrFull:null;
+  const wrap=document.createElement('label');if(full)wrap.className='full';
+  let control;
+  if(type==='select'){control=document.createElement('select');control.innerHTML='<option value="">Choose an option</option>'+options.map(v=>'<option>'+escapeHTML(v)+'</option>').join('');}
+  else if(type==='textarea'){control=document.createElement('textarea');control.placeholder=placeholder;}
+  else{control=document.createElement('input');control.type=type;control.placeholder=placeholder;if(type==='number'){control.min='0';control.step='any';}}
+  control.name=name;control.required=!!required;wrap.append(document.createTextNode(label),control);form.append(wrap);
+ });
+ const privacy=document.createElement('div');privacy.className='application-privacy';privacy.textContent='Demonstration only: do not enter passwords, PINs, card details, bank login credentials, tax IDs or other sensitive information. This form does not send or store your information.';form.append(privacy);
+ const submit=document.createElement('button');submit.type='submit';submit.className='application-submit';submit.textContent='Submit Details';form.append(submit);
+ $('applicationModal').classList.add('open');$('applicationModal').setAttribute('aria-hidden','false');
+}
+document.querySelectorAll('[data-apply]').forEach(button=>button.addEventListener('click',()=>openApplication(button.dataset.apply)));
+$('closeApplication').addEventListener('click',closeApplication);
+$('applicationModal').addEventListener('click',event=>{if(event.target===$('applicationModal'))closeApplication();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeApplication();});
+$('applicationForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!event.currentTarget.reportValidity())return;
+ $('applicationConfirm').style.display='block';
+ $('applicationForm').querySelector('.application-submit').textContent='Details Reviewed';
+});
+
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
  if(button.dataset.action==='Send'){window.location.href='/send.html';}
  if(button.dataset.action==='Top Up'){window.location.href='/deposit.html';}
