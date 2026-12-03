@@ -328,7 +328,8 @@ function closeBeneficiaryModal(){
  $('beneficiaryModal').classList.remove('open');$('beneficiaryModal').setAttribute('aria-hidden','true');
  $('beneficiaryForm').reset();
 }
-let userCurrency='NGN';\nfunction money(minor){return new Intl.NumberFormat(userCurrency==='ILS'?'he-IL':userCurrency==='NGN'?'en-NG':'en',{style:'currency',currency:userCurrency,minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(minor||0)/100)}
+let userCurrency='NGN';
+function money(minor){return new Intl.NumberFormat(userCurrency==='ILS'?'he-IL':userCurrency==='NGN'?'en-NG':'en',{style:'currency',currency:userCurrency,minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(minor||0)/100)}
 function signOut(){sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');window.location.href='/login.html'}
 $('signOut').onclick=signOut;
 if(!token){window.location.replace('/login.html')}
