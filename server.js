@@ -7,7 +7,8 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Pool } = require('pg');
 
-const required = ['DATABASE_URL', 'JWT_SECRET', 'ADMIN_USERNAME', 'ADMIN_PASSWORD', 'FRONTEND_ORIGIN'];
+const databaseEnvKey = process.env.USE_NEON_DATABASE === 'true' ? 'NEON_DATABASE_URL' : 'DATABASE_URL';
+const required = [databaseEnvKey, 'JWT_SECRET', 'ADMIN_USERNAME', 'ADMIN_PASSWORD', 'FRONTEND_ORIGIN'];
 for (const key of required) {
   if (!process.env[key]) {
     console.error('Missing required environment variable:', key);
@@ -33,7 +34,7 @@ app.use((req, res, next) => {
 });
 
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: process.env[databaseEnvKey],
   max: 5,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
