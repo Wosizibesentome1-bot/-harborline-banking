@@ -184,6 +184,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
 .beneficiary-cancel{height:43px;border:1px solid #52647b;border-radius:12px;background:transparent;color:#d1dbea;font:650 14px inherit;cursor:pointer}
 @media(max-width:520px){.beneficiary-dialog{padding:23px 19px;border-radius:21px}.beneficiary-list{gap:9px}.beneficiary-entry{min-width:calc(50% - 5px);max-width:none;padding:10px}.beneficiary-entry strong,.beneficiary-entry small{max-width:calc(100% - 2px)}}
 
+.action-modal{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,12,24,.76);backdrop-filter:blur(6px)}.action-modal.open{display:flex}.action-dialog{position:relative;width:min(100%,410px);padding:28px 23px 22px;border:1px solid #465a73;border-radius:22px;background:linear-gradient(145deg,#26364b,#18263b);color:#f5f7fb;box-shadow:0 24px 80px #0008;text-align:center}.action-close{position:absolute;right:14px;top:13px;width:36px;height:36px;border:0;border-radius:11px;background:#ffffff14;color:#fff;font-size:23px;cursor:pointer}.action-modal-icon{width:54px;height:54px;margin:0 auto 13px;border-radius:16px;background:#dceaff;color:#347ed4;display:grid;place-items:center;font-size:26px}.action-dialog h2{font-size:22px;margin:0 0 9px}.action-dialog p{font-size:13px;line-height:1.55;color:#bdc9d9;margin:0 0 19px}.action-primary{width:100%;height:46px;border:0;border-radius:12px;background:#378fd0;color:#fff;font-weight:750;font-size:14px;cursor:pointer}.more-links{display:grid;gap:8px;margin:15px 0 18px;text-align:left}.more-links a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff09;color:#f3f6fb;font-size:14px}.more-links a span{font-size:22px;color:#8dc8ef}
 </style>
 </head>
 <body>
@@ -290,6 +291,8 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
   </form>
  </section>
 </div>
+<div class="action-modal" id="receiveModal" aria-hidden="true"><section class="action-dialog" role="dialog" aria-modal="true" aria-labelledby="receiveTitle"><button class="action-close" type="button" data-close-action aria-label="Close">×</button><div class="action-modal-icon">↓</div><h2 id="receiveTitle">Receive</h2><p>Incoming payments are not supported in this demonstration profile. No real account or payment details are provided here.</p><button class="action-primary" type="button" data-close-action>Got it</button></section></div>
+<div class="action-modal" id="moreModal" aria-hidden="true"><section class="action-dialog" role="dialog" aria-modal="true" aria-labelledby="moreTitle"><button class="action-close" type="button" data-close-action aria-label="Close">×</button><div class="action-modal-icon">▦</div><h2 id="moreTitle">More</h2><div class="more-links"><a href="/dashboard.html#beneficiariesTitle">Saved Beneficiaries <span>›</span></a><a href="/dashboard.html#cardsTitle">Cards <span>›</span></a><a href="/dashboard.html#servicesTitle">Financial Services <span>›</span></a><a href="/dashboard.html#activityTitle">Recent Activity <span>›</span></a></div><button class="action-primary" type="button" data-close-action>Close</button></section></div>
 <div class="demo-toast" id="demoToast" role="status">This feature is currently unavailable.</div>
 <div class="application-modal" id="applicationModal" aria-hidden="true">
  <section class="application-dialog" role="dialog" aria-modal="true" aria-labelledby="applicationTitle">
@@ -457,10 +460,19 @@ $('applicationForm').addEventListener('submit',event=>{
  $('applicationForm').querySelector('.application-submit').textContent='Details Reviewed';
 });
 
+function openActionModal(id){const modal=$(id);if(!modal)return;modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+function closeActionModal(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
 document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
- if(button.dataset.action==='Send'){window.location.href='/send.html';}
- if(button.dataset.action==='Top Up'){window.location.href='/deposit.html';}
+ const action=button.dataset.action;
+ if(action==='Send')window.location.href='/send.html';
+ else if(action==='Top Up')window.location.href='/deposit.html';
+ else if(action==='Receive')openActionModal('receiveModal');
+ else if(action==='More')openActionModal('moreModal');
 }));
+document.querySelectorAll('.action-modal').forEach(modal=>{
+ modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('[data-close-action]'))closeActionModal(modal);});
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.action-modal.open').forEach(closeActionModal);});
 </script>
 </body>
 </html>
