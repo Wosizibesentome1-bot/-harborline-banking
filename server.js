@@ -60,9 +60,36 @@ function requireAuth(role) {
     }
   };
 }
+function currencyForCountry(country) {
+  const name = String(country || '').trim().toLowerCase();
+  const map = {
+    'israel':'ILS','nigeria':'NGN','united states':'USD','united states of america':'USD',
+    'united kingdom':'GBP','canada':'CAD','australia':'AUD','new zealand':'NZD',
+    'south africa':'ZAR','ghana':'GHS','kenya':'KES','uganda':'UGX','tanzania':'TZS',
+    'india':'INR','pakistan':'PKR','bangladesh':'BDT','sri lanka':'LKR','nepal':'NPR',
+    'united arab emirates':'AED','saudi arabia':'SAR','qatar':'QAR','kuwait':'KWD',
+    'bahrain':'BHD','oman':'OMR','japan':'JPY','china':'CNY','hong kong':'HKD',
+    'singapore':'SGD','malaysia':'MYR','indonesia':'IDR','philippines':'PHP',
+    'thailand':'THB','south korea':'KRW','turkey':'TRY','switzerland':'CHF',
+    'sweden':'SEK','norway':'NOK','denmark':'DKK','poland':'PLN','czechia':'CZK',
+    'czech republic':'CZK','hungary':'HUF','romania':'RON','bulgaria':'BGN',
+    'russia':'RUB','ukraine':'UAH','brazil':'BRL','mexico':'MXN','argentina':'ARS',
+    'chile':'CLP','colombia':'COP','peru':'PEN','jamaica':'JMD',
+    'trinidad and tobago':'TTD','barbados':'BBD','bahamas':'BSD',
+    'france':'EUR','germany':'EUR','italy':'EUR','spain':'EUR','portugal':'EUR',
+    'ireland':'EUR','netherlands':'EUR','belgium':'EUR','austria':'EUR',
+    'greece':'EUR','finland':'EUR','cyprus':'EUR','estonia':'EUR','latvia':'EUR',
+    'lithuania':'EUR','slovakia':'EUR','slovenia':'EUR','croatia':'EUR',
+    'luxembourg':'EUR','malta':'EUR'
+  };
+  return map[name] || 'USD';
+}
 function publicProfile(row, accounts = []) {
+  const currency = currencyForCountry(row.country);
   return {
     id: row.id,
+    currency,
+
     firstName: row.first_name,
     lastName: row.last_name,
     fullName: [row.first_name, row.last_name].filter(Boolean).join(' '),
