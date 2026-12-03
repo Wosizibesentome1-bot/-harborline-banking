@@ -197,7 +197,7 @@ app.post('/api/register', registerLimiter, async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid sample email address.' });
   if (!/^[a-zA-Z0-9_.-]{3,40}$/.test(username)) return res.status(400).json({ error: 'Username must be 3–40 characters and use letters, numbers, dots, dashes or underscores.' });
   if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Your demo password must be between 8 and 72 characters.' });
-  if (!/^\\d{4}$/.test(passcode)) return res.status(400).json({ error: 'Your demo passcode must contain exactly 4 digits.' });
+  if (!/^\d{4}$/.test(passcode)) return res.status(400).json({ error: 'Your demo passcode must contain exactly 4 digits.' });
   if (!['Personal','Business','Savings'].includes(accountType)) return res.status(400).json({ error: 'Choose a valid sample account type.' });
   const client = await pool.connect();
   try {
@@ -241,7 +241,7 @@ app.post('/api/login', loginLimiter, async (req, res) => {
 app.post('/api/verify-passcode', loginLimiter, async (req, res) => {
   const challengeToken = String(req.body.challengeToken || '');
   const passcode = String(req.body.passcode || '');
-  if (!/^\\d{4}$/.test(passcode)) return res.status(400).json({ error: 'Enter your 4-digit demo passcode.' });
+  if (!/^\d{4}$/.test(passcode)) return res.status(400).json({ error: 'Enter your 4-digit demo passcode.' });
   try {
     const challenge = jwt.verify(challengeToken, process.env.JWT_SECRET, { issuer: 'harborline-demo' });
     if (challenge.role !== 'passcode_pending') return res.status(401).json({ error: 'Please sign in again.' });
