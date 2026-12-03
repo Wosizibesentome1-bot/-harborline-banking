@@ -28,10 +28,6 @@ app.use((req, res, next) => {
   if (process.env.MAINTENANCE_MODE === 'true' && req.path !== '/health') return res.status(503).json({ error: 'Temporarily unavailable during a database upgrade.' });
   next();
 });
-app.use((req, res, next) => {
-  if (process.env.MAINTENANCE_MODE === 'true' && req.path !== '/health') return res.status(503).json({ error: 'Temporarily unavailable during a database upgrade.' });
-  next();
-});
 
 const pool = new Pool({
   connectionString: process.env[databaseEnvKey],
@@ -123,6 +119,35 @@ async function initDb() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     CREATE INDEX IF NOT EXISTS demo_ledger_user_created_idx ON demo_ledger(user_id, created_at DESC);
+    CREATE TABLE IF NOT EXISTS demo_beneficiaries (
+      id BIGSERIAL PRIMARY KEY,
+      user_id BIGINT NOT NULL REFERENCES demo_users(id) ON DELETE CASCADE,
+      transfer_type VARCHAR(20) NOT NULL CHECK (transfer_type IN ('local','international')),
+      full_name VARCHAR(120) NOT NULL,
+      bank_name VARCHAR(120) NOT NULL,
+      account_reference VARCHAR(80) NOT NULL,
+      country VARCHAR(100) DEFAULT '',
+      bank_address VARCHAR(240) DEFAULT '',
+      swift_bic VARCHAR(20) DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS demo_beneficiaries_user_idx ON demo_beneficiaries(user_id, created_at DESC);
+    CREATE TABLE IF NOT EXISTS demo_transfers (
+      id BIGSERIAL PRIMARY KEY,
+      user_id BIGINT NOT NULL REFERENCES demo_users(id) ON DELETE CASCADE,
+      account_id BIGINT NOT NULL REFERENCES demo_accounts(id) ON DELETE CASCADE,
+      beneficiary_id BIGINT REFERENCES demo_beneficiaries(id) ON DELETE SET NULL,
+      transfer_type VARCHAR(20) NOT NULL CHECK (transfer_type IN ('local','international')),
+      recipient_name VARCHAR(120) NOT NULL,
+      recipient_bank VARCHAR(120) NOT NULL,
+      recipient_reference VARCHAR(80) NOT NULL,
+      currency VARCHAR(3) NOT NULL DEFAULT 'NGN',
+      amount_minor BIGINT NOT NULL CHECK (amount_minor > 0),
+      reference VARCHAR(40) NOT NULL UNIQUE,
+      status VARCHAR(20) NOT NULL DEFAULT 'demo_recorded' CHECK (status IN ('demo_recorded')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS demo_transfers_user_idx ON demo_transfers(user_id, created_at DESC);
   `);
 }
 app.get('/health', async (_req, res) => {
@@ -195,27 +220,59 @@ app.get('/api/me', requireAuth('user'), async (req, res) => {
   }
 });
 
-app.get('/api/public-admin/stats', publicAdminLimiter, async (_req, res) => {
-  try { const r=await pool.query(`SELECT COUNT(DISTINCT u.id)::int AS profiles, COALESCE(SUM(a.balance_minor),0)::text AS total_minor FROM demo_users u LEFT JOIN demo_accounts a ON a.user_id=u.id`); const ledger=await pool.query('SELECT COUNT(*)::int AS adjustments FROM demo_ledger'); res.json({profiles:r.rows[0].profiles,totalMinor:r.rows[0].total_minor,adjustments:ledger.rows[0].adjustments}); }
-  catch(err){console.error(err.message);res.status(500).json({error:'Unable to load demo summary.'});}
-});
-app.get('/api/public-admin/profiles', publicAdminLimiter, async (req,res)=>{
-  const search=String(req.query.search||'').trim().slice(0,20);
-  try { const r=await pool.query(`SELECT u.id, COALESCE(MAX(a.balance_minor) FILTER (WHERE a.account_type='everyday'),0)::text AS everyday_minor, COALESCE(MAX(a.balance_minor) FILTER (WHERE a.account_type='savings'),0)::text AS savings_minor FROM demo_users u LEFT JOIN demo_accounts a ON a.user_id=u.id WHERE ($1='' OR u.id::text=$1) GROUP BY u.id ORDER BY u.id DESC LIMIT 100`,[search]); res.json({profiles:r.rows.map(x=>({id:x.id,everydayMinor:x.everyday_minor,savingsMinor:x.savings_minor}))});}
-  catch(err){console.error(err.message);res.status(500).json({error:'Unable to load sample profiles.'});}
-});
-app.get('/api/public-admin/profiles/:id', publicAdminLimiter, async(req,res)=>{
-  try { const user=await pool.query('SELECT id FROM demo_users WHERE id=$1',[req.params.id]); if(!user.rows[0])return res.status(404).json({error:'Sample profile not found.'}); const accounts=await pool.query('SELECT account_type,balance_minor FROM demo_accounts WHERE user_id=$1',[req.params.id]); const history=await pool.query('SELECT direction,amount_minor,reason,created_at FROM demo_ledger WHERE user_id=$1 ORDER BY created_at DESC LIMIT 30',[req.params.id]); const balance=type=>String((accounts.rows.find(a=>a.account_type===type)||{}).balance_minor||0); res.json({profile:{id:user.rows[0].id,everydayMinor:balance('everyday'),savingsMinor:balance('savings')},history:history.rows.map(x=>({direction:x.direction,amountMinor:x.amount_minor,reason:x.reason,createdAt:x.created_at}))});}
-  catch(err){console.error(err.message);res.status(500).json({error:'Unable to load sample account.'});}
-});
-app.post('/api/public-admin/profiles/:id/adjust', publicAdminLimiter, async(req,res)=>{
-  const accountType=String(req.body.accountType||''),direction=String(req.body.direction||''),reason=String(req.body.reason||'').trim().slice(0,240),amountMinor=toMinorUnits(req.body.amount);
-  if(!['everyday','savings'].includes(accountType)||!['add','subtract'].includes(direction)||!reason||!amountMinor)return res.status(400).json({error:'Enter a valid amount, account, adjustment type and reason.'});
-  const client=await pool.connect();
-  try { await client.query('BEGIN'); const locked=await client.query('SELECT a.id,a.balance_minor FROM demo_accounts a JOIN demo_users u ON u.id=a.user_id WHERE u.id=$1 AND a.account_type=$2 FOR UPDATE',[req.params.id,accountType]); if(!locked.rows[0]){await client.query('ROLLBACK');return res.status(404).json({error:'Sample account not found.'});} const current=Number(locked.rows[0].balance_minor),next=direction==='add'?current+amountMinor:current-amountMinor; if(!Number.isSafeInteger(next)||next<0){await client.query('ROLLBACK');return res.status(400).json({error:'This adjustment would make the sample balance negative or too large.'});} await client.query('UPDATE demo_accounts SET balance_minor=$1 WHERE id=$2',[next,locked.rows[0].id]); await client.query('INSERT INTO demo_ledger(user_id,account_id,direction,amount_minor,reason,admin_username,balance_after_minor) VALUES($1,$2,$3,$4,$5,$6,$7)',[req.params.id,locked.rows[0].id,direction,amountMinor,reason,'public-demo-panel',next]); await client.query('COMMIT');res.json({ok:true,balanceMinor:String(next),accountType});}
-  catch(err){await client.query('ROLLBACK');console.error('Public demo adjustment error:',err.message);res.status(500).json({error:'Unable to update the illustrative balance.'});} finally{client.release();}
-});
+// Public balance-management endpoints were removed. All balance adjustments require an authenticated admin token.
 
+
+function validText(value, max) { const v=String(value||'').trim(); return v && v.length<=max ? v : null; }
+app.get('/api/beneficiaries', requireAuth('user'), async (req,res) => {
+  try {
+    const r=await pool.query('SELECT id,transfer_type,full_name,bank_name,account_reference,country,bank_address,swift_bic,created_at FROM demo_beneficiaries WHERE user_id=$1 ORDER BY created_at DESC',[req.auth.sub]);
+    res.json({beneficiaries:r.rows});
+  } catch(err) { console.error('Beneficiary list error:',err.message); res.status(500).json({error:'Unable to load saved beneficiaries.'}); }
+});
+app.post('/api/beneficiaries', requireAuth('user'), async (req,res) => {
+  const type=String(req.body.transferType||'local');
+  const name=validText(req.body.fullName,120), bank=validText(req.body.bankName,120), account=validText(req.body.accountReference,80);
+  const country=String(req.body.country||'').trim().slice(0,100), address=String(req.body.bankAddress||'').trim().slice(0,240), swift=String(req.body.swiftBic||'').trim().slice(0,20);
+  if(!['local','international'].includes(type)||!name||!bank||!account) return res.status(400).json({error:'Enter valid beneficiary details.'});
+  if(type==='international'&&(!country||!swift)) return res.status(400).json({error:'Country and SWIFT/BIC are required for an international beneficiary.'});
+  try {
+    const r=await pool.query('INSERT INTO demo_beneficiaries(user_id,transfer_type,full_name,bank_name,account_reference,country,bank_address,swift_bic) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,transfer_type,full_name,bank_name,account_reference,country,bank_address,swift_bic,created_at',[req.auth.sub,type,name,bank,account,country,address,swift]);
+    res.status(201).json({beneficiary:r.rows[0]});
+  } catch(err) { console.error('Beneficiary save error:',err.message); res.status(500).json({error:'Unable to save this beneficiary.'}); }
+});
+app.delete('/api/beneficiaries/:id', requireAuth('user'), async (req,res) => {
+  try { const r=await pool.query('DELETE FROM demo_beneficiaries WHERE id=$1 AND user_id=$2 RETURNING id',[req.params.id,req.auth.sub]); if(!r.rowCount)return res.status(404).json({error:'Beneficiary not found.'}); res.json({ok:true}); }
+  catch(err) { console.error('Beneficiary delete error:',err.message); res.status(500).json({error:'Unable to delete this beneficiary.'}); }
+});
+app.post('/api/transfers', requireAuth('user'), async (req,res) => {
+  const type=String(req.body.transferType||'local'), accountType=String(req.body.accountType||'everyday');
+  const amountMinor=toMinorUnits(req.body.amount), name=validText(req.body.recipientName,120), bank=validText(req.body.recipientBank,120), reference=validText(req.body.recipientReference,80);
+  const currency=String(req.body.currency||'NGN').toUpperCase();
+  const beneficiaryId=req.body.beneficiaryId?String(req.body.beneficiaryId):null;
+  if(!['local','international'].includes(type)||!['everyday','savings'].includes(accountType)||!amountMinor||!name||!bank||!reference||!['NGN','USD','GBP','EUR'].includes(currency)) return res.status(400).json({error:'Complete all transfer fields with a valid amount and supported sample currency.'});
+  if(type==='international'&&currency==='NGN') return res.status(400).json({error:'Choose a foreign sample currency for an international transfer.'});
+  const client=await pool.connect();
+  try {
+    await client.query('BEGIN');
+    if(beneficiaryId){const b=await client.query('SELECT id FROM demo_beneficiaries WHERE id=$1 AND user_id=$2',[beneficiaryId,req.auth.sub]);if(!b.rowCount){await client.query('ROLLBACK');return res.status(400).json({error:'Selected beneficiary is not saved to this profile.'});}}
+    const a=await client.query('SELECT id,balance_minor FROM demo_accounts WHERE user_id=$1 AND account_type=$2 FOR UPDATE',[req.auth.sub,accountType]);
+    if(!a.rowCount){await client.query('ROLLBACK');return res.status(404).json({error:'Sample account not found.'});}
+    const balance=Number(a.rows[0].balance_minor);
+    if(!Number.isSafeInteger(balance)||balance<amountMinor){await client.query('ROLLBACK');return res.status(400).json({error:'Insufficient illustrative balance for this sample transfer.'});}
+    const next=balance-amountMinor, transferRef='HL-DEMO-'+require('crypto').randomBytes(6).toString('hex').toUpperCase();
+    await client.query('UPDATE demo_accounts SET balance_minor=$1 WHERE id=$2',[next,a.rows[0].id]);
+    await client.query("INSERT INTO demo_ledger(user_id,account_id,direction,amount_minor,reason,admin_username,balance_after_minor) VALUES($1,$2,'subtract',$3,$4,'sample-transfer',$5)",[req.auth.sub,a.rows[0].id,amountMinor,'Sample transfer to '+name,next]);
+    const saved=await client.query("INSERT INTO demo_transfers(user_id,account_id,beneficiary_id,transfer_type,recipient_name,recipient_bank,recipient_reference,currency,amount_minor,reference) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id,reference,status,created_at",[req.auth.sub,a.rows[0].id,beneficiaryId,type,name,bank,reference,currency,amountMinor,transferRef]);
+    await client.query('COMMIT');
+    res.status(201).json({transfer:saved.rows[0],balanceMinor:String(next),message:'Sample transfer recorded. No money was sent.'});
+  } catch(err) { await client.query('ROLLBACK'); console.error('Sample transfer error:',err.message); res.status(500).json({error:'Unable to record this sample transfer.'}); }
+  finally { client.release(); }
+});
+app.get('/api/transfers', requireAuth('user'), async (req,res) => {
+  try { const r=await pool.query('SELECT id,transfer_type,recipient_name,recipient_bank,recipient_reference,currency,amount_minor,reference,status,created_at FROM demo_transfers WHERE user_id=$1 ORDER BY created_at DESC LIMIT 100',[req.auth.sub]); res.json({transfers:r.rows}); }
+  catch(err) { console.error('Transfer history error:',err.message); res.status(500).json({error:'Unable to load sample transfer history.'}); }
+});
 app.post('/api/admin/login', adminLimiter, (req, res) => {
   const username = String(req.body.username || '');
   const password = String(req.body.password || '');
