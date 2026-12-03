@@ -176,6 +176,7 @@ async function initDb() {
     );
     CREATE INDEX IF NOT EXISTS demo_transfers_user_idx ON demo_transfers(user_id, created_at DESC);
   `);
+  await pool.query('ALTER TABLE demo_users ADD COLUMN IF NOT EXISTS passcode_hash TEXT');
 }
 app.get('/health', async (_req, res) => {
   try { await pool.query('SELECT 1'); res.json({ ok: true, service: 'Harborline demo API' }); }
@@ -191,18 +192,21 @@ app.post('/api/register', registerLimiter, async (req, res) => {
   const phone = String(req.body.phone || '').trim();
   const accountType = String(req.body.accountType || 'Personal').trim();
   const password = String(req.body.password || '');
-  if (!firstName || !lastName || !username || !email || !country || !password) return res.status(400).json({ error: 'Complete all required fields.' });
+  const passcode = String(req.body.passcode || '');
+  if (!firstName || !lastName || !username || !email || !country || !password || !passcode) return res.status(400).json({ error: 'Complete all required fields.' });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid sample email address.' });
   if (!/^[a-zA-Z0-9_.-]{3,40}$/.test(username)) return res.status(400).json({ error: 'Username must be 3–40 characters and use letters, numbers, dots, dashes or underscores.' });
   if (password.length < 8 || password.length > 72) return res.status(400).json({ error: 'Your demo password must be between 8 and 72 characters.' });
+  if (!/^\\d{4}$/.test(passcode)) return res.status(400).json({ error: 'Your demo passcode must contain exactly 4 digits.' });
   if (!['Personal','Business','Savings'].includes(accountType)) return res.status(400).json({ error: 'Choose a valid sample account type.' });
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
     const hash = await bcrypt.hash(password, 12);
+    const passcodeHash = await bcrypt.hash(passcode, 12);
     const created = await client.query(
-      'INSERT INTO demo_users(first_name,last_name,username,email,phone,country,city,account_type,password_hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *',
-      [firstName,lastName,username,email,phone,country,city,accountType,hash]
+      'INSERT INTO demo_users(first_name,last_name,username,email,phone,country,city,account_type,password_hash,passcode_hash) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *',
+      [firstName,lastName,username,email,phone,country,city,accountType,hash,passcodeHash]
     );
     const user = created.rows[0];
     const accounts = await client.query(
@@ -227,11 +231,35 @@ app.post('/api/login', loginLimiter, async (req, res) => {
     const found = await pool.query('SELECT * FROM demo_users WHERE LOWER(email)=LOWER($1)', [email]);
     const user = found.rows[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash))) return res.status(401).json({ error: 'Email or password is incorrect.' });
-    const accounts = await pool.query('SELECT account_type,balance_minor FROM demo_accounts WHERE user_id=$1 ORDER BY id', [user.id]);
-    res.json({ token: issueToken(user.id, 'user'), profile: publicProfile(user, accounts.rows) });
+    const challengeToken = jwt.sign({ role: 'passcode_pending' }, process.env.JWT_SECRET, { subject: String(user.id), expiresIn: '5m', issuer: 'harborline-demo' });
+    res.json({ challengeToken, profile: { email: user.email, fullName: [user.first_name,user.last_name].filter(Boolean).join(' ') }, passcodeSetupRequired: !user.passcode_hash });
   } catch (err) {
     console.error('Login error:', err.message);
     res.status(500).json({ error: 'Unable to sign in right now. Please try again.' });
+  }
+});
+app.post('/api/verify-passcode', loginLimiter, async (req, res) => {
+  const challengeToken = String(req.body.challengeToken || '');
+  const passcode = String(req.body.passcode || '');
+  if (!/^\\d{4}$/.test(passcode)) return res.status(400).json({ error: 'Enter your 4-digit demo passcode.' });
+  try {
+    const challenge = jwt.verify(challengeToken, process.env.JWT_SECRET, { issuer: 'harborline-demo' });
+    if (challenge.role !== 'passcode_pending') return res.status(401).json({ error: 'Please sign in again.' });
+    const found = await pool.query('SELECT * FROM demo_users WHERE id=$1', [challenge.sub]);
+    const user = found.rows[0];
+    if (!user) return res.status(401).json({ error: 'Profile not found. Please sign in again.' });
+    if (!user.passcode_hash) {
+      const hash = await bcrypt.hash(passcode, 12);
+      await pool.query('UPDATE demo_users SET passcode_hash=$1 WHERE id=$2 AND passcode_hash IS NULL', [hash,user.id]);
+    } else if (!(await bcrypt.compare(passcode, user.passcode_hash))) {
+      return res.status(401).json({ error: 'That passcode does not match this demo profile.' });
+    }
+    const accounts = await pool.query('SELECT account_type,balance_minor FROM demo_accounts WHERE user_id=$1 ORDER BY id', [user.id]);
+    res.json({ token: issueToken(user.id, 'user'), profile: publicProfile(user, accounts.rows) });
+  } catch (err) {
+    if (err.name === 'TokenExpiredError' || err.name === 'JsonWebTokenError') return res.status(401).json({ error: 'Your sign-in step expired. Please enter your email and password again.' });
+    console.error('Passcode verification error:', err.message);
+    res.status(500).json({ error: 'Unable to verify your demo passcode.' });
   }
 });
 app.get('/api/me', requireAuth('user'), async (req, res) => {
