@@ -325,7 +325,7 @@ function closeBeneficiaryModal(){
  $('beneficiaryModal').classList.remove('open');$('beneficiaryModal').setAttribute('aria-hidden','true');
  $('beneficiaryForm').reset();
 }
-function money(minor){return '₦'+(Number(minor||0)/100).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2})}
+let userCurrency='NGN';\nfunction money(minor){return new Intl.NumberFormat(userCurrency==='ILS'?'he-IL':userCurrency==='NGN'?'en-NG':'en',{style:'currency',currency:userCurrency,minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(minor||0)/100)}
 function signOut(){sessionStorage.removeItem('harbor_token');localStorage.removeItem('harbor_token');window.location.href='/login.html'}
 $('signOut').onclick=signOut;
 if(!token){window.location.replace('/login.html')}
@@ -333,7 +333,7 @@ else{
  fetch(API+'/api/me',{headers:{Authorization:'Bearer '+token}})
  .then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||'Please sign in again.');return data})
  .then(data=>{
-  const p=data.profile;const displayName=p.fullName||'Member';
+  const p=data.profile;userCurrency=p.currency||'USD';const displayName=p.fullName||'Member';
   beneficiaryStorageKey='harborlineSavedBeneficiaries:'+(p.id||p.email||p.fullName||'member');
   try{savedBeneficiaries=JSON.parse(localStorage.getItem(beneficiaryStorageKey)||'[]');if(!Array.isArray(savedBeneficiaries))savedBeneficiaries=[];}catch(e){savedBeneficiaries=[];}
   renderBeneficiaries();
