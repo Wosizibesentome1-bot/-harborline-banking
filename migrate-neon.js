@@ -36,16 +36,14 @@ module.exports = async function migrateToNeon(sourcePool, targetUrl) {
     ];
     for (const sql of ddl) await target.query(sql);
 
+    // The user authorized replacing existing records in these three Harborline app tables only.
+    // No CASCADE: if another table depends on them, PostgreSQL aborts safely.
+    await target.query('TRUNCATE TABLE demo_ledger, demo_accounts, demo_users RESTART IDENTITY');
+
     const sourceRows = [];
-    let existingTargetRows = 0;
     for (const table of TABLES) {
       const rows = await source.query('SELECT ' + table.columns.join(',') + ' FROM ' + table.name + ' ORDER BY id');
       sourceRows.push(rows.rows);
-      const count = await target.query('SELECT COUNT(*)::int AS n FROM ' + table.name);
-      existingTargetRows += Number(count.rows[0].n);
-    }
-    if (existingTargetRows !== 0) {
-      throw new Error('Neon already contains records; migration stopped without overwriting them.');
     }
 
     for (let i = 0; i < TABLES.length; i++) {
