@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8fb"><title>Demo Passcode | Harborline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff,#f3f5f9);color:#151d2d;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial;display:flex;justify-content:center}
+main{width:min(440px,100%);min-height:100vh;padding:25px 25px 35px;display:flex;flex-direction:column;align-items:center}.top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#677182}.brand{font-weight:850;letter-spacing:.12em;color:#24334b}.badge{border:1px solid #d7e1ee;border-radius:20px;padding:6px 10px;color:#47617d;background:#f5f8fc;font-size:10px;font-weight:800;letter-spacing:.08em}
+.avatar{width:112px;height:112px;border-radius:50%;background:#eaf1ff;color:#7794e7;display:grid;place-items:center;font-size:42px;margin-top:45px;box-shadow:0 12px 35px #1e315011}.check{position:relative}.check:after{content:'✓';position:absolute;right:-4px;bottom:0;width:30px;height:30px;border:3px solid white;border-radius:50%;background:#22c477;color:white;display:grid;place-items:center;font-size:18px;font-weight:900}
+h1{font-size:29px;margin:24px 0 5px;letter-spacing:-.03em;text-align:center}.name{font-size:18px;color:#606979;margin:0 0 22px}.lock{width:68px;height:68px;border-radius:50%;background:#e0f8ea;color:#22a45d;display:grid;place-items:center;font-size:29px;margin:8px 0 16px}.label{font-size:15px;color:#596273;margin:0 0 20px}.dots{display:flex;gap:15px;margin:4px 0 34px}.dot{width:14px;height:14px;border-radius:50%;background:#d1d5dc}.dot.filled{background:#438fc6}.keypad{width:100%;max-width:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;margin-top:auto}.key{height:74px;border-radius:50%;border:1px solid #e0e3e8;background:#fff;color:#171f30;font-size:25px;font-weight:650;box-shadow:0 2px 4px #15223812;cursor:pointer}.key:active{background:#eaf4fb}.key.action{font-size:20px;color:#bf4343}.key.submit{background:#79badd;color:white;border-color:#79badd}.error{min-height:22px;color:#c33e3e;font-size:12px;text-align:center;margin:0 0 10px}.foot{font-size:11px;color:#8993a2;text-align:center;margin-top:22px}.hidden{display:none}
+</style></head><body><main><div class="top"><span class="brand">HARBORLINE</span><span class="badge">DEMO PROFILE</span></div><div class="avatar check" id="avatar">?</div><h1 id="heading">Welcome Back</h1><p class="name" id="name">Demo profile</p><div class="lock">▣</div><p class="label" id="label">Enter your 4-digit demo passcode</p><div class="dots" id="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="error" id="error" role="alert"></div><div class="keypad" id="keypad"><button class="key" data-num="1">1</button><button class="key" data-num="2">2</button><button class="key" data-num="3">3</button><button class="key" data-num="4">4</button><button class="key" data-num="5">5</button><button class="key" data-num="6">6</button><button class="key" data-num="7">7</button><button class="key" data-num="8">8</button><button class="key" data-num="9">9</button><button class="key action" id="exit">↪</button><button class="key" data-num="0">0</button><button class="key submit" id="back">⌫</button></div><p class="foot">For this demonstration profile only. Never enter your real banking PIN.</p></main>
+<script>
+const API='https://harborline-banking-api.onrender.com';const $=id=>document.getElementById(id);
+const get=k=>sessionStorage.getItem(k)||localStorage.getItem(k)||'';
+const challenge=get('harbor_passcode_challenge');const email=get('harbor_login_email');const setup=get('harbor_passcode_setup')==='yes';const remember=get('harbor_remember')==='yes';
+if(!challenge){location.replace('/login.html')}
+const full=get('harbor_profile_name')||'Demo profile';$('name').textContent=full;$('avatar').textContent=full.split(/\s+/).map(x=>x[0]||'').join('').slice(0,2).toUpperCase()||'H';
+let digits='',first='';
+function paint(){document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('filled',i<digits.length))}
+function reset(msg){digits='';paint();$('error').textContent=msg||''}
+if(setup){$('heading').textContent='Set Up Your Passcode';$('label').textContent='Create a 4-digit demo passcode';}
+async function complete(value){
+ $('error').textContent='';document.querySelectorAll('.key').forEach(b=>b.disabled=true);
+ try{
+  const response=await fetch(API+'/api/verify-passcode',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({challengeToken:challenge,passcode:value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Passcode verification failed.');
+  sessionStorage.removeItem('harbor_passcode_challenge');localStorage.removeItem('harbor_passcode_challenge');
+  const store=remember?localStorage:sessionStorage;store.setItem('harbor_token',data.token);store.setItem('harbor_email',data.profile.email);store.setItem('harbor_profile_name',data.profile.fullName);
+  location.replace('/dashboard.html');
+ }catch(e){reset(e.message)}finally{document.querySelectorAll('.key').forEach(b=>b.disabled=false)}
+}
+async function accept(){
+ const value=digits;digits='';paint();
+ if(setup&&!first){first=value;$('label').textContent='Confirm your 4-digit demo passcode';return}
+ if(setup&&first!==value){first='';$('label').textContent='Passcodes did not match. Create a new passcode';reset('Your entries did not match. Try again.');return}
+ await complete(value);
+}
+document.querySelectorAll('[data-num]').forEach(b=>b.addEventListener('click',()=>{if(digits.length>=4)return;digits+=b.dataset.num;paint();if(digits.length===4)setTimeout(accept,160)}));
+$('back').onclick=()=>{digits=digits.slice(0,-1);paint();$('error').textContent=''};
+$('exit').onclick=()=>{['harbor_passcode_challenge','harbor_login_email','harbor_passcode_setup','harbor_remember'].forEach(k=>{sessionStorage.removeItem(k);localStorage.removeItem(k)});location.replace('/login.html')};
+</script></body></html>
