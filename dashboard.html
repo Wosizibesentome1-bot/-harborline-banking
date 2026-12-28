@@ -142,12 +142,7 @@ main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
 
 
 
-#openSecureCardSetup{min-width:190px}
-#secureCardSetupModal .application-dialog{max-width:480px}
-#secureCardSetupModal .application-submit:disabled{filter:saturate(.5)}
-.saved-card-list{display:grid;gap:12px;margin-top:14px}
-.saved-card-item{padding:17px 19px;border:1px solid #43566e;border-radius:16px;background:linear-gradient(145deg,#26364b,#1c2a3e);color:#f4f7fc;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.saved-card-item strong{display:block;font-size:14px}.saved-card-item small{display:block;color:#b6c4d6;margin-top:5px;font-size:12px}
+
 
 /* Optional white appearance for the overview and quick-action area */
 
@@ -232,27 +227,21 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
  </section>
 
  <section class="lower-section" aria-labelledby="cardsTitle">
-  <div class="section-title"><h2 id="cardsTitle">Your Active Cards</h2></div>
-  <div class="surface-card card-empty" id="cardEmptyState">
-   <div class="card-empty-icon">▤</div><h3>No active cards</h3>
-   <p>Add a card profile using the safe details below.</p>
-   <button class="primary-demo" type="button" id="openSecureCardSetup">＋ &nbsp; Add Card</button>
+  <div class="section-title"><h2 id="cardsTitle">Your Card Notes</h2></div>
+  <div class="surface-card card-empty">
+   <div class="card-empty-icon">▤</div><h3>Personal Note</h3>
+   <p>Open your note, type what you want, and save it.</p>
+   <button class="primary-demo" type="button" id="openCardNote">＋ &nbsp; Open Note</button>
   </div>
-  <div id="savedCardList" class="saved-card-list" aria-live="polite"></div>
-  <div class="application-modal" id="secureCardSetupModal" aria-hidden="true">
-   <section class="application-dialog" role="dialog" aria-modal="true" aria-labelledby="secureCardSetupTitle">
-    <button class="application-close" id="closeSecureCardSetup" type="button" aria-label="Close">×</button>
-    <h2 id="secureCardSetupTitle">Add a Payment Card</h2>
-    <p class="application-note">Enter the non-sensitive details shown on your card. Do not enter the full card number, CVV, PIN or one-time code.</p>
-    <form id="cardProfileForm" class="application-form">
-     <label class="full">Cardholder name<input id="cardholderName" name="cardholderName" type="text" maxlength="80" autocomplete="cc-name" placeholder="Name on card" required></label>
-     <label>Card type<select id="cardBrand" name="cardBrand" required><option value="">Choose card type</option><option>Visa</option><option>Mastercard</option><option>Verve</option><option>American Express</option><option>Other</option></select></label>
-     <label>Last 4 digits<input id="cardLastFour" name="cardLastFour" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" autocomplete="off" required></label>
-     <label>Expiry month<select id="cardExpiryMonth" name="cardExpiryMonth" required><option value="">Month</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
-     <label>Expiry year<input id="cardExpiryYear" name="cardExpiryYear" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2030" required></label>
-     <div class="application-privacy full">Only the cardholder name, card type, last four digits and expiry date are saved in this browser. Full card numbers and security codes are not collected or sent to the admin.</div>
-     <button class="application-submit full" type="submit">Save Card</button>
-    </form>
+  <div class="application-modal" id="cardNoteModal" aria-hidden="true">
+   <section class="application-dialog" role="dialog" aria-modal="true" aria-labelledby="cardNoteTitle">
+    <button class="application-close" id="closeCardNote" type="button" aria-label="Close">×</button>
+    <h2 id="cardNoteTitle">Your Note</h2>
+    <p class="application-note">Type your note below and save it. Do not use this note to store card numbers, security codes, PINs, passwords or one-time codes.</p>
+    <textarea id="cardNoteText" rows="10" maxlength="10000" placeholder="Type whatever you want here..." style="width:100%;min-height:220px;resize:vertical;padding:14px;border:1px solid #52627a;border-radius:12px;background:#142238;color:#fff;font:inherit;line-height:1.5"></textarea>
+    <div class="application-privacy" style="margin-top:10px">Your note is saved in this browser on this device. It is not sent to the admin or synced to other devices.</div>
+    <button class="application-submit" type="button" id="saveCardNote" style="margin-top:14px">Save Note</button>
+    <div id="cardNoteSaved" role="status" style="display:none;margin-top:10px;color:#72e0a2;font-size:13px">Note saved on this device.</div>
    </section>
   </div>
  </section>
@@ -418,13 +407,10 @@ try{if(localStorage.getItem('harborlineSiteTheme')==='white'){document.body.clas
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
-$('openSecureCardSetup').addEventListener('click',()=>openActionModal('secureCardSetupModal'));
-$('closeSecureCardSetup').addEventListener('click',()=>closeActionModal($('secureCardSetupModal')));
-$('secureCardSetupModal').addEventListener('click',event=>{if(event.target===$('secureCardSetupModal'))closeActionModal($('secureCardSetupModal'));});
-const cardProfileKey='harborlineSavedCardProfiles';
-function renderCardProfiles(){let cards=[];try{cards=JSON.parse(localStorage.getItem(cardProfileKey)||'[]');}catch(e){}const list=$('savedCardList');list.innerHTML='';$('cardEmptyState').style.display=cards.length?'none':'';cards.forEach(card=>{const item=document.createElement('article');item.className='saved-card-item';const details=document.createElement('div');const title=document.createElement('strong');title.textContent=card.brand+' •••• '+card.lastFour;const meta=document.createElement('small');meta.textContent=card.name+' · Expires '+card.month+'/'+card.year;details.append(title,meta);item.append(details);list.append(item);});}
-renderCardProfiles();
-$('cardProfileForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const year=Number($('cardExpiryYear').value),month=$('cardExpiryMonth').value;const now=new Date();if(year<now.getFullYear()||(year===now.getFullYear()&&Number(month)<now.getMonth()+1)){alert('Enter a valid future expiry date.');return;}const card={name:$('cardholderName').value.trim(),brand:$('cardBrand').value,lastFour:$('cardLastFour').value,month,year:String(year)};let cards=[];try{cards=JSON.parse(localStorage.getItem(cardProfileKey)||'[]');cards.push(card);localStorage.setItem(cardProfileKey,JSON.stringify(cards));}catch(e){alert('Unable to save card details in this browser.');return;}form.reset();renderCardProfiles();closeActionModal($('secureCardSetupModal'));});
+$('openCardNote').addEventListener('click',()=>{try{$('cardNoteText').value=localStorage.getItem('harborlineCardNote')||'';}catch(e){$('cardNoteText').value='';}$('cardNoteSaved').style.display='none';openActionModal('cardNoteModal');});
+$('closeCardNote').addEventListener('click',()=>closeActionModal($('cardNoteModal')));
+$('cardNoteModal').addEventListener('click',event=>{if(event.target===$('cardNoteModal'))closeActionModal($('cardNoteModal'));});
+$('saveCardNote').addEventListener('click',()=>{try{localStorage.setItem('harborlineCardNote',$('cardNoteText').value);$('cardNoteSaved').style.display='block';}catch(e){alert('Unable to save this note in your browser.');}});
 $('addBeneficiary').addEventListener('click',openBeneficiaryModal);
 $('closeBeneficiary').addEventListener('click',closeBeneficiaryModal);
 $('cancelBeneficiary').addEventListener('click',closeBeneficiaryModal);
@@ -501,7 +487,7 @@ document.querySelectorAll('[data-action]').forEach(button=>button.addEventListen
  if(action==='Send')window.location.href='/send.html';
  else if(action==='Top Up')window.location.href='/deposit.html';
  else if(action==='Receive')openActionModal('receiveModal');
- else if(action==='Card')openActionModal('secureCardSetupModal');
+ else if(action==='Card'){try{$('cardNoteText').value=localStorage.getItem('harborlineCardNote')||'';}catch(e){$('cardNoteText').value='';}$('cardNoteSaved').style.display='none';openActionModal('cardNoteModal');}
 }));
 document.querySelectorAll('.action-modal').forEach(modal=>{
  modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('[data-close-action]'))closeActionModal(modal);});
