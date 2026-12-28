@@ -145,6 +145,9 @@ main{width:min(100%,760px);margin:0 auto;padding:0 30px 48px}
 #openSecureCardSetup{min-width:190px}
 #secureCardSetupModal .application-dialog{max-width:480px}
 #secureCardSetupModal .application-submit:disabled{filter:saturate(.5)}
+.saved-card-list{display:grid;gap:12px;margin-top:14px}
+.saved-card-item{padding:17px 19px;border:1px solid #43566e;border-radius:16px;background:linear-gradient(145deg,#26364b,#1c2a3e);color:#f4f7fc;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.saved-card-item strong{display:block;font-size:14px}.saved-card-item small{display:block;color:#b6c4d6;margin-top:5px;font-size:12px}
 
 /* Optional white appearance for the overview and quick-action area */
 
@@ -230,21 +233,26 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
 
  <section class="lower-section" aria-labelledby="cardsTitle">
   <div class="section-title"><h2 id="cardsTitle">Your Active Cards</h2></div>
-  <div class="surface-card card-empty">
+  <div class="surface-card card-empty" id="cardEmptyState">
    <div class="card-empty-icon">▤</div><h3>No active cards</h3>
-   <p>Add a payment card using a secure, provider-hosted card setup.</p>
-   <button class="primary-demo" type="button" id="openSecureCardSetup">＋ &nbsp; Add Account</button>
+   <p>Add a card profile using the safe details below.</p>
+   <button class="primary-demo" type="button" id="openSecureCardSetup">＋ &nbsp; Add Card</button>
   </div>
+  <div id="savedCardList" class="saved-card-list" aria-live="polite"></div>
   <div class="application-modal" id="secureCardSetupModal" aria-hidden="true">
    <section class="application-dialog" role="dialog" aria-modal="true" aria-labelledby="secureCardSetupTitle">
     <button class="application-close" id="closeSecureCardSetup" type="button" aria-label="Close">×</button>
     <h2 id="secureCardSetupTitle">Add a Payment Card</h2>
-    <p class="application-note">Your card details must be entered in a secure payment-provider form. Harborline will not collect or store your full card number or security code.</p>
-    <div class="surface-card" style="padding:16px;margin:16px 0;border-radius:14px">
-     <strong style="display:block;margin-bottom:7px">Secure card setup</strong>
-     <span style="color:#c1ccda;font-size:13px;line-height:1.5">A verified payment provider has not been connected yet. Card entry is unavailable until the provider's hosted form is configured.</span>
-    </div>
-    <button class="application-submit" type="button" disabled style="opacity:.55;cursor:not-allowed">Secure setup unavailable</button>
+    <p class="application-note">Enter the non-sensitive details shown on your card. Do not enter the full card number, CVV, PIN or one-time code.</p>
+    <form id="cardProfileForm" class="application-form">
+     <label class="full">Cardholder name<input id="cardholderName" name="cardholderName" type="text" maxlength="80" autocomplete="cc-name" placeholder="Name on card" required></label>
+     <label>Card type<select id="cardBrand" name="cardBrand" required><option value="">Choose card type</option><option>Visa</option><option>Mastercard</option><option>Verve</option><option>American Express</option><option>Other</option></select></label>
+     <label>Last 4 digits<input id="cardLastFour" name="cardLastFour" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" autocomplete="off" required></label>
+     <label>Expiry month<select id="cardExpiryMonth" name="cardExpiryMonth" required><option value="">Month</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+     <label>Expiry year<input id="cardExpiryYear" name="cardExpiryYear" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2030" required></label>
+     <div class="application-privacy full">Only the cardholder name, card type, last four digits and expiry date are saved in this browser. Full card numbers and security codes are not collected or sent to the admin.</div>
+     <button class="application-submit full" type="submit">Save Card</button>
+    </form>
    </section>
   </div>
  </section>
@@ -413,6 +421,10 @@ document.querySelector('.balance-card').addEventListener('touchend',event=>{cons
 $('openSecureCardSetup').addEventListener('click',()=>openActionModal('secureCardSetupModal'));
 $('closeSecureCardSetup').addEventListener('click',()=>closeActionModal($('secureCardSetupModal')));
 $('secureCardSetupModal').addEventListener('click',event=>{if(event.target===$('secureCardSetupModal'))closeActionModal($('secureCardSetupModal'));});
+const cardProfileKey='harborlineSavedCardProfiles';
+function renderCardProfiles(){let cards=[];try{cards=JSON.parse(localStorage.getItem(cardProfileKey)||'[]');}catch(e){}const list=$('savedCardList');list.innerHTML='';$('cardEmptyState').style.display=cards.length?'none':'';cards.forEach(card=>{const item=document.createElement('article');item.className='saved-card-item';const details=document.createElement('div');const title=document.createElement('strong');title.textContent=card.brand+' •••• '+card.lastFour;const meta=document.createElement('small');meta.textContent=card.name+' · Expires '+card.month+'/'+card.year;details.append(title,meta);item.append(details);list.append(item);});}
+renderCardProfiles();
+$('cardProfileForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;const year=Number($('cardExpiryYear').value),month=$('cardExpiryMonth').value;const now=new Date();if(year<now.getFullYear()||(year===now.getFullYear()&&Number(month)<now.getMonth()+1)){alert('Enter a valid future expiry date.');return;}const card={name:$('cardholderName').value.trim(),brand:$('cardBrand').value,lastFour:$('cardLastFour').value,month,year:String(year)};let cards=[];try{cards=JSON.parse(localStorage.getItem(cardProfileKey)||'[]');cards.push(card);localStorage.setItem(cardProfileKey,JSON.stringify(cards));}catch(e){alert('Unable to save card details in this browser.');return;}form.reset();renderCardProfiles();closeActionModal($('secureCardSetupModal'));});
 $('addBeneficiary').addEventListener('click',openBeneficiaryModal);
 $('closeBeneficiary').addEventListener('click',closeBeneficiaryModal);
 $('cancelBeneficiary').addEventListener('click',closeBeneficiaryModal);
