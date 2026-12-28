@@ -100,6 +100,7 @@ function publicProfile(row, accounts = []) {
     city: row.city || '',
     accountType: row.account_type,
     createdAt: row.created_at,
+    status: row.status || 'active',
     accounts
   };
 }
@@ -177,6 +178,8 @@ async function initDb() {
     CREATE INDEX IF NOT EXISTS demo_transfers_user_idx ON demo_transfers(user_id, created_at DESC);
   `);
   await pool.query('ALTER TABLE demo_users ADD COLUMN IF NOT EXISTS passcode_hash TEXT');
+  await pool.query("ALTER TABLE demo_users ADD COLUMN IF NOT EXISTS status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active','deactivated'))");
+  await pool.query('ALTER TABLE demo_users ADD COLUMN IF NOT EXISTS deactivated_at TIMESTAMPTZ');
 }
 app.get('/health', async (_req, res) => {
   try { await pool.query('SELECT 1'); res.json({ ok: true, service: 'Harborline demo API' }); }
@@ -231,6 +234,7 @@ app.post('/api/login', loginLimiter, async (req, res) => {
     const found = await pool.query('SELECT * FROM demo_users WHERE LOWER(email)=LOWER($1)', [email]);
     const user = found.rows[0];
     if (!user || !(await bcrypt.compare(password, user.password_hash))) return res.status(401).json({ error: 'Email or password is incorrect.' });
+    if (user.status === 'deactivated') return res.status(403).json({ error: 'This profile is currently deactivated. Please contact support.' });
     const challengeToken = jwt.sign({ role: 'passcode_pending' }, process.env.JWT_SECRET, { subject: String(user.id), expiresIn: '5m', issuer: 'harborline-demo' });
     res.json({ challengeToken, profile: { email: user.email, fullName: [user.first_name,user.last_name].filter(Boolean).join(' ') }, passcodeSetupRequired: !user.passcode_hash });
   } catch (err) {
@@ -248,6 +252,7 @@ app.post('/api/verify-passcode', loginLimiter, async (req, res) => {
     const found = await pool.query('SELECT * FROM demo_users WHERE id=$1', [challenge.sub]);
     const user = found.rows[0];
     if (!user) return res.status(401).json({ error: 'Profile not found. Please sign in again.' });
+    if (user.status === 'deactivated') return res.status(403).json({ error: 'This profile is currently deactivated. Please contact support.' });
     if (!user.passcode_hash) {
       const hash = await bcrypt.hash(passcode, 12);
       await pool.query('UPDATE demo_users SET passcode_hash=$1 WHERE id=$2 AND passcode_hash IS NULL', [hash,user.id]);
@@ -355,7 +360,7 @@ app.get('/api/admin/profiles', requireAuth('admin'), async (req, res) => {
   const search = String(req.query.search || '').trim().slice(0,100);
   try {
     const r = await pool.query(`
-      SELECT u.id,u.first_name,u.last_name,u.username,u.email,u.phone,u.country,u.city,u.account_type,u.created_at,
+      SELECT u.id,u.first_name,u.last_name,u.username,u.email,u.phone,u.country,u.city,u.account_type,u.created_at,u.status,
       COALESCE(json_agg(json_build_object('accountType',a.account_type,'balanceMinor',a.balance_minor)) FILTER (WHERE a.id IS NOT NULL),'[]') AS accounts
       FROM demo_users u LEFT JOIN demo_accounts a ON a.user_id=u.id
       WHERE ($1='' OR u.email ILIKE $2 OR u.username ILIKE $2 OR (u.first_name||' '||u.last_name) ILIKE $2)
@@ -372,6 +377,18 @@ app.get('/api/admin/profiles/:id', requireAuth('admin'), async (req, res) => {
     const history = await pool.query('SELECT id,direction,amount_minor,reason,admin_username,balance_after_minor,created_at FROM demo_ledger WHERE user_id=$1 ORDER BY created_at DESC LIMIT 50', [req.params.id]);
     res.json({ profile: publicProfile(user.rows[0], accounts.rows), history: history.rows });
   } catch (err) { console.error(err.message); res.status(500).json({ error: 'Unable to load this profile.' }); }
+});
+app.post('/api/admin/profiles/:id/status', requireAuth('admin'), async (req, res) => {
+  const status = String(req.body.status || '');
+  if (!['active','deactivated'].includes(status)) return res.status(400).json({ error: 'Choose a valid profile status.' });
+  try {
+    const r = await pool.query(
+      "UPDATE demo_users SET status=$1, deactivated_at=CASE WHEN $1='deactivated' THEN NOW() ELSE NULL END WHERE id=$2 RETURNING id,status,deactivated_at",
+      [status, req.params.id]
+    );
+    if (!r.rowCount) return res.status(404).json({ error: 'Profile not found.' });
+    res.json({ ok: true, profile: r.rows[0] });
+  } catch (err) { console.error('Profile status update error:', err.message); res.status(500).json({ error: 'Unable to update this profile status.' }); }
 });
 app.post('/api/admin/profiles/:id/adjust', requireAuth('admin'), async (req, res) => {
   const accountType = String(req.body.accountType || '');
