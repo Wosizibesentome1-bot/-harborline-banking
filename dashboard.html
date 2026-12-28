@@ -214,7 +214,7 @@ body.light-mode .theme-toggle{background:#fff;border-color:#d3deea;color:#263b50
   <button class="action-btn" type="button" data-action="Top Up"><span class="action-icon">＋</span><span>Top Up</span></button>
   <button class="action-btn" type="button" data-action="Send"><span class="action-icon">➤</span><span>Send</span></button>
   <button class="action-btn" type="button" data-action="Receive"><span class="action-icon">↓</span><span>Receive</span></button>
-  <button class="action-btn" type="button" data-action="More"><span class="action-icon">▦</span><span>More</span></button>
+  <button class="action-btn" type="button" data-action="Card"><span class="action-icon">▤</span><span>Card</span></button>
  </section>
  </section>
 
@@ -488,7 +488,7 @@ document.querySelectorAll('[data-action]').forEach(button=>button.addEventListen
  if(action==='Send')window.location.href='/send.html';
  else if(action==='Top Up')window.location.href='/deposit.html';
  else if(action==='Receive')openActionModal('receiveModal');
- else if(action==='More')openActionModal('moreModal');
+ else if(action==='Card')openActionModal('secureCardSetupModal');
 }));
 document.querySelectorAll('.action-modal').forEach(modal=>{
  modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('[data-close-action]'))closeActionModal(modal);});
