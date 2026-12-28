@@ -409,6 +409,9 @@ try{if(localStorage.getItem('harborlineSiteTheme')==='white'){document.body.clas
 let touchStartX=0;
 document.querySelector('.balance-card').addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX;},{passive:true});
 document.querySelector('.balance-card').addEventListener('touchend',event=>{const delta=event.changedTouches[0].screenX-touchStartX;if(Math.abs(delta)>35)selectAccount(delta<0?'savings':'everyday');},{passive:true});
+$('openSecureCardSetup').addEventListener('click',()=>openActionModal('secureCardSetupModal'));
+$('closeSecureCardSetup').addEventListener('click',()=>closeActionModal($('secureCardSetupModal')));
+$('secureCardSetupModal').addEventListener('click',event=>{if(event.target===$('secureCardSetupModal'))closeActionModal($('secureCardSetupModal'));});
 $('addBeneficiary').addEventListener('click',openBeneficiaryModal);
 $('closeBeneficiary').addEventListener('click',closeBeneficiaryModal);
 $('cancelBeneficiary').addEventListener('click',closeBeneficiaryModal);
